@@ -1,0 +1,15 @@
+{
+  "pushio": {
+    "appName": "Pertamina",
+    "platformName": "MyPTM",
+    "platform_type": "gcm",
+    "apiKey": "ABEqAi0XB-HMmHOgRMXoGEeAU",
+    "apiHost": "api.pushio.com",
+    "accountToken": "ABEnmH0yq2N1pr--ONC8xPAig",
+    "conversionUrl": "http://inspire.dwidayatour.co.id/pub/cct",
+    "riAppId": "4000009"
+  },
+  "google": {
+    "projectId": "304274390533"
+  }
+}
