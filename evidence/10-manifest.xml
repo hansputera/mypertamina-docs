@@ -1,0 +1,1135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="326"
+    android:versionName="4.8.5"
+    android:compileSdkVersion="36"
+    android:compileSdkVersionCodename="16"
+    android:requiredSplitTypes="base__abi,base__density"
+    android:splitTypes=""
+    package="com.dafturn.mypertamina"
+    platformBuildVersionCode="36"
+    platformBuildVersionName="16">
+    <uses-sdk
+        android:minSdkVersion="24"
+        android:targetSdkVersion="36"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.MICROPHONE"/>
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="com.dafturn.mypertamina.permission.PUSHIO_MESSAGE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <permission
+        android:name="com.dafturn.mypertamina.permission.C2D_MESSAGE"
+        android:protectionLevel="signature"/>
+    <permission
+        android:name="com.dafturn.mypertamina.permission.PUSHIO_MESSAGE"
+        android:protectionLevel="signature"/>
+    <uses-feature android:name="android.hardware.camera"/>
+    <uses-feature android:name="android.hardware.camera.autofocus"/>
+    <queries>
+        <package android:name="com.gogoro.gosharebiz"/>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <package android:name="com.google.android.apps.maps"/>
+    </queries>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <uses-permission android:name="android.permission.USE_FINGERPRINT"/>
+    <uses-feature
+        android:glEsVersion="0x20000"
+        android:required="true"/>
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <permission
+        android:name="com.dafturn.mypertamina.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature"/>
+    <uses-permission android:name="com.dafturn.mypertamina.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <uses-feature
+        android:name="android.hardware.camera.front"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.screen.landscape"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false"/>
+    <application
+        android:theme="@style/AppTheme"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:name="com.dafturn.mypertamina.MyPertaminaApp"
+        android:allowBackup="false"
+        android:largeHeap="true"
+        android:supportsRtl="true"
+        android:extractNativeLibs="false"
+        android:fullBackupContent="false"
+        android:usesCleartextTraffic="false"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:requestLegacyExternalStorage="true"
+        android:dataExtractionRules="@xml/data_extraction_rules">
+        <property
+            android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
+            android:value="true"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.idnumberverification.IdNumberVerificationActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.pin.DynamicQrPinActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.history.transaction.detail.voucher.VoucherTransactionDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.history.transaction.detail.fuel.FuelTransactionHistoryDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.dispute.review.ReviewDisputeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.dispute.DisputeVehicleActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.microsite.spklu.SpkluMicrositeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.history.transaction.detail.spklu.SpkluTransactionHistoryDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.user.editemail.ConfirmationEmailActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.user.editemail.InputPinMypertaminaActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.user.editemail.EditEmailActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.oneclick.OneClickSelectOTPPhoneNumberActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Reset Pin"
+            android:name="com.dafturn.mypertamina.presentation.user.pin.reset.InputNewPinActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:label="Permintaan Data Pribadi"
+            android:name="com.dafturn.mypertamina.presentation.user.personaldata.PersonalDataActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Hapus Akun"
+            android:name="com.dafturn.mypertamina.presentation.user.deleteaccount.DeleteAccountActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Pilih Kendaraan"
+            android:name="com.dafturn.mypertamina.presentation.payment.scan.choosevehicle.ChooseVehicleListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Kendaraan Anda"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.list.VehicleListActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.onboarding.referral.ReferralActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.user.inputemail.InputEmailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.microsite.pgn.PgnMicrositeActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.user.detail.AccountHistoryTransactionActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.available.register.BindingFailedActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.user.detail.AccountDetailActivity"
+            android:exported="false"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.unbinding.detail.RegisteredPaymentDetailActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.wallet.walletdetail.WalletDetailActivity"
+            android:exported="false"/>
+        <activity
+            android:label="Pilih Metode Verifikasi"
+            android:name="com.dafturn.mypertamina.presentation.onboarding.otp.method.OtpVerificationMethodActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.available.list.debit.AvailableDebitCardActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.payment.available.tnc.CardHowToUseActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.payment.available.tnc.CardHowToUseActivity"/>
+        </activity>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.result.BrightGasPaymentSuccessActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.microsite.brightgas.BrightGasMicrositeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.microsite.MicrositeUrlActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Charging Station"
+            android:name="com.dafturn.mypertamina.presentation.microsite.spklu.ChargingStationMicrositeActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:label="QRIS"
+            android:name="com.dafturn.mypertamina.presentation.payment.qris.QRISScannerMicrositeActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.result.CreditCardPaymentFailedActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.result.DebitCardPaymentFailedActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.result.OvoPaymentFailedActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Cek Status Pembayaran"
+            android:name="com.dafturn.mypertamina.presentation.payment.status.CheckPaymentStatusActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="PIN MyPertamina"
+            android:name="com.dafturn.mypertamina.presentation.payment.unbinding.pin.InputPinUnbindingSofActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.payment.unbinding.detail.RegisteredPaymentDetailActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.payment.unbinding.detail.RegisteredPaymentDetailActivity"/>
+        </activity>
+        <activity
+            android:label="Debit Mandiri"
+            android:name="com.dafturn.mypertamina.presentation.payment.debit.detail.DebitCardDetailActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.payment.available.list.PaymentMethodListActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.payment.available.list.PaymentMethodListActivity"/>
+        </activity>
+        <activity android:name="com.dafturn.mypertamina.presentation.info.session.OfferLoginActivity"/>
+        <activity
+            android:label="PIN MyPertamina"
+            android:name="com.dafturn.mypertamina.presentation.payment.checkout.debit.DirectDebitCheckoutActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden"/>
+        <activity android:name="com.dafturn.mypertamina.presentation.payment.activation.notice.LinkAjaActivationNoticeActivity"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.deeplink.DeeplinkHandlerActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https"/>
+                <data android:host="mypertamina.page.link"/>
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https"/>
+                <data android:host="link.mypertamina.id"/>
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="@string/internal_deeplink_scheme"/>
+                <data android:host="mypertamina.page.link"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:label="@string/payment_binding_verif_title"
+            android:name="com.dafturn.mypertamina.presentation.payment.available.verification.PaymentVerificationStatusActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Verifikasi Kartu Debit"
+            android:name="com.dafturn.mypertamina.presentation.payment.available.verification.PaymentVerificationPendingActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Verifikasi Kartu"
+            android:name="com.dafturn.mypertamina.presentation.payment.available.verification.ManualCardVerificationStatusActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/title_payment_method"
+            android:name="com.dafturn.mypertamina.presentation.payment.available.register.PaymentRegistrationMicrositeActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/title_manage_payment_method"
+            android:name="com.dafturn.mypertamina.presentation.payment.available.list.PaymentMethodListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Metode Pembayaran"
+            android:name="com.dafturn.mypertamina.presentation.payment.available.tnc.CardHowToUseActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.deliveryaddress.select.SelectDeliveryServiceAddressActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Detail"
+            android:name="com.dafturn.mypertamina.presentation.event.detail.ExternalEventDetailActivity"
+            android:configChanges="screenSize|orientation"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.onboarding.intro.AppIntroActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/lbl_just_for_you"
+            android:name="com.dafturn.mypertamina.presentation.event.detail.ForYouDetailActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.user.edit.EditProfileActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.user.edit.UserProfileActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Edit Kendaraan"
+            android:name="com.dafturn.mypertamina.presentation.user.vehicle.edit.EditVehicleActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.loyalty.voucher.fuel.FuelVouchersActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.payment.detail.PaymentActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.payment.detail.PaymentActivity"/>
+        </activity>
+        <activity
+            android:label="Tambah Kendaraan"
+            android:name="com.dafturn.mypertamina.presentation.user.vehicle.add.AddVehicleActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Pertamina Delivery Service"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.onboarding.DeliveryServiceLandingPageActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.home.HomeActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.dafturn.mypertamina.presentation.payment.result.PaymentFailedActivity"/>
+        <activity android:name="com.dafturn.mypertamina.presentation.payment.result.PaymentSuccessfulActivity"/>
+        <activity android:name="com.dafturn.mypertamina.presentation.fueldelivery.pdspaymentresult.PdsPaymentSuccessfulActivity"/>
+        <activity
+            android:label="Pembayaran"
+            android:name="com.dafturn.mypertamina.presentation.payment.detail.PaymentActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:label="Registrasi"
+            android:name="com.dafturn.mypertamina.presentation.onboarding.register.RegisterActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.onboarding.login.LoginActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.dafturn.mypertamina.presentation.onboarding.login.LoginActivity"/>
+        </activity>
+        <activity
+            android:label="Lupa Pin"
+            android:name="com.dafturn.mypertamina.presentation.user.pin.reset.result.ResetPinSuccessActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.onboarding.otp.method.OtpVerificationMethodActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.onboarding.otp.method.OtpVerificationMethodActivity"/>
+        </activity>
+        <activity
+            android:label="Verifikasi OTP"
+            android:name="com.dafturn.mypertamina.presentation.onboarding.otp.verify.GeneralOtpVerificationActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Tambah Kendaraan"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.add.nonsubsidies.AddVehicleNonSubsidiesActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Daftar Kendaraan Subsidi"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.add.subsidies.landing.AddVehicleSubsidiesLandingActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Daftar Kendaraan Subsidi"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.add.subsidies.AddVehicleSubsidiesActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Review"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.add.subsidies.summary.AddVehicleSubsidiesSummaryActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Tambah Kendaraan Subsidi"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.linkvehicle.LinkVehicleSubsidiesActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Detail Kendaraan"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.detail.nonsubsidies.DetailVehicleNonSubsidiesActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Detail Kendaraan"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.detail.subsidies.DetailVehicleSubsidiesActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="@string/detail_vehicle_add_new_user"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.detail.subsidies.adddriver.AddVehicleDriverActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="@string/change_claim_pin"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.detail.subsidies.changeclaimpin.ChangeClaimPinActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="@string/delete_vehicle_owner"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.detail.subsidies.deletevehicle.DeleteVehicleOwnerActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="Pembelian BBM"
+            android:name="com.dafturn.mypertamina.presentation.history.transaction.aggregate.TotalPurchaseSummaryActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:label="Aktivasi LinkAja"
+            android:name="com.dafturn.mypertamina.presentation.payment.activation.LinkAjaActivationActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:label="Pesan"
+            android:name="com.dafturn.mypertamina.presentation.user.inbox.detail.InboxDetailActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:label="Ganti Pin"
+            android:name="com.dafturn.mypertamina.presentation.user.pin.update.ChangePinActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.deliveryaddress.update.UpdateDeliveryAddressActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/AppTheme"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.deliveryaddress.save.SaveDeliveryAddressActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:theme="@style/AppTheme"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.deliveryaddress.searchminimal.SearchDeliveryAddressMinimalActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/AppTheme"
+            android:label="Alamat Pengiriman"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.deliveryaddress.saved.SavedDeliveryAddressActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/AppTheme"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.deliveryaddress.inputdetail.InputDeliveryAddressDetailActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:theme="@style/AppTheme"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.deliveryaddress.search.SearchDeliveryAddressActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Input PIN LinkAja"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.orderdetails.DeliveryServiceLinkAjaWebCheckoutActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.fueldelivery.orderdetails.OrderDetailActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.fueldelivery.orderdetails.OrderDetailActivity"/>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme"
+            android:label="Riwayat Pesanan"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.history.detail.DeliveryServiceOrderHistoryDetailActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Chat"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.chat.ChatActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.fueldelivery.order.tracking.TrackDeliveryServiceProgressActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.fueldelivery.order.tracking.TrackDeliveryServiceProgressActivity"/>
+        </activity>
+        <activity
+            android:label="Rincian Pesanan"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.orderdetails.OrderDetailActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.fueldelivery.order.tracking.TrackDeliveryServiceProgressActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.fueldelivery.order.tracking.TrackDeliveryServiceProgressActivity"/>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.order.tracking.TrackDeliveryServiceProgressActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Cek Pesanan"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.order.confirmation.DeliveryServiceOrderConfirmationActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/AppTheme"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.product.OrderActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/AppTheme"
+            android:name="com.dafturn.mypertamina.presentation.fueldelivery.onboarding.DeliveryServiceTermsAndConditionsAgreementActivity"
+            android:screenOrientation="portrait"/>
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false"/>
+        <activity
+            android:label="@string/lbl_just_for_you"
+            android:name="com.dafturn.mypertamina.presentation.event.events.ForYouListActivity"
+            android:screenOrientation="portrait">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:label="@string/about_my_pertamina"
+            android:name="com.dafturn.mypertamina.presentation.info.about.AboutActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Bayar"
+            android:name="com.dafturn.mypertamina.presentation.payment.scan.QRScannerActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:label="@string/text_scan_qr"
+            android:name="com.dafturn.mypertamina.presentation.payment.scan.QRScannerNewActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:label="Open Camera"
+            android:name="com.dafturn.mypertamina.presentation.camera.OpenCameraActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Open Camera"
+            android:name="com.dafturn.mypertamina.presentation.camera.CameraGuideActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.onboarding.login.LoginActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.microsite.MicrositeBrowserActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.onboarding.help.HelpAccountActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.scan.QRErrorActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:theme="@style/Theme.Splash"
+            android:name="com.dafturn.mypertamina.presentation.onboarding.splash.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.dafturn.mypertamina.NOTIFICATIONPRESSED"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.user.inbox.InboxActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.payment.checkout.GeneralWebViewCheckoutActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="screenSize|uiMode|orientation"/>
+        <activity
+            android:label="Subsidi Tepat"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.landingpage.FuelSubsidiesLandingPageActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Subsidi Tepat"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.login.FuelSubsidiesLoginActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Registrasi Subsidi Tepat"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.register.FuelSubsidiesRegisterActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity
+            android:label="@string/fuel_subsidies_registration_title"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.register.guide.FuelSubsidiesRegisterGuideActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/text_review"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.register.review.FuelSubsidiesRegisterReviewActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Subsidi Tepat"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.home.FuelSubsidiesHomeActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.linkprofile.LinkSubsidiesProfileActivity"/>
+        <activity android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.home.UpdateSubsidiesPhoneNumberActivity"/>
+        <activity
+            android:label="Akun Subsidi Tepat"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.account.FuelSubsidiesAccountActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Akun Subsidi Tepat"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.account.update.FuelSubsidiesAccountUpdateActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="@string/fuel_subsidies_change_password"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.account.password.FuelSubsidiesChangePasswordActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Lupa Kata Sandi"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.forgotpassword.checkid.FuelSubsidiesCheckIdActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Lupa Kata Sandi"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.forgotpassword.checkemail.FuelSubsidiesCheckEmailActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Lupa Kata Sandi"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.forgotpassword.changeemail.FuelSubsidiesChangeEmailActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="Reset Pin"
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.forgotpassword.reset.FuelSubsidiesResetPasswordActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName="com.dafturn.mypertamina.presentation.home.HomeActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.home.HomeActivity"/>
+        </activity>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.microsite.GeneralMicrositeActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.account.delete.DeleteSubsidyAccountActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.microsite.preview.PreviewSiteActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.fuelsubsidies.vehicle.tutorial.VehicleTutorialActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/profile_page_verify_biometric"
+            android:name="com.dafturn.mypertamina.presentation.user.biometric.VerifyBiometricActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/payment_title"
+            android:name="com.dafturn.mypertamina.presentation.payment.status.PaymentConfirmationStatusActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/title_payment_method"
+            android:name="com.dafturn.mypertamina.presentation.payment.available.tnc.v2.CardHowToUseNativeActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.dafturn.mypertamina.presentation.onboarding.quicklaunch.QuickLaunchActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/payment_title"
+            android:name="com.dafturn.mypertamina.presentation.payment.checkout.qris.QrisPaymentActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:label="@string/transaction_status"
+            android:name="com.dafturn.mypertamina.presentation.payment.result.PaymentResultStatusActivity"
+            android:screenOrientation="portrait"/>
+        <meta-data
+            android:name="com.google.android.maps.v2.API_KEY"
+            android:value="AIzaSyCUqmoQBX-c_XoknuNw5hDIgia8_qNjGrc"/>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/colorAccent"/>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="0x7f0807ef"/>
+        <receiver
+            android:name="com.dafturn.mypertamina.presentation.onboarding.helper.SmsBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.auth.api.phone.SMS_RETRIEVED"/>
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:exported="false"
+            android:authorities="com.dafturn.mypertamina.provider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+        </provider>
+        <service
+            android:name="com.dafturn.mypertamina.data.service.external.FirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.dafturn.mypertamina.domain.usecase.user.location.LocationUpdatesService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location"/>
+        <activity
+            android:name="com.braze.ui.BrazeWebViewActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.braze.ui.activities.ContentCardsActivity"
+            android:exported="false"/>
+        <activity
+            android:theme="@style/Braze.PushTrampoline.Transparent"
+            android:name="com.braze.push.NotificationTrampolineActivity"
+            android:exported="false"
+            android:taskAffinity=".NotificationTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:autoRemoveFromRecents="true"/>
+        <receiver
+            android:name="com.braze.push.BrazePushReceiver"
+            android:exported="false"/>
+        <meta-data
+            android:name="firebase_messaging_installation_id_enabled"
+            android:value="true"/>
+        <receiver
+            android:name="com.braze.location.BrazeActionReceiver"
+            android:exported="true"/>
+        <receiver
+            android:name="com.braze.BrazeFlushPushDeliveryReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.braze.FLUSH_EVENTS"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.google.firebase.components.ComponentDiscoveryService"
+            android:exported="false"
+            android:directBootAware="true">
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.crashlytics.ktx.FirebaseCrashlyticsKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.crashlytics.FirebaseCrashlyticsKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.messaging.ktx.FirebaseMessagingLegacyRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.analytics.ktx.FirebaseAnalyticsLegacyRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.remoteconfig.ktx.FirebaseConfigLegacyRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.remoteconfig.FirebaseRemoteConfigKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.remoteconfig.RemoteConfigRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.abt.component.AbtRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <service
+            android:name="com.google.firebase.sessions.SessionLifecycleService"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="androidx.camera.core.impl.MetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider"/>
+        </service>
+        <receiver
+            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+            android:permission="com.google.android.c2dm.permission.SEND"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+                android:value="true"/>
+        </receiver>
+        <service
+            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+            android:exported="false"
+            android:directBootAware="true">
+            <intent-filter android:priority="-500">
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementService"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="true"
+            android:exported="false"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"/>
+        <property
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/ga_ad_services_config"/>
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:exported="false"
+            android:authorities="com.dafturn.mypertamina.firebaseinitprovider"
+            android:initOrder="100"
+            android:directBootAware="true"/>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:exported="false"
+            android:authorities="com.dafturn.mypertamina.androidx-startup">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                android:value="androidx.startup"/>
+        </provider>
+        <service
+            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="@bool/enable_system_job_service_default"
+            android:exported="true"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+        <uses-library
+            android:name="androidx.window.extensions"
+            android:required="false"/>
+        <uses-library
+            android:name="androidx.window.sidecar"
+            android:required="false"/>
+        <uses-library
+            android:name="android.ext.adservices"
+            android:required="false"/>
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version"/>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.datadog.android.rum.DdRumContentProvider"
+            android:exported="false"
+            android:authorities="com.dafturn.mypertamina.provider.datadog.rum"/>
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            android:exported="false">
+            <meta-data
+                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+                android:value="cct"/>
+        </service>
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            android:exported="false"/>
+        <activity
+            android:theme="@style/zxing_CaptureTheme"
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:clearTaskOnLaunch="true"
+            android:stateNotNeeded="true"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity
+            android:theme="@style/Theme.PlayCore.Transparent"
+            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+            android:exported="false"
+            android:stateNotNeeded="true"/>
+        <meta-data
+            android:name="com.android.vending.splits.required"
+            android:value="true"/>
+        <meta-data
+            android:name="com.android.stamp.source"
+            android:value="https://play.google.com/store"/>
+        <meta-data
+            android:name="com.android.stamp.type"
+            android:value="STAMP_TYPE_DISTRIBUTION_APK"/>
+        <meta-data
+            android:name="com.android.vending.splits"
+            android:resource="@xml/splits0"/>
+        <meta-data
+            android:name="com.android.vending.derived.apk.id"
+            android:value="3"/>
+    </application>
+</manifest>

@@ -1,0 +1,409 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed)
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+tags:
+- name: auth
+  description: auth endpoints recovered from the client
+- name: chat
+  description: chat endpoints recovered from the client
+- name: content
+  description: content endpoints recovered from the client
+- name: delivery
+  description: delivery endpoints recovered from the client
+- name: identity
+  description: identity endpoints recovered from the client
+- name: loyalty
+  description: loyalty endpoints recovered from the client
+- name: notification
+  description: notification endpoints recovered from the client
+- name: payment
+  description: payment endpoints recovered from the client
+- name: profile
+  description: profile endpoints recovered from the client
+- name: station
+  description: station endpoints recovered from the client
+- name: transaction
+  description: transaction endpoints recovered from the client
+- name: user-legacy
+  description: user-legacy endpoints recovered from the client
+- name: vehicle
+  description: vehicle endpoints recovered from the client
+security:
+- bearerAuth: []
+paths:
+  /payment-orchestrator/api/v2/payment/otp:
+    $ref: ./paths/auth.yaml#/paths/~1payment-orchestrator~1api~1v2~1payment~1otp
+  /payment-orchestrator/api/v2/payment/otp/verify:
+    $ref: ./paths/auth.yaml#/paths/~1payment-orchestrator~1api~1v2~1payment~1otp~1verify
+  /user/v1/customers/auth/pin:
+    $ref: ./paths/auth.yaml#/paths/~1user~1v1~1customers~1auth~1pin
+  /user-orchestrator/api/v1/auth/registration/referral/check:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1registration~1referral~1check
+  /user-orchestrator/api/v1/auth/registration/otp/verify:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1registration~1otp~1verify
+  /user-orchestrator/api/v1/auth/registration/otp/retry/request:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1registration~1otp~1retry~1request
+  /user-orchestrator/api/v1/user/sso:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1sso
+  /user-orchestrator/api/v1/auth/registration/otp/request:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1registration~1otp~1request
+  /user-orchestrator/api/v1/user/logout:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1logout
+  /user-orchestrator/api/v1/auth/forget-pin:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1forget-pin
+  /user-orchestrator/api/v1/auth/login/otp/verify:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1login~1otp~1verify
+  /user-orchestrator/api/v1/auth/registration/phone-number/check:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1registration~1phone-number~1check
+  /user-orchestrator/api/v1/auth/login/otp/request:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1login~1otp~1request
+  /user-orchestrator/api/v1/auth/login:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1login
+  /user-orchestrator/api/v1/auth/registration:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1registration
+  /user-orchestrator/api/v1/auth/login/otp/retry/request:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1login~1otp~1retry~1request
+  /user-orchestrator/api/v1/auth/reset-pin:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1reset-pin
+  /user-orchestrator/api/v1/auth/retry/forget-pin:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1retry~1forget-pin
+  /user-orchestrator/api/v1/auth/refresh-token:
+    $ref: ./paths/auth.yaml#/paths/~1user-orchestrator~1api~1v1~1auth~1refresh-token
+  /user-subsidy-orchestrator/api/v1/registration/{idNumber}/identity-number/check:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1registration~1{idNumber}~1identity-number~1check
+  /user-subsidy-orchestrator/api/v1/auth/otp-validation:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1otp-validation
+  /user-subsidy-orchestrator/api/v1/driver/auth/relogin:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1driver~1auth~1relogin
+  /user-subsidy-orchestrator/api/v1/registration/validate/email:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1registration~1validate~1email
+  /user-subsidy-orchestrator/api/v1/auth/resend-otp:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1resend-otp
+  /user-subsidy-orchestrator/api/v1/auth/login:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1login
+  /user-subsidy-orchestrator/api/v1/auth/profile:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1profile
+  /user-subsidy-orchestrator/api/v1/registration/validate/phone-number:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1registration~1validate~1phone-number
+  /user-subsidy-orchestrator/api/v1/auth/relogin:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1relogin
+  /user-subsidy-orchestrator/api/v1/auth/default-qr:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1default-qr
+  /user-subsidy-orchestrator/api/v1/auth/reset-password:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1reset-password
+  /user-subsidy-orchestrator/api/v1/registration/rejected:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1registration~1rejected
+  /user-subsidy-orchestrator/api/v1/auth/forgot-password:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1forgot-password
+  /user-subsidy-orchestrator/api/v1/registration/validate/nik:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1registration~1validate~1nik
+  /user-subsidy-orchestrator/api/v1/auth/logout:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1logout
+  /user-subsidy-orchestrator/api/v1/registration:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1registration
+  /user-subsidy-orchestrator/api/v1/auth/change-password:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1auth~1change-password
+  /user-subsidy-orchestrator/api/v1/driver/{driverId}/reset-pin:
+    $ref: ./paths/auth.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1driver~1{driverId}~1reset-pin
+  /chat-service/api/user/{mobileNumber}:
+    $ref: ./paths/chat.yaml#/paths/~1chat-service~1api~1user~1{mobileNumber}
+  /chat-service/api/getRoomByOrderId/{orderId}:
+    $ref: ./paths/chat.yaml#/paths/~1chat-service~1api~1getRoomByOrderId~1{orderId}
+  /microsite/v1/content/body:
+    $ref: ./paths/content.yaml#/paths/~1microsite~1v1~1content~1body
+  /tool-orchestrator/api/v1/consent/revoke:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1consent~1revoke
+  /tool-orchestrator/api/v1/custom-value/{code}:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1custom-value~1{code}
+  /tool-orchestrator/api/v1/media/upload:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1media~1upload
+  /tool-orchestrator/api/v1/banner/banner-welcome:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1banner~1banner-welcome
+  /tool-orchestrator/api/v1/consent:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1consent
+  /tool-orchestrator/api/v1/consent/check:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1consent~1check
+  /tool-orchestrator/api/v1/banner/banner-offering:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1banner~1banner-offering
+  /tool-orchestrator/api/v1/banner/banner-slider/{bannerId}:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1banner~1banner-slider~1{bannerId}
+  /tool-orchestrator/api/v1/dynamic-banner:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1dynamic-banner
+  /tool-orchestrator/api/v1/banner/banner-slider:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v1~1banner~1banner-slider
+  /tool-orchestrator/api/v2/custom-value/{code}:
+    $ref: ./paths/content.yaml#/paths/~1tool-orchestrator~1api~1v2~1custom-value~1{code}
+  /customer/v1/delivery-order/{orderId}/ratings/{runnerId}:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1delivery-order~1{orderId}~1ratings~1{runnerId}
+  /customer/v1/delivery-order:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1delivery-order
+  /customer/v1/delivery-order/merchant/nearby:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1delivery-order~1merchant~1nearby
+  /customer/v1/delivery-order/{orderId}/checkout:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1delivery-order~1{orderId}~1checkout
+  /customer/v1/delivery-order/{orderId}/cancel:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1delivery-order~1{orderId}~1cancel
+  /customer/v1/delivery-order/{orderId}/acquired-point-estimation:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1delivery-order~1{orderId}~1acquired-point-estimation
+  /customer/v1/delivery-order/{orderId}/order-cancelation:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1delivery-order~1{orderId}~1order-cancelation
+  /customer/v2/app-version:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v2~1app-version
+  /customer/v1/reason-of-cancelation:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1reason-of-cancelation
+  /customer/v1/delivery-order/{orderId}/tracking-status:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1delivery-order~1{orderId}~1tracking-status
+  /customer/v1/rating-tags:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1rating-tags
+  /customer/v1/delivery-order/{orderId}:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1delivery-order~1{orderId}
+  /delivery/v1/addresses/me:
+    $ref: ./paths/delivery.yaml#/paths/~1delivery~1v1~1addresses~1me
+  /delivery/v1/locations/places/search:
+    $ref: ./paths/delivery.yaml#/paths/~1delivery~1v1~1locations~1places~1search
+  /delivery/v1/addresses/me/{addressId}:
+    $ref: ./paths/delivery.yaml#/paths/~1delivery~1v1~1addresses~1me~1{addressId}
+  /delivery/v1/addresses/me/default/{addressId}:
+    $ref: ./paths/delivery.yaml#/paths/~1delivery~1v1~1addresses~1me~1default~1{addressId}
+  /delivery/v1/locations/places/detail:
+    $ref: ./paths/delivery.yaml#/paths/~1delivery~1v1~1locations~1places~1detail
+  /delivery/v1/locations/places/geocode:
+    $ref: ./paths/delivery.yaml#/paths/~1delivery~1v1~1locations~1places~1geocode
+  /customer/v1/onboarding-status/completed:
+    $ref: ./paths/delivery.yaml#/paths/~1customer~1v1~1onboarding-status~1completed
+  /catalogue/v1/customers/general-delivery-product:
+    $ref: ./paths/delivery.yaml#/paths/~1catalogue~1v1~1customers~1general-delivery-product
+  /user-orchestrator/api/v1/biometric:
+    $ref: ./paths/identity.yaml#/paths/~1user-orchestrator~1api~1v1~1biometric
+  /user-orchestrator/api/v1/digital-passport/{id}:
+    $ref: ./paths/identity.yaml#/paths/~1user-orchestrator~1api~1v1~1digital-passport~1{id}
+  /user-orchestrator/api/v1/biometric/enroll:
+    $ref: ./paths/identity.yaml#/paths/~1user-orchestrator~1api~1v1~1biometric~1enroll
+  /user-orchestrator/api/v2/digital-passport/generate:
+    $ref: ./paths/identity.yaml#/paths/~1user-orchestrator~1api~1v2~1digital-passport~1generate
+  /user-orchestrator/api/v1/transaction/token:
+    $ref: ./paths/identity.yaml#/paths/~1user-orchestrator~1api~1v1~1transaction~1token
+  /loyalty-orchestrator/api/v1/user/loyalty:
+    $ref: ./paths/loyalty.yaml#/paths/~1loyalty-orchestrator~1api~1v1~1user~1loyalty
+  /loyalty-orchestrator/api/v1/voucher/phonebook/save:
+    $ref: ./paths/loyalty.yaml#/paths/~1loyalty-orchestrator~1api~1v1~1voucher~1phonebook~1save
+  /loyalty-orchestrator/api/v1/user/voucher:
+    $ref: ./paths/loyalty.yaml#/paths/~1loyalty-orchestrator~1api~1v1~1user~1voucher
+  /loyalty-orchestrator/api/v2/user/voucher-selection:
+    $ref: ./paths/loyalty.yaml#/paths/~1loyalty-orchestrator~1api~1v2~1user~1voucher-selection
+  /user/v1/notification/inbox/{id}/read:
+    $ref: ./paths/notification.yaml#/paths/~1user~1v1~1notification~1inbox~1{id}~1read
+  /user/v1/notification/inbox/read:
+    $ref: ./paths/notification.yaml#/paths/~1user~1v1~1notification~1inbox~1read
+  /user/v1/notification/customer:
+    $ref: ./paths/notification.yaml#/paths/~1user~1v1~1notification~1customer
+  /partner/api/v1/mobile/tokenization:
+    $ref: ./paths/payment.yaml#/paths/~1partner~1api~1v1~1mobile~1tokenization
+  /customer/v1/payment/cash/{orderId}:
+    $ref: ./paths/payment.yaml#/paths/~1customer~1v1~1payment~1cash~1{orderId}
+  /customer/v1/payment/linkaja/confirm/{orderId}:
+    $ref: ./paths/payment.yaml#/paths/~1customer~1v1~1payment~1linkaja~1confirm~1{orderId}
+  /customer/v1/payment-method/id/{id}/default:
+    $ref: ./paths/payment.yaml#/paths/~1customer~1v1~1payment-method~1id~1{id}~1default
+  /customer/v1/payment-method/id/{debitCardId}:
+    $ref: ./paths/payment.yaml#/paths/~1customer~1v1~1payment-method~1id~1{debitCardId}
+  /customer/v1/payment/linkaja/{orderId}:
+    $ref: ./paths/payment.yaml#/paths/~1customer~1v1~1payment~1linkaja~1{orderId}
+  /finserv-payment/v1/transaction/qris-scanner:
+    $ref: ./paths/payment.yaml#/paths/~1finserv-payment~1v1~1transaction~1qris-scanner
+  /finserv-payment/v1/transaction/aktivasi-linkaja:
+    $ref: ./paths/payment.yaml#/paths/~1finserv-payment~1v1~1transaction~1aktivasi-linkaja
+  /payment-orchestrator/api/v2/balance:
+    $ref: ./paths/payment.yaml#/paths/~1payment-orchestrator~1api~1v2~1balance
+  /payment-orchestrator/api/v2/binding/{sourceOfFund}:
+    $ref: ./paths/payment.yaml#/paths/~1payment-orchestrator~1api~1v2~1binding~1{sourceOfFund}
+  /payment-orchestrator/api/v2/balance/main:
+    $ref: ./paths/payment.yaml#/paths/~1payment-orchestrator~1api~1v2~1balance~1main
+  /payment-orchestrator/api/v2/payment-method/default:
+    $ref: ./paths/payment.yaml#/paths/~1payment-orchestrator~1api~1v2~1payment-method~1default
+  /payment-orchestrator/api/v2/payment-method:
+    $ref: ./paths/payment.yaml#/paths/~1payment-orchestrator~1api~1v2~1payment-method
+  /payment-orchestrator/api/v2/payment-method/{sourceOfFund}:
+    $ref: ./paths/payment.yaml#/paths/~1payment-orchestrator~1api~1v2~1payment-method~1{sourceOfFund}
+  /qr-payment-orchestrator/api/v1/transaction/status:
+    $ref: ./paths/payment.yaml#/paths/~1qr-payment-orchestrator~1api~1v1~1transaction~1status
+  /qr-payment-orchestrator/api/v1/transaction/payment:
+    $ref: ./paths/payment.yaml#/paths/~1qr-payment-orchestrator~1api~1v1~1transaction~1payment
+  /qr-payment-orchestrator/api/v1/transaction/confirm:
+    $ref: ./paths/payment.yaml#/paths/~1qr-payment-orchestrator~1api~1v1~1transaction~1confirm
+  /qr-payment-orchestrator/api/v2/transaction/validate:
+    $ref: ./paths/payment.yaml#/paths/~1qr-payment-orchestrator~1api~1v2~1transaction~1validate
+  /qr-payment-orchestrator/api/v1/transaction/back:
+    $ref: ./paths/payment.yaml#/paths/~1qr-payment-orchestrator~1api~1v1~1transaction~1back
+  /qr-payment-orchestrator/api/v2/transaction/change-sof:
+    $ref: ./paths/payment.yaml#/paths/~1qr-payment-orchestrator~1api~1v2~1transaction~1change-sof
+  /user/v1/customers/profile/me:
+    $ref: ./paths/profile.yaml#/paths/~1user~1v1~1customers~1profile~1me
+  /user-orchestrator/api/v1/user/profile/me:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1profile~1me
+  /user-orchestrator/api/v1/user/fcm-token:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1fcm-token
+  /user-orchestrator/api/v1/user/download-profile:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1download-profile
+  /user-orchestrator/api/v1/user/delete/request:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1delete~1request
+  /user-orchestrator/api/v1/user/delete/check:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1delete~1check
+  /user-orchestrator/api/v1/user/download-profile/check:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1download-profile~1check
+  /user-orchestrator/api/v2/user/email/change/request:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v2~1user~1email~1change~1request
+  /user-orchestrator/api/v1/user/email/change/verify:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1email~1change~1verify
+  /user-orchestrator/api/v1/user/email/request:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1email~1request
+  /user-orchestrator/api/v1/user/email/verify:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1email~1verify
+  /user-subsidy-orchestrator/api/v1/users/link-profile:
+    $ref: ./paths/profile.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1users~1link-profile
+  /user-subsidy-orchestrator/api/v1/users/contact/address:
+    $ref: ./paths/profile.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1users~1contact~1address
+  /user-subsidy-orchestrator/api/v1/users/complete-profile:
+    $ref: ./paths/profile.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1users~1complete-profile
+  /user-orchestrator/api/v1/user/profile/check:
+    $ref: ./paths/profile.yaml#/paths/~1user-orchestrator~1api~1v1~1user~1profile~1check
+  /user-subsidy-orchestrator/api/v1/users/delete/request:
+    $ref: ./paths/profile.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1users~1delete~1request
+  /user-subsidy-orchestrator/api/v1/users/tnc-confirm:
+    $ref: ./paths/profile.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1users~1tnc-confirm
+  /user-subsidy-orchestrator/api/v1/users/delete/confirm:
+    $ref: ./paths/profile.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1users~1delete~1confirm
+  /spklu-orchestrator/api/v1/transaction/detail/{transactionId}:
+    $ref: ./paths/station.yaml#/paths/~1spklu-orchestrator~1api~1v1~1transaction~1detail~1{transactionId}
+  /spklu-orchestrator/api/v1/transaction/history:
+    $ref: ./paths/station.yaml#/paths/~1spklu-orchestrator~1api~1v1~1transaction~1history
+  /tool-orchestrator/api/v1/spbu/rating/eligibility:
+    $ref: ./paths/station.yaml#/paths/~1tool-orchestrator~1api~1v1~1spbu~1rating~1eligibility
+  /tool-orchestrator/api/v1/fuel-station/by-agent-number:
+    $ref: ./paths/station.yaml#/paths/~1tool-orchestrator~1api~1v1~1fuel-station~1by-agent-number
+  /tool-orchestrator/api/v1/spbu/rating/categories:
+    $ref: ./paths/station.yaml#/paths/~1tool-orchestrator~1api~1v1~1spbu~1rating~1categories
+  /tool-orchestrator/api/v1/fuel-station/nearby:
+    $ref: ./paths/station.yaml#/paths/~1tool-orchestrator~1api~1v1~1fuel-station~1nearby
+  /tool-orchestrator/api/v1/spbu/rating:
+    $ref: ./paths/station.yaml#/paths/~1tool-orchestrator~1api~1v1~1spbu~1rating
+  /transaction-orchestrator/api/v1/order/lpg/{transactionId}:
+    $ref: ./paths/transaction.yaml#/paths/~1transaction-orchestrator~1api~1v1~1order~1lpg~1{transactionId}
+  /transaction-orchestrator/api/v1/order/lpg:
+    $ref: ./paths/transaction.yaml#/paths/~1transaction-orchestrator~1api~1v1~1order~1lpg
+  /transaction-orchestrator/api/v1/order/nfr/{transactionId}:
+    $ref: ./paths/transaction.yaml#/paths/~1transaction-orchestrator~1api~1v1~1order~1nfr~1{transactionId}
+  /transaction-orchestrator/api/v1/order/{transactionId}:
+    $ref: ./paths/transaction.yaml#/paths/~1transaction-orchestrator~1api~1v1~1order~1{transactionId}
+  /transaction-orchestrator/api/v1/order/bbm:
+    $ref: ./paths/transaction.yaml#/paths/~1transaction-orchestrator~1api~1v1~1order~1bbm
+  /transaction-orchestrator/api/v1/order/bbm/{transactionId}:
+    $ref: ./paths/transaction.yaml#/paths/~1transaction-orchestrator~1api~1v1~1order~1bbm~1{transactionId}
+  /transaction-orchestrator/api/v1/order/pending/latest:
+    $ref: ./paths/transaction.yaml#/paths/~1transaction-orchestrator~1api~1v1~1order~1pending~1latest
+  /transaction-orchestrator/api/v1/order/nfr:
+    $ref: ./paths/transaction.yaml#/paths/~1transaction-orchestrator~1api~1v1~1order~1nfr
+  /transaction-orchestrator/api/v1/order:
+    $ref: ./paths/transaction.yaml#/paths/~1transaction-orchestrator~1api~1v1~1order
+  /order/v1/fuel/transactions/me:
+    $ref: ./paths/transaction.yaml#/paths/~1order~1v1~1fuel~1transactions~1me
+  /user-subsidy-orchestrator/api/v1/transaction/list:
+    $ref: ./paths/transaction.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1transaction~1list
+  /user-subsidy-orchestrator/api/v1/transaction/{qrCodeId}/method:
+    $ref: ./paths/transaction.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1transaction~1{qrCodeId}~1method
+  /user/v1/area-administrative/province:
+    $ref: ./paths/user-legacy.yaml#/paths/~1user~1v1~1area-administrative~1province
+  /user/v1/area-administrative/province/{provinceId}/district:
+    $ref: ./paths/user-legacy.yaml#/paths/~1user~1v1~1area-administrative~1province~1{provinceId}~1district
+  /user/v1/area-administrative/province/{provinceId}/district/{districtId}/sub-district/{subDistrictId}/village:
+    $ref: ./paths/user-legacy.yaml#/paths/~1user~1v1~1area-administrative~1province~1{provinceId}~1district~1{districtId}~1sub-district~1{subDistrictId}~1village
+  /user/v1/area-administrative/province/{provinceId}/district/{districtId}/sub-district:
+    $ref: ./paths/user-legacy.yaml#/paths/~1user~1v1~1area-administrative~1province~1{provinceId}~1district~1{districtId}~1sub-district
+  /user/v2/vehicle/manufacturer:
+    $ref: ./paths/vehicle.yaml#/paths/~1user~1v2~1vehicle~1manufacturer
+  /user-subsidy-orchestrator/api/v2/vehicles:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v2~1vehicles
+  /user-subsidy-orchestrator/api/v1/users/warning-vehicle:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1users~1warning-vehicle
+  /user-subsidy-orchestrator/api/v1/region/provinces/{provinceId}/cities:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1region~1provinces~1{provinceId}~1cities
+  /user-subsidy-orchestrator/api/v1/vehicles/reason-list:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles~1reason-list
+  /user-subsidy-orchestrator/api/v2/vehicles/{vehicleId}:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v2~1vehicles~1{vehicleId}
+  /user-subsidy-orchestrator/api/v2/vehicles/{licensePlate}/failed/{fuelType}:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v2~1vehicles~1{licensePlate}~1failed~1{fuelType}
+  /user-subsidy-orchestrator/api/v2/driver/{vehicleId}/reset-qr:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v2~1driver~1{vehicleId}~1reset-qr
+  /user-subsidy-orchestrator/api/v2/vehicles/{vehicleId}/reject:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v2~1vehicles~1{vehicleId}~1reject
+  /user-subsidy-orchestrator/api/v1/vehicles:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles
+  /user-subsidy-orchestrator/api/v1/vehicles/qr-dynamic/{vehicleId}/validate:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles~1qr-dynamic~1{vehicleId}~1validate
+  /user-subsidy-orchestrator/api/v1/product/vehicle-category:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1product~1vehicle-category
+  /user-subsidy-orchestrator/api/v1/vehicles/qr-dynamic/{vehicleId}/status:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles~1qr-dynamic~1{vehicleId}~1status
+  /user-subsidy-orchestrator/api/v1/product/bbm-type:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1product~1bbm-type
+  /user-subsidy-orchestrator/api/v1/region/provinces:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1region~1provinces
+  /user-subsidy-orchestrator/api/v1/region/provinces/{provinceId}/cities/{cityId}/districts/{districtId}/villages:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1region~1provinces~1{provinceId}~1cities~1{cityId}~1districts~1{districtId}~1villages
+  /user-subsidy-orchestrator/api/v1/region/license-area-code:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1region~1license-area-code
+  /user-subsidy-orchestrator/api/v1/driver/{driverId}/set-pin:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1driver~1{driverId}~1set-pin
+  /user-subsidy-orchestrator/api/v1/vehicles/{vehicleId}/default:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles~1{vehicleId}~1default
+  /user-subsidy-orchestrator/api/v1/vehicles/dispute:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles~1dispute
+  /user-subsidy-orchestrator/api/v1/product/vehicle-type:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1product~1vehicle-type
+  /user-subsidy-orchestrator/api/v1/driver/default/vehicle:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1driver~1default~1vehicle
+  /user-subsidy-orchestrator/api/v1/product/customer-type:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1product~1customer-type
+  /user-subsidy-orchestrator/api/v1/vehicles/wheels:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles~1wheels
+  /user-subsidy-orchestrator/api/v1/region/provinces/{provinceId}/cities/{cityId}/districts:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1region~1provinces~1{provinceId}~1cities~1{cityId}~1districts
+  /user-subsidy-orchestrator/api/v1/vehicles/get-default:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles~1get-default
+  /user-subsidy-orchestrator/api/v1/vehicles/validate:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles~1validate
+  /user-subsidy-orchestrator/api/v1/driver/remove:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1driver~1remove
+  /user-subsidy-orchestrator/api/v2/driver/vehicle/revoke:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v2~1driver~1vehicle~1revoke
+  /user-subsidy-orchestrator/api/v1/driver/auth:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1driver~1auth
+  /user-subsidy-orchestrator/api/v1/driver/add:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1driver~1add
+  /user-subsidy-orchestrator/api/v1/vehicles/dispute-counter:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1vehicles~1dispute-counter
+  /user-subsidy-orchestrator/api/v1/driver/{driverId}/change-pin:
+    $ref: ./paths/vehicle.yaml#/paths/~1user-subsidy-orchestrator~1api~1v1~1driver~1{driverId}~1change-pin
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

@@ -1,0 +1,11 @@
+securitySchemes:
+  bearerAuth:
+    type: http
+    scheme: bearer
+    description: >-
+      Access token stored by the app and attached by its OkHttp interceptor as
+      `Authorization: Bearer <token>`. The interceptor adds the header only when the
+      request does not already carry one, refreshes an expired token first
+      (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on
+      token-related `errorType` values. Every request also carries `x-device-id`
+      (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.

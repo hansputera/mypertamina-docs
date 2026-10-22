@@ -1,0 +1,1739 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — auth
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: auth
+  description: auth endpoints recovered from the client
+paths:
+  /payment-orchestrator/api/v2/payment/otp:
+    post:
+      tags:
+      - auth
+      summary: POST /payment-orchestrator/api/v2/payment/otp
+      operationId: post_payment_orchestrator_api_v2_payment_otp
+      description: Reconstructed from `j.g` (`N5/j.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OneKlikOTPRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      x-source: j#g
+      x-evidence: jadx:N5/j.java
+      x-confidence: observed
+  /payment-orchestrator/api/v2/payment/otp/verify:
+    post:
+      tags:
+      - auth
+      summary: POST /payment-orchestrator/api/v2/payment/otp/verify
+      operationId: post_payment_orchestrator_api_v2_payment_otp_verify
+      description: Reconstructed from `j.h` (`N5/j.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OneKlikOTPVerify'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: j#h
+      x-evidence: jadx:N5/j.java
+      x-confidence: observed
+  /user/v1/customers/auth/pin:
+    put:
+      tags:
+      - auth
+      summary: PUT /user/v1/customers/auth/pin
+      operationId: put_user_v1_customers_auth_pin
+      description: Reconstructed from `s.i` (`N5/s.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePinRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: s#i
+      x-evidence: jadx:N5/s.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/registration/referral/check:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/registration/referral/check
+      operationId: post_user_orchestrator_api_v1_auth_registration_referral_check
+      description: Reconstructed from `r.A` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationReferralCheckRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      security: []
+      x-source: r#A
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/registration/otp/verify:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/registration/otp/verify
+      operationId: post_user_orchestrator_api_v1_auth_registration_otp_verify
+      description: Reconstructed from `r.c` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationOtpVerifyRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpRegistrationDto'
+        4XX: *id001
+      security: []
+      x-source: r#c
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/registration/otp/retry/request:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/registration/otp/retry/request
+      operationId: post_user_orchestrator_api_v1_auth_registration_otp_retry_request
+      description: Reconstructed from `r.d` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationOtpRetryRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResendOtpRegistrationDto'
+        4XX: *id001
+      security: []
+      x-source: r#d
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/sso:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/user/sso
+      operationId: post_user_orchestrator_api_v1_user_sso
+      description: Reconstructed from `r.e` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SsoRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SsoDto'
+        4XX: *id001
+      x-source: r#e
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/registration/otp/request:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/registration/otp/request
+      operationId: post_user_orchestrator_api_v1_auth_registration_otp_request
+      description: Reconstructed from `r.h` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationOtpRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpRegistrationDto'
+        4XX: *id001
+      security: []
+      x-source: r#h
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/logout:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/user/logout
+      operationId: post_user_orchestrator_api_v1_user_logout
+      description: Reconstructed from `r.logout` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: r#logout
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/forget-pin:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/forget-pin
+      operationId: post_user_orchestrator_api_v1_auth_forget_pin
+      description: Reconstructed from `r.n` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgetPinRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForgetPinDto'
+        4XX: *id001
+      security: []
+      x-source: r#n
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/login/otp/verify:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/login/otp/verify
+      operationId: post_user_orchestrator_api_v1_auth_login_otp_verify
+      description: Reconstructed from `r.o` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginOtpVerifyRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyOtpLoginDto'
+        4XX: *id001
+      security: []
+      x-source: r#o
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/registration/phone-number/check:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/registration/phone-number/check
+      operationId: post_user_orchestrator_api_v1_auth_registration_phone_number_check
+      description: Reconstructed from `r.p` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationPhoneNumberCheckRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      security: []
+      x-source: r#p
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/login/otp/request:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/login/otp/request
+      operationId: post_user_orchestrator_api_v1_auth_login_otp_request
+      description: Reconstructed from `r.q` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginOtpRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendOtpLoginDto'
+        4XX: *id001
+      security: []
+      x-source: r#q
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/login:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/login
+      operationId: post_user_orchestrator_api_v1_auth_login
+      description: Reconstructed from `r.r` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: x-geolocation
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginDataRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/response_onboarding_login_LoginDto'
+        4XX: *id001
+      security: []
+      x-source: r#r
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/registration:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/registration
+      operationId: post_user_orchestrator_api_v1_auth_registration
+      description: Reconstructed from `r.s` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationDataRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      security: []
+      x-source: r#s
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/login/otp/retry/request:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/login/otp/retry/request
+      operationId: post_user_orchestrator_api_v1_auth_login_otp_retry_request
+      description: Reconstructed from `r.t` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginOtpRetryRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResendOtpLoginDto'
+        4XX: *id001
+      security: []
+      x-source: r#t
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/reset-pin:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/reset-pin
+      operationId: post_user_orchestrator_api_v1_auth_reset_pin
+      description: Reconstructed from `r.v` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgetPinResetRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForgetPinResetDto'
+        4XX: *id001
+      security: []
+      x-source: r#v
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/retry/forget-pin:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/retry/forget-pin
+      operationId: post_user_orchestrator_api_v1_auth_retry_forget_pin
+      description: Reconstructed from `r.z` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgetPinRetryRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForgetPinRetryDto'
+        4XX: *id001
+      security: []
+      x-source: r#z
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/auth/refresh-token:
+    post:
+      tags:
+      - auth
+      summary: POST /user-orchestrator/api/v1/auth/refresh-token
+      operationId: post_user_orchestrator_api_v1_auth_refresh_token
+      description: Reconstructed from `l.a` (`N5/l.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshTokenRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefreshTokenDto'
+        4XX: *id001
+      security: []
+      x-source: l#a
+      x-evidence: jadx:N5/l.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/registration/{idNumber}/identity-number/check:
+    get:
+      tags:
+      - auth
+      summary: GET /user-subsidy-orchestrator/api/v1/registration/{idNumber}/identity-number/check
+      operationId: get_user_subsidy_orchestrator_api_v1_registration_idNumber_identity_number_check
+      description: Reconstructed from `t.I` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: idNumber
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidateIdNumberDto'
+        4XX: *id001
+      x-source: t#I
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/auth/otp-validation:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/auth/otp-validation
+      operationId: post_user_subsidy_orchestrator_api_v1_auth_otp_validation
+      description: Reconstructed from `t.J` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidateOtpLoginRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#J
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/driver/auth/relogin:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/driver/auth/relogin
+      operationId: post_user_subsidy_orchestrator_api_v1_driver_auth_relogin
+      description: Reconstructed from `t.N` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitLinkVehicleRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#N
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/registration/validate/email:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/registration/validate/email
+      operationId: post_user_subsidy_orchestrator_api_v1_registration_validate_email
+      description: Reconstructed from `t.P` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#P
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/auth/resend-otp:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/auth/resend-otp
+      operationId: post_user_subsidy_orchestrator_api_v1_auth_resend_otp
+      description: Reconstructed from `t.U` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResendOtpLoginRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#U
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/auth/login:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/auth/login
+      operationId: post_user_subsidy_orchestrator_api_v1_auth_login
+      description: Reconstructed from `t.Z` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/login_LoginRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/login_LoginDto'
+        4XX: *id001
+      x-source: t#Z
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/auth/profile:
+    get:
+      tags:
+      - auth
+      summary: GET /user-subsidy-orchestrator/api/v1/auth/profile
+      operationId: get_user_subsidy_orchestrator_api_v1_auth_profile
+      description: Reconstructed from `t.a` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileDto'
+        4XX: *id001
+      x-source: t#a
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/registration/validate/phone-number:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/registration/validate/phone-number
+      operationId: post_user_subsidy_orchestrator_api_v1_registration_validate_phone_number
+      description: Reconstructed from `t.a0` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#a0
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/auth/relogin:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/auth/relogin
+      operationId: post_user_subsidy_orchestrator_api_v1_auth_relogin
+      description: Reconstructed from `t.b0` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/login_LoginDto'
+        4XX: *id001
+      x-source: t#b0
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/auth/default-qr:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/auth/default-qr
+      operationId: post_user_subsidy_orchestrator_api_v1_auth_default_qr
+      description: Reconstructed from `t.e` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - $ref: '#/components/schemas/DefaultQrCodeDto'
+                - $ref: '#/components/schemas/VehicleQRDto'
+        4XX: *id001
+      x-source: t#e
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+      x-variants:
+      - x-source: t#k
+        x-evidence: jadx:N5/t.java
+        response: VehicleQRDto
+        request: &id002
+          $ref: '#/components/schemas/GetVehicleQRRequest'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: *id002
+  /user-subsidy-orchestrator/api/v1/auth/reset-password:
+    put:
+      tags:
+      - auth
+      summary: PUT /user-subsidy-orchestrator/api/v1/auth/reset-password
+      operationId: put_user_subsidy_orchestrator_api_v1_auth_reset_password
+      description: Reconstructed from `t.f` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#f
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/registration/rejected:
+    get:
+      tags:
+      - auth
+      summary: GET /user-subsidy-orchestrator/api/v1/registration/rejected
+      operationId: get_user_subsidy_orchestrator_api_v1_registration_rejected
+      description: Reconstructed from `t.f0` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RejectedDto'
+        4XX: *id001
+      x-source: t#f0
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/auth/forgot-password:
+    put:
+      tags:
+      - auth
+      summary: PUT /user-subsidy-orchestrator/api/v1/auth/forgot-password
+      operationId: put_user_subsidy_orchestrator_api_v1_auth_forgot_password
+      description: Reconstructed from `t.g0` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgetPasswordRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForgetPasswordDto'
+        4XX: *id001
+      x-source: t#g0
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/registration/validate/nik:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/registration/validate/nik
+      operationId: post_user_subsidy_orchestrator_api_v1_registration_validate_nik
+      description: Reconstructed from `t.h` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#h
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/auth/logout:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/auth/logout
+      operationId: post_user_subsidy_orchestrator_api_v1_auth_logout
+      description: Reconstructed from `t.logout` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#logout
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/registration:
+    post:
+      tags:
+      - auth
+      summary: POST /user-subsidy-orchestrator/api/v1/registration
+      operationId: post_user_subsidy_orchestrator_api_v1_registration
+      description: Reconstructed from `t.q` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#q
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/auth/change-password:
+    put:
+      tags:
+      - auth
+      summary: PUT /user-subsidy-orchestrator/api/v1/auth/change-password
+      operationId: put_user_subsidy_orchestrator_api_v1_auth_change_password
+      description: Reconstructed from `t.r` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePasswordRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#r
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/driver/{driverId}/reset-pin:
+    put:
+      tags:
+      - auth
+      summary: PUT /user-subsidy-orchestrator/api/v1/driver/{driverId}/reset-pin
+      operationId: put_user_subsidy_orchestrator_api_v1_driver_driverId_reset_pin
+      description: Reconstructed from `t.t` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: driverId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPinVehicleOwnerRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#t
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+components:
+  schemas:
+    AccountDomicileAddressRequest:
+      type: object
+      properties:
+        cityId:
+          type: string
+        districtId:
+          type: string
+        provinceId:
+          type: string
+        street:
+          type: string
+        villageId:
+          type: string
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    ChangePinRequest:
+      type: object
+      properties:
+        currentPin:
+          type: string
+        newPin:
+          type: string
+    Data_QrCode:
+      type: object
+      properties:
+        claimerName:
+          type: string
+        expiredAt:
+          type: string
+        id:
+          type: integer
+          format: int64
+        isDynamic:
+          type: boolean
+        isRideHailingActive:
+          type: boolean
+        lastResetQR:
+          type: string
+        licenseNumber:
+          type: string
+        productName:
+          type: string
+        qrDatetime:
+          type: string
+        qrOnly:
+          type: boolean
+        qrOnlyCreatedAt:
+          type: string
+        qrUniqueId:
+          type: string
+        quota:
+          type: number
+          format: double
+        remainingQuota:
+          type: number
+          format: double
+        wheelsNumber:
+          type: string
+    DefaultQrCodeDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/DefaultQrCodeDto_Data'
+        success:
+          type: boolean
+    DefaultQrCodeDto_Data:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        isNationalityIdSet:
+          type: boolean
+        isOwner:
+          type: boolean
+        isPasswordAlreadySet:
+          type: boolean
+        isPinSet:
+          type: boolean
+        nationalityId:
+          type: string
+        notification:
+          type: string
+        qr-code:
+          $ref: '#/components/schemas/Data_QrCode'
+        status:
+          $ref: '#/components/schemas/VehicleStatus'
+    ForgetPasswordDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ForgetPasswordDto_Data'
+        success:
+          type: boolean
+    ForgetPasswordDto_Data:
+      type: object
+      properties:
+        email:
+          type: string
+        forgotPasswordSession:
+          type: string
+        forgotPasswordSessionExpiresIn:
+          type: integer
+          format: int64
+    ForgetPasswordRequest:
+      type: object
+      properties:
+        nationalityId:
+          type: string
+    ForgetPinDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ForgetPinDto_Data'
+        success:
+          type: boolean
+    ForgetPinDto_Data:
+      type: object
+      properties:
+        attempt:
+          type: integer
+          format: int32
+        expireTokenCountdown:
+          type: integer
+          format: int64
+        requestCountdown:
+          type: integer
+          format: int64
+        type:
+          type: string
+    ForgetPinRequest:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+        otpType:
+          type: string
+    ForgetPinResetDto:
+      type: object
+      properties:
+        success:
+          type: boolean
+    ForgetPinResetRequest:
+      type: object
+      properties:
+        confirmationPIN:
+          type: string
+        mobileNumber:
+          type: string
+        newPIN:
+          type: string
+        token:
+          type: string
+    ForgetPinRetryDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ForgetPinRetryDto_Data'
+        success:
+          type: boolean
+    ForgetPinRetryDto_Data:
+      type: object
+      properties:
+        attempt:
+          type: integer
+          format: int32
+        expireTokenCountdown:
+          type: integer
+          format: int64
+        requestCountdown:
+          type: integer
+          format: int64
+        type:
+          type: string
+    ForgetPinRetryRequest:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+        otpType:
+          type: string
+    GetVehicleQRRequest:
+      type: object
+      properties:
+        vehicleId:
+          type: integer
+          format: int32
+      required:
+      - vehicleId
+    LoginDataRequest:
+      type: object
+      properties:
+        fcmToken:
+          type: string
+        isFreshInstall:
+          type: boolean
+        mobileNumber:
+          type: string
+        pin:
+          type: string
+    LoginDto_Data:
+      type: object
+      properties:
+        email:
+          type: string
+        isPhoneNumberVerified:
+          type: boolean
+        loginSession:
+          type: string
+        loginSessionExpiresIn:
+          type: integer
+          format: int32
+        otpCodeExpiresIn:
+          type: integer
+          format: int32
+        timeToResend:
+          type: integer
+          format: int32
+    LoginOtpRequest:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+        otpType:
+          type: string
+    LoginOtpRetryRequest:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+        otpType:
+          type: string
+    LoginOtpVerifyRequest:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+        otp:
+          type: string
+    OneKlikOTPRequest:
+      type: object
+      properties:
+        msisdn:
+          type: string
+        MsisdnId:
+          type: string
+        transactionId:
+          type: string
+    OneKlikOTPVerify:
+      type: object
+      properties:
+        otp:
+          type: string
+        transactionId:
+          type: string
+    ProfileDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ProfileDto_Data'
+        success:
+          type: boolean
+    ProfileDto_Data:
+      type: object
+      properties:
+        dob:
+          type: string
+        domicileAddress:
+          $ref: '#/components/schemas/profile_Address'
+        email:
+          type: string
+        hasGivenConsent:
+          type: boolean
+        isEmailVerified:
+          type: boolean
+        isPhoneNumberVerified:
+          type: boolean
+        isSingleProfile:
+          type: boolean
+        mobileNumber:
+          type: string
+        name:
+          type: string
+        nationalityId:
+          type: string
+        status:
+          type: string
+        vehicleCount:
+          type: integer
+          format: int32
+        vehicleCountSubtep:
+          type: integer
+          format: int32
+    RefreshTokenDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/RefreshTokenDto_Data'
+        success:
+          type: boolean
+    RefreshTokenDto_Data:
+      type: object
+      properties:
+        authToken:
+          type: string
+        authTokenExpired:
+          type: integer
+          format: int64
+        deliverySessionKey:
+          type: string
+        refreshToken:
+          type: string
+        refreshTokenExpired:
+          type: integer
+          format: int64
+    RefreshTokenRequest:
+      type: object
+      properties:
+        fcmToken:
+          type: string
+        refreshToken:
+          type: string
+    RegistrationDataRequest:
+      type: object
+      properties:
+        fcmToken:
+          type: string
+        mobileNumber:
+          type: string
+        name:
+          type: string
+        pin:
+          type: string
+        privacyPolicy:
+          type: boolean
+        referralCode:
+          type: string
+    RegistrationOtpRequest:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+        otpType:
+          type: string
+    RegistrationOtpRetryRequest:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+        otpType:
+          type: string
+    RegistrationOtpVerifyRequest:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+        otp:
+          type: string
+    RegistrationPhoneNumberCheckRequest:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+    RegistrationReferralCheckRequest:
+      type: object
+      properties:
+        referralCode:
+          type: string
+    RegistrationRequest:
+      type: object
+      properties:
+        dob:
+          type: string
+        domicileAddress:
+          $ref: '#/components/schemas/AccountDomicileAddressRequest'
+        email:
+          type: string
+        name:
+          type: string
+        nationalityId:
+          type: string
+        nationalityIdImage:
+          type: string
+        password:
+          type: string
+        phoneNumber:
+          type: string
+        registrationNumberBucket:
+          type: string
+        registrationNumberFileName:
+          type: string
+    RejectedDataDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        reason:
+          type: string
+        userId:
+          type: integer
+          format: int64
+      required:
+      - id
+      - userId
+    RejectedDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/RejectedDataDto'
+        success:
+          type: boolean
+      required:
+      - success
+    ResendOtpLoginDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ResendOtpLoginDto_Data'
+        success:
+          type: boolean
+    ResendOtpLoginDto_Data:
+      type: object
+      properties:
+        attempt:
+          type: integer
+          format: int32
+        expireTokenCountdown:
+          type: integer
+          format: int64
+        requestCountdown:
+          type: integer
+          format: int64
+        type:
+          type: string
+    ResendOtpLoginRequest:
+      type: object
+      properties:
+        loginSession:
+          type: string
+    ResendOtpRegistrationDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ResendOtpRegistrationDto_Data'
+        success:
+          type: boolean
+    ResendOtpRegistrationDto_Data:
+      type: object
+      properties:
+        attempt:
+          type: integer
+          format: int32
+        expireTokenCountdown:
+          type: integer
+          format: int64
+        requestCountdown:
+          type: integer
+          format: int64
+        type:
+          type: string
+    ResetPasswordRequest:
+      type: object
+      properties:
+        key:
+          type: string
+        password:
+          type: string
+    ResetPinVehicleOwnerRequest:
+      type: object
+      properties:
+        password:
+          type: string
+        pin:
+          type: string
+        vehicleId:
+          type: string
+    SendOtpLoginDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SendOtpLoginDto_Data'
+        success:
+          type: boolean
+    SendOtpLoginDto_Data:
+      type: object
+      properties:
+        attempt:
+          type: integer
+          format: int32
+        expireTokenCountdown:
+          type: integer
+          format: int64
+        requestCountdown:
+          type: integer
+          format: int64
+        type:
+          type: string
+    SendOtpRegistrationDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SendOtpRegistrationDto_Data'
+        success:
+          type: boolean
+    SendOtpRegistrationDto_Data:
+      type: object
+      properties:
+        attempt:
+          type: integer
+          format: int32
+        expireTokenCountdown:
+          type: integer
+          format: int64
+        requestCountdown:
+          type: integer
+          format: int64
+        type:
+          type: string
+    SsoDto:
+      type: object
+      properties:
+        data:
+          type: object
+          additionalProperties: {}
+        success:
+          type: boolean
+    SsoRequest:
+      type: object
+      properties:
+        partnerCode:
+          type: string
+    SubmitLinkVehicleRequest:
+      type: object
+      properties:
+        bbmType:
+          type: string
+        customerType:
+          type: string
+        default:
+          type: boolean
+        licensePlate:
+          type: string
+        nationalityId:
+          type: string
+        pin:
+          type: string
+        vehicleTypeId:
+          type: integer
+          format: int32
+      required:
+      - default
+    UpdatePasswordRequest:
+      type: object
+      properties:
+        new:
+          type: string
+        old:
+          type: string
+    ValidateIdNumberDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ValidateIdNumberDto_Data'
+        success:
+          type: boolean
+    ValidateIdNumberDto_Data:
+      type: object
+      properties:
+        isExist:
+          type: boolean
+    ValidateOtpLoginRequest:
+      type: object
+      properties:
+        loginSession:
+          type: string
+        otp:
+          type: string
+    VehicleQRDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/VehicleQRDto_Data'
+        success:
+          type: boolean
+    VehicleQRDto_Data:
+      type: object
+      properties:
+        claimerName:
+          type: string
+        createdAt:
+          type: string
+        expiredAt:
+          type: string
+        id:
+          type: integer
+          format: int32
+        licenseNumber:
+          type: string
+        nationalityId:
+          type: string
+        productName:
+          type: string
+        qrDatetime:
+          type: string
+        qrOnly:
+          type: boolean
+        qrOnlyCreatedAt:
+          type: string
+        qrUniqueId:
+          type: string
+        quota:
+          type: number
+          format: double
+        remainingQuota:
+          type: number
+          format: double
+        wheelsNumber:
+          type: string
+    VehicleStatus:
+      type: string
+      enum:
+      - PERMANENT_BLOCKED
+      - BLOCKED
+      - SUBMIT
+      - APPROVE
+      - REJECT
+      - FAILED
+      - DRAFTED
+      - NOT_FOUND
+      - QR_BLOCKED
+      - DISPUTE_NEED_REVIEW
+      - DISPUTE_APPEAL_SUBMITTED
+      - QR_EXPIRED
+    VerifyOtpLoginDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/VerifyOtpLoginDto_Data'
+        success:
+          type: boolean
+    VerifyOtpLoginDto_Data:
+      type: object
+      properties:
+        authToken:
+          type: string
+        authTokenExpired:
+          type: integer
+          format: int64
+        deliverySessionKey:
+          type: string
+        name:
+          type: string
+        refreshToken:
+          type: string
+        refreshTokenExpired:
+          type: integer
+          format: int64
+    VerifyOtpRegistrationDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/VerifyOtpRegistrationDto_Data'
+        success:
+          type: boolean
+    VerifyOtpRegistrationDto_Data:
+      type: object
+      properties:
+        authToken:
+          type: string
+        authTokenExpired:
+          type: integer
+          format: int64
+        deliverySessionKey:
+          type: string
+        name:
+          type: string
+        refreshToken:
+          type: string
+        refreshTokenExpired:
+          type: integer
+          format: int64
+    login_LoginDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/LoginDto_Data'
+        success:
+          type: boolean
+    login_LoginRequest:
+      type: object
+      properties:
+        nationalityId:
+          type: string
+        password:
+          type: string
+    onboarding_login_LoginDto_Data:
+      type: object
+      properties:
+        authToken:
+          type: string
+        authTokenExpired:
+          type: integer
+          format: int64
+        deliverySessionKey:
+          type: string
+        name:
+          type: string
+        refreshToken:
+          type: string
+        refreshTokenExpired:
+          type: integer
+          format: int64
+    profile_Address:
+      type: object
+      properties:
+        city:
+          type: string
+        district:
+          type: string
+        province:
+          type: string
+        street:
+          type: string
+        village:
+          type: string
+    response_onboarding_login_LoginDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/onboarding_login_LoginDto_Data'
+        success:
+          type: boolean
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

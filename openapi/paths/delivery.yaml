@@ -1,0 +1,1400 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — delivery
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: delivery
+  description: delivery endpoints recovered from the client
+paths:
+  /customer/v1/delivery-order/{orderId}/ratings/{runnerId}:
+    post:
+      tags:
+      - delivery
+      summary: POST /customer/v1/delivery-order/{orderId}/ratings/{runnerId}
+      operationId: post_customer_v1_delivery_order_orderId_ratings_runnerId
+      description: Reconstructed from `c.a` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: runnerId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunnerRatingRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      x-source: c#a
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/delivery-order:
+    post:
+      tags:
+      - delivery
+      summary: POST /customer/v1/delivery-order
+      operationId: post_customer_v1_delivery_order
+      description: Reconstructed from `c.b` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDeliveryServiceOrderRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateDeliveryServiceOrderDto'
+        4XX: *id001
+      x-source: c#b
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/delivery-order/merchant/nearby:
+    get:
+      tags:
+      - delivery
+      summary: GET /customer/v1/delivery-order/merchant/nearby
+      operationId: get_customer_v1_delivery_order_merchant_nearby
+      description: Reconstructed from `c.c` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: lat
+        in: query
+        required: false
+        schema:
+          type: number
+          format: double
+      - name: lon
+        in: query
+        required: false
+        schema:
+          type: number
+          format: double
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NearbyMerchantDto'
+        4XX: *id001
+      x-source: c#c
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/delivery-order/{orderId}/checkout:
+    post:
+      tags:
+      - delivery
+      summary: POST /customer/v1/delivery-order/{orderId}/checkout
+      operationId: post_customer_v1_delivery_order_orderId_checkout
+      description: Reconstructed from `c.e` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutDeliveryServiceOrderRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: c#e
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/delivery-order/{orderId}/cancel:
+    post:
+      tags:
+      - delivery
+      summary: POST /customer/v1/delivery-order/{orderId}/cancel
+      operationId: post_customer_v1_delivery_order_orderId_cancel
+      description: Reconstructed from `c.g` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelOrderRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: c#g
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/delivery-order/{orderId}/acquired-point-estimation:
+    post:
+      tags:
+      - delivery
+      summary: POST /customer/v1/delivery-order/{orderId}/acquired-point-estimation
+      operationId: post_customer_v1_delivery_order_orderId_acquired_point_estimation
+      description: Reconstructed from `c.j` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryServiceReceivedPointDto'
+        4XX: *id001
+      x-source: c#j
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/delivery-order/{orderId}/order-cancelation:
+    get:
+      tags:
+      - delivery
+      summary: GET /customer/v1/delivery-order/{orderId}/order-cancelation
+      operationId: get_customer_v1_delivery_order_orderId_order_cancelation
+      description: Reconstructed from `c.k` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CancellationReasonDetailDto'
+        4XX: *id001
+      x-source: c#k
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v2/app-version:
+    put:
+      tags:
+      - delivery
+      summary: PUT /customer/v2/app-version
+      operationId: put_customer_v2_app_version
+      description: Reconstructed from `c.l` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckAppVersionRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: c#l
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/reason-of-cancelation:
+    get:
+      tags:
+      - delivery
+      summary: GET /customer/v1/reason-of-cancelation
+      operationId: get_customer_v1_reason_of_cancelation
+      description: Reconstructed from `c.m` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryServiceCancellationReasonDto'
+        4XX: *id001
+      x-source: c#m
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/delivery-order/{orderId}/tracking-status:
+    get:
+      tags:
+      - delivery
+      summary: GET /customer/v1/delivery-order/{orderId}/tracking-status
+      operationId: get_customer_v1_delivery_order_orderId_tracking_status
+      description: Reconstructed from `c.n` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrackDeliveryServiceProgressDto'
+        4XX: *id001
+      x-source: c#n
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/rating-tags:
+    get:
+      tags:
+      - delivery
+      summary: GET /customer/v1/rating-tags
+      operationId: get_customer_v1_rating_tags
+      description: Reconstructed from `c.o` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunnerRatingTagDto'
+        4XX: *id001
+      x-source: c#o
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/delivery-order/{orderId}:
+    get:
+      tags:
+      - delivery
+      summary: GET /customer/v1/delivery-order/{orderId}
+      operationId: get_customer_v1_delivery_order_orderId
+      description: Reconstructed from `c.q` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryServiceOrderDetailDto'
+        4XX: *id001
+      x-source: c#q
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /delivery/v1/addresses/me:
+    post:
+      tags:
+      - delivery
+      summary: POST /delivery/v1/addresses/me
+      operationId: post_delivery_v1_addresses_me
+      description: Reconstructed from `d.a` (`N5/d.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddAddressRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: d#a
+      x-evidence: jadx:N5/d.java
+      x-confidence: observed
+    get:
+      tags:
+      - delivery
+      summary: GET /delivery/v1/addresses/me
+      operationId: get_delivery_v1_addresses_me
+      description: Reconstructed from `d.c` (`N5/d.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryServiceSavedAddressDto'
+        4XX: *id001
+      x-source: d#c
+      x-evidence: jadx:N5/d.java
+      x-confidence: observed
+  /delivery/v1/locations/places/search:
+    get:
+      tags:
+      - delivery
+      summary: GET /delivery/v1/locations/places/search
+      operationId: get_delivery_v1_locations_places_search
+      description: Reconstructed from `d.b` (`N5/d.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: keyword
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchDeliveryServiceAddressByNameDto'
+        4XX: *id001
+      x-source: d#b
+      x-evidence: jadx:N5/d.java
+      x-confidence: observed
+  /delivery/v1/addresses/me/{addressId}:
+    delete:
+      tags:
+      - delivery
+      summary: DELETE /delivery/v1/addresses/me/{addressId}
+      operationId: delete_delivery_v1_addresses_me_addressId
+      description: Reconstructed from `d.d` (`N5/d.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: addressId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: d#d
+      x-evidence: jadx:N5/d.java
+      x-confidence: observed
+    put:
+      tags:
+      - delivery
+      summary: PUT /delivery/v1/addresses/me/{addressId}
+      operationId: put_delivery_v1_addresses_me_addressId
+      description: Reconstructed from `d.e` (`N5/d.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: addressId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/address_UpdateAddressRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: d#e
+      x-evidence: jadx:N5/d.java
+      x-confidence: observed
+  /delivery/v1/addresses/me/default/{addressId}:
+    put:
+      tags:
+      - delivery
+      summary: PUT /delivery/v1/addresses/me/default/{addressId}
+      operationId: put_delivery_v1_addresses_me_default_addressId
+      description: Reconstructed from `d.f` (`N5/d.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: addressId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: d#f
+      x-evidence: jadx:N5/d.java
+      x-confidence: observed
+  /delivery/v1/locations/places/detail:
+    get:
+      tags:
+      - delivery
+      summary: GET /delivery/v1/locations/places/detail
+      operationId: get_delivery_v1_locations_places_detail
+      description: Reconstructed from `d.g` (`N5/d.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: sourceOfLocation
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: placeId
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetDeliveryServiceAddressDetailDto'
+        4XX: *id001
+      x-source: d#g
+      x-evidence: jadx:N5/d.java
+      x-confidence: observed
+  /delivery/v1/locations/places/geocode:
+    get:
+      tags:
+      - delivery
+      summary: GET /delivery/v1/locations/places/geocode
+      operationId: get_delivery_v1_locations_places_geocode
+      description: Reconstructed from `d.h` (`N5/d.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: lat
+        in: query
+        required: false
+        schema:
+          type: number
+          format: double
+      - name: lng
+        in: query
+        required: false
+        schema:
+          type: number
+          format: double
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchDeliveryServiceAddressByGeocodeDto'
+        4XX: *id001
+      x-source: d#h
+      x-evidence: jadx:N5/d.java
+      x-confidence: observed
+  /customer/v1/onboarding-status/completed:
+    put:
+      tags:
+      - delivery
+      summary: PUT /customer/v1/onboarding-status/completed
+      operationId: put_customer_v1_onboarding_status_completed
+      description: Reconstructed from `s.d` (`N5/s.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: s#d
+      x-evidence: jadx:N5/s.java
+      x-confidence: observed
+  /catalogue/v1/customers/general-delivery-product:
+    get:
+      tags:
+      - delivery
+      summary: GET /catalogue/v1/customers/general-delivery-product
+      operationId: get_catalogue_v1_customers_general_delivery_product
+      description: Reconstructed from `a.a` (`N5/a.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneralProductsDto'
+        4XX: *id001
+      x-source: a#a
+      x-evidence: jadx:N5/a.java
+      x-confidence: observed
+components:
+  schemas:
+    AddAddressRequest:
+      type: object
+      properties:
+        customName:
+          type: string
+        description:
+          type: string
+        district:
+          type: string
+        formattedAddress:
+          type: string
+        label:
+          type: string
+        location:
+          $ref: '#/components/schemas/AddAddressRequest_Location'
+        name:
+          type: string
+        province:
+          type: string
+        recipientMobileNumber:
+          type: string
+        recipientName:
+          type: string
+        street:
+          type: string
+        subDistrict:
+          type: string
+        village:
+          type: string
+        zipCode:
+          type: string
+    AddAddressRequest_Location:
+      type: object
+      properties:
+        coordinates:
+          type: array
+          items:
+            type: number
+            format: double
+        type:
+          type: string
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    CancelOrderRequest:
+      type: object
+      properties:
+        reasonOfCancelation:
+          type: string
+    CancellationReasonDetailDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        data:
+          $ref: '#/components/schemas/CancellationReasonDetailDto_Data'
+        message:
+          type: string
+        success:
+          type: boolean
+    CancellationReasonDetailDto_Data:
+      type: object
+      properties:
+        createdAt:
+          type: string
+        id:
+          type: string
+        orderId:
+          type: string
+        reasons:
+          type: array
+          items:
+            type: string
+        type:
+          type: string
+        updatedAt:
+          type: string
+    CheckAppVersionRequest:
+      type: object
+      properties:
+        deviceType:
+          type: string
+    CheckoutDeliveryServiceOrderRequest:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CheckoutDeliveryServiceOrderRequest_Item'
+    CheckoutDeliveryServiceOrderRequest_Item:
+      type: object
+      properties:
+        category:
+          type: string
+        measurement:
+          type: string
+        merchantProductId:
+          type: string
+        name:
+          type: string
+        net:
+          type: number
+          format: float
+        price:
+          type: integer
+          format: int32
+        quantity:
+          type: integer
+          format: int32
+        variant:
+          type: string
+      required:
+      - net
+      - price
+      - quantity
+    CreateDeliveryServiceOrderDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CreateDeliveryServiceOrderDto_Data'
+    CreateDeliveryServiceOrderDto_Data:
+      type: object
+      properties:
+        availablePaymentSources:
+          type: array
+          items:
+            type: string
+        claimedPoint:
+          type: integer
+          format: int32
+        createdAt:
+          type: string
+        deliveryAddress:
+          $ref: '#/components/schemas/Data_DeliveryAddress'
+        deliveryCost:
+          type: integer
+          format: int32
+        deliveryDescription:
+          type: string
+        distanceInKm:
+          type: integer
+          format: int32
+        id:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/order_CreateDeliveryServiceOrderDto_Data_Item'
+        orderStatus:
+          type: string
+        paymentReferenceNumber:
+          type: string
+        paymentStatus:
+          type: string
+        sourceOfFund:
+          type: string
+        totalAmount:
+          type: integer
+          format: int32
+        transactionId:
+          type: string
+        updatedAt:
+          type: string
+    CreateDeliveryServiceOrderDto_Data_DeliveryAddress_Location:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: double
+        lon:
+          type: number
+          format: double
+    CreateDeliveryServiceOrderRequest:
+      type: object
+      properties:
+        deliveryAddress:
+          $ref: '#/components/schemas/CreateDeliveryServiceOrderRequest_DeliveryAddress'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreateDeliveryServiceOrderRequest_Item'
+    CreateDeliveryServiceOrderRequest_DeliveryAddress:
+      type: object
+      properties:
+        description:
+          type: string
+        formattedAddress:
+          type: string
+        location:
+          $ref: '#/components/schemas/DeliveryAddress_Location'
+        name:
+          type: string
+        recipientMobileNumber:
+          type: string
+        recipientName:
+          type: string
+        street:
+          type: string
+    CreateDeliveryServiceOrderRequest_Item:
+      type: object
+      properties:
+        category:
+          type: string
+        generalProductId:
+          type: string
+        name:
+          type: string
+        net:
+          type: number
+          format: double
+        quantity:
+          type: integer
+          format: int32
+        variant:
+          type: string
+      required:
+      - net
+      - quantity
+    DataItem:
+      type: object
+      properties:
+        address:
+          $ref: '#/components/schemas/merchant_Address'
+        agentNumber:
+          type: string
+        createdAt:
+          type: string
+        id:
+          type: string
+        location:
+          $ref: '#/components/schemas/merchant_Location'
+        mor:
+          type: string
+        name:
+          type: string
+        paymentSources:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentSourcesItem'
+        phoneNumber:
+          type: string
+        serviceStatus:
+          type: boolean
+        updatedAt:
+          type: string
+    Data_CustomerRating:
+      type: object
+      properties:
+        tags:
+          type: array
+          items:
+            type: string
+        value:
+          type: integer
+          format: int32
+    Data_DeliveryAddress:
+      type: object
+      properties:
+        description:
+          type: string
+        formattedAddress:
+          type: string
+        location:
+          $ref: '#/components/schemas/CreateDeliveryServiceOrderDto_Data_DeliveryAddress_Location'
+        name:
+          type: string
+        recipientMobileNumber:
+          type: string
+        recipientName:
+          type: string
+        street:
+          type: string
+    Data_Location:
+      type: object
+      properties:
+        coordinates:
+          type: array
+          items:
+            type: number
+            format: double
+        type:
+          type: string
+    Data_Runner:
+      type: object
+      properties:
+        id:
+          type: string
+        mobileNumber:
+          type: string
+        name:
+          type: string
+        profileImageUrl:
+          type: string
+    Data_RunnerRating:
+      type: object
+      properties:
+        tags:
+          type: array
+          items:
+            type: string
+        value:
+          type: integer
+          format: int32
+    DeliveryAddress_Location:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: double
+        lon:
+          type: number
+          format: double
+      required:
+      - lat
+      - lon
+    DeliveryServiceCancellationReasonDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            type: string
+    DeliveryServiceOrderDetailDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/DeliveryServiceOrderDetailDto_Data'
+    DeliveryServiceOrderDetailDto_Data:
+      type: object
+      properties:
+        childMerchant:
+          $ref: '#/components/schemas/order_DeliveryServiceOrderDetailDto_Data_ChildMerchant'
+        claimedPoint:
+          type: integer
+          format: int32
+        createdAt:
+          type: string
+        customerRating:
+          $ref: '#/components/schemas/Data_CustomerRating'
+        deliveryAddress:
+          $ref: '#/components/schemas/order_DeliveryServiceOrderDetailDto_Data_DeliveryAddress'
+        deliveryCost:
+          type: integer
+          format: int64
+        deliveryDescription:
+          type: string
+        id:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/order_DeliveryServiceOrderDetailDto_Data_Item'
+        orderStatus:
+          type: string
+        paymentReferenceNumber:
+          type: string
+        paymentStatus:
+          type: string
+        runner:
+          $ref: '#/components/schemas/Data_Runner'
+        runnerRating:
+          $ref: '#/components/schemas/Data_RunnerRating'
+        sourceOfFund:
+          type: string
+        totalAmount:
+          type: integer
+          format: int64
+        transactionId:
+          type: string
+    DeliveryServiceOrderDetailDto_Data_DeliveryAddress_Location:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: double
+        lon:
+          type: number
+          format: double
+    DeliveryServiceReceivedPointDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/DeliveryServiceReceivedPointDto_Data'
+    DeliveryServiceReceivedPointDto_Data:
+      type: object
+      properties:
+        estimatedPoint:
+          type: integer
+          format: int32
+    DeliveryServiceSavedAddressDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeliveryServiceSavedAddressDto_Data'
+    DeliveryServiceSavedAddressDto_Data:
+      type: object
+      properties:
+        createdAt:
+          type: string
+        customName:
+          type: string
+        description:
+          type: string
+        district:
+          type: string
+        formattedAddress:
+          type: string
+        id:
+          type: string
+        isDefault:
+          type: boolean
+        label:
+          type: string
+        location:
+          $ref: '#/components/schemas/Data_Location'
+        name:
+          type: string
+        province:
+          type: string
+        recipientMobileNumber:
+          type: string
+        recipientName:
+          type: string
+        street:
+          type: string
+        subDistrict:
+          type: string
+        updatedAt:
+          type: string
+        village:
+          type: string
+        zipCode:
+          type: string
+    EstimatedPrice:
+      type: object
+      properties:
+        max:
+          type: integer
+          format: int32
+        min:
+          type: integer
+          format: int32
+    GeneralProductsDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/GeneralProductsDto_Data'
+    GeneralProductsDto_Data:
+      type: object
+      properties:
+        category:
+          type: string
+        createdAt:
+          type: string
+        description:
+          type: string
+        estimatedPrice:
+          $ref: '#/components/schemas/EstimatedPrice'
+        generalProductId:
+          type: string
+        imageUrl:
+          type: string
+        measurement:
+          type: string
+        name:
+          type: string
+        net:
+          type: number
+          format: float
+        updatedAt:
+          type: string
+        variant:
+          type: string
+    GetDeliveryServiceAddressDetailDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GetDeliveryServiceAddressDetailDto_Data'
+    GetDeliveryServiceAddressDetailDto_Data:
+      type: object
+      properties:
+        district:
+          type: string
+        formattedAddress:
+          type: string
+        location:
+          $ref: '#/components/schemas/address_GetDeliveryServiceAddressDetailDto_Data_Location'
+        name:
+          type: string
+        province:
+          type: string
+        street:
+          type: string
+        subDistrict:
+          type: string
+        village:
+          type: string
+        zipCode:
+          type: string
+    NearbyMerchantDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataItem'
+        message:
+          type: string
+        status:
+          type: string
+        success:
+          type: boolean
+    PaymentSourcesItem:
+      type: object
+      properties:
+        mId:
+          type: string
+        provider:
+          type: string
+        tId:
+          type: string
+    RunnerRatingRequest:
+      type: object
+      properties:
+        rating:
+          type: integer
+          format: int32
+        tags:
+          type: array
+          items:
+            type: string
+    RunnerRatingTagDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            type: string
+    SearchDeliveryServiceAddressByGeocodeDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SearchDeliveryServiceAddressByGeocodeDto_Data'
+    SearchDeliveryServiceAddressByGeocodeDto_Data:
+      type: object
+      properties:
+        formattedAdress:
+          type: string
+        location:
+          $ref: '#/components/schemas/address_SearchDeliveryServiceAddressByGeocodeDto_Data_Location'
+        name:
+          type: string
+        placeId:
+          type: string
+    SearchDeliveryServiceAddressByNameDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchDeliveryServiceAddressByNameDto_Data'
+    SearchDeliveryServiceAddressByNameDto_Data:
+      type: object
+      properties:
+        formattedAdress:
+          type: string
+        location:
+          $ref: '#/components/schemas/address_SearchDeliveryServiceAddressByNameDto_Data_Location'
+        name:
+          type: string
+        placeId:
+          type: string
+    TrackDeliveryServiceProgressDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data'
+    TrackDeliveryServiceProgressDto_Data:
+      type: object
+      properties:
+        activities:
+          $ref: '#/components/schemas/order_TrackDeliveryServiceProgressDto_Data_Activities'
+        id:
+          type: string
+        lastActivity:
+          type: string
+        orderId:
+          type: string
+    TrackDeliveryServiceProgressDto_Data_Activities_Delivered:
+      type: object
+      properties:
+        status:
+          type: boolean
+        timestamp:
+          type: string
+    TrackDeliveryServiceProgressDto_Data_Activities_Done:
+      type: object
+      properties:
+        status:
+          type: boolean
+        timestamp:
+          type: string
+    TrackDeliveryServiceProgressDto_Data_Activities_OnDelivery:
+      type: object
+      properties:
+        status:
+          type: boolean
+        timestamp:
+          type: string
+    TrackDeliveryServiceProgressDto_Data_Activities_OrderPrepared:
+      type: object
+      properties:
+        status:
+          type: boolean
+        timestamp:
+          type: string
+    TrackDeliveryServiceProgressDto_Data_Activities_OrderReceived:
+      type: object
+      properties:
+        status:
+          type: boolean
+        timestamp:
+          type: string
+    UpdateAddressRequest_Location:
+      type: object
+      properties:
+        coordinates:
+          type: array
+          items:
+            type: number
+            format: double
+        type:
+          type: string
+    address_GetDeliveryServiceAddressDetailDto_Data_Location:
+      type: object
+      properties:
+        coordinates:
+          type: array
+          items:
+            type: number
+            format: double
+        type:
+          type: string
+    address_SearchDeliveryServiceAddressByGeocodeDto_Data_Location:
+      type: object
+      properties:
+        coordinates:
+          type: array
+          items:
+            type: number
+            format: double
+        type:
+          type: string
+    address_SearchDeliveryServiceAddressByNameDto_Data_Location:
+      type: object
+      properties:
+        coordinates:
+          type: array
+          items:
+            type: number
+            format: double
+        type:
+          type: string
+    address_UpdateAddressRequest:
+      type: object
+      properties:
+        customName:
+          type: string
+        description:
+          type: string
+        district:
+          type: string
+        formattedAddress:
+          type: string
+        label:
+          type: string
+        location:
+          $ref: '#/components/schemas/UpdateAddressRequest_Location'
+        name:
+          type: string
+        province:
+          type: string
+        recipientMobileNumber:
+          type: string
+        recipientName:
+          type: string
+        street:
+          type: string
+        subDistrict:
+          type: string
+        village:
+          type: string
+        zipCode:
+          type: string
+    merchant_Address:
+      type: object
+      properties:
+        district:
+          type: string
+        province:
+          type: string
+        street:
+          type: string
+        subDistrict:
+          type: string
+        village:
+          type: string
+        zipCode:
+          type: string
+    merchant_Location:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: double
+        lon:
+          type: number
+          format: double
+    order_CreateDeliveryServiceOrderDto_Data_Item:
+      type: object
+      properties:
+        category:
+          type: string
+        generalProductId:
+          type: string
+        measurement:
+          type: string
+        merchantProductId:
+          type: string
+        name:
+          type: string
+        net:
+          type: number
+          format: double
+        price:
+          type: integer
+          format: int32
+        quantity:
+          type: integer
+          format: int32
+        variant:
+          type: string
+    order_DeliveryServiceOrderDetailDto_Data_ChildMerchant:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+    order_DeliveryServiceOrderDetailDto_Data_DeliveryAddress:
+      type: object
+      properties:
+        description:
+          type: string
+        formattedAddress:
+          type: string
+        location:
+          $ref: '#/components/schemas/DeliveryServiceOrderDetailDto_Data_DeliveryAddress_Location'
+        name:
+          type: string
+        recipientMobileNumber:
+          type: string
+        recipientName:
+          type: string
+        street:
+          type: string
+    order_DeliveryServiceOrderDetailDto_Data_Item:
+      type: object
+      properties:
+        generalProductId:
+          type: string
+        measurement:
+          type: string
+        merchantProductId:
+          type: string
+        name:
+          type: string
+        net:
+          type: number
+          format: float
+        price:
+          type: integer
+          format: int32
+        quantity:
+          type: integer
+          format: int32
+    order_TrackDeliveryServiceProgressDto_Data_Activities:
+      type: object
+      properties:
+        delivered:
+          $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_Delivered'
+        done:
+          $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_Done'
+        onDelivery:
+          $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_OnDelivery'
+        orderPrepared:
+          $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_OrderPrepared'
+        orderReceived:
+          $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_OrderReceived'
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

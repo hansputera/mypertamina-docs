@@ -1,0 +1,100 @@
+# Third-party and non-API destinations referenced by the client.
+#
+# No request/response contracts are modelled here: these are SDK-internal or web
+# destinations, and the app does not define their payloads. Listing a host here is
+# an observation about a string literal or an SDK constant, not a verified API.
+openapi: 3.1.0
+info:
+  title: MyPertamina client — third-party destinations (inventory only)
+  version: 4.8.5-326
+  description: >-
+    Destinations the app refers to outside its own `api.mypertamina.id` surface.
+    Contracts are intentionally absent. Use this as a pointer for a runtime capture
+    pass, not as a specification.
+paths: {}
+x-services:
+  - host: sdk.iad-01.braze.com
+    sdk: Braze
+    role: push, in-app messages, user attributes
+    trigger: Braze SDK initialisation; `handleBrazeRemoteMessage` short-circuits FCM
+    confidence: observed
+  - host: sondheim.braze.com
+    sdk: Braze
+    role: alternate Braze cluster endpoint (SDK constant)
+    confidence: observed
+  - host: firebaseinstallations.googleapis.com
+    sdk: Firebase Installations
+    role: installation id / token
+    confidence: observed
+  - host: firebaseremoteconfig.googleapis.com
+    sdk: Firebase Remote Config
+    role: remote configuration fetch
+    confidence: observed
+  - host: firebaseremoteconfigrealtime.googleapis.com
+    sdk: Firebase Remote Config (realtime)
+    role: realtime config stream
+    confidence: observed
+  - host: firebase-settings.crashlytics.com
+    sdk: Firebase Crashlytics
+    role: crash report settings
+    confidence: observed
+  - host: app-measurement.com
+    sdk: Google Analytics for Firebase
+    role: analytics event upload
+    confidence: observed
+  - host: www.googleadservices.com
+    sdk: Google Ads / Play Services
+    role: install attribution and deeplink measurement
+    confidence: observed
+  - host: pagead2.googlesyndication.com
+    sdk: Google Ads
+    role: ad measurement ping
+    confidence: observed
+  - host: edd-web.linkaja.com
+    api: LinkAja
+    role: hosted payment page (`/v1/payment`), opened in a WebView
+    confidence: observed
+  - host: payment.linkaja.id
+    api: LinkAja
+    role: direct-debit enablement page
+    confidence: observed
+  - host: mypertamina.page.link
+    sdk: Firebase Dynamic Links
+    role: deep-link resolution; targets resolved to app routes
+    confidence: observed
+x-static-links:
+  - host: link.mypertamina.id
+    role: deep-link host declared in the manifest intent filter (not an API)
+  - host: mobile.mypertamina.id
+    role: FAQ / help articles opened in a browser
+  - host: assets.mypertamina.id
+    role: image and asset CDN
+  - host: microsites.mypertamina.id
+    role: microsites and policy pages loaded in WebView
+  - host: loyalty.mypertamina.id
+    role: loyalty/voucher web landing and payment result pages
+  - host: subsiditepat.mypertamina.id
+    role: subsidised-fuel programme web properties
+  - host: spklu.mypertamina.id
+    role: EV charging microsite (requires token in query)
+  - host: webchat.mypertamina.id
+    role: customer chat WebView
+  - host: mypertamina.kios.brightgas.co.id
+    role: BrightGas kiosk ordering web flow
+  - host: pds135.com
+    role: delivery-service web property (inferred from a single literal)
+  - host: fonts.googleapis.com
+    role: Google Fonts stylesheet
+  - host: www.bca.co.id
+    role: transfer instructions (help link)
+  - host: help.shopee.co.id
+    role: ShopeePay top-up instructions (help link)
+  - host: www.ovo.id
+    role: OVO top-up instructions (help link)
+  - host: gopay.co.id
+    role: GoPay top-up instructions (help link)
+  - host: www.linkaja.id
+    role: LinkAja top-up instructions (help link)
+x-limitations:
+  - No third-party request/response bodies were recovered; SDK internals are out of scope.
+  - Presence of a host literal does not prove the code path executes at runtime.

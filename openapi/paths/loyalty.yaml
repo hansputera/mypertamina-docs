@@ -1,0 +1,302 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — loyalty
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: loyalty
+  description: loyalty endpoints recovered from the client
+paths:
+  /loyalty-orchestrator/api/v1/user/loyalty:
+    get:
+      tags:
+      - loyalty
+      summary: GET /loyalty-orchestrator/api/v1/user/loyalty
+      operationId: get_loyalty_orchestrator_api_v1_user_loyalty
+      description: Reconstructed from `g.a` (`N5/g.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoyaltyDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      x-source: g#a
+      x-evidence: jadx:N5/g.java
+      x-confidence: observed
+  /loyalty-orchestrator/api/v1/voucher/phonebook/save:
+    post:
+      tags:
+      - loyalty
+      summary: POST /loyalty-orchestrator/api/v1/voucher/phonebook/save
+      operationId: post_loyalty_orchestrator_api_v1_voucher_phonebook_save
+      description: Reconstructed from `g.b` (`N5/g.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SavePhoneBookRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: g#b
+      x-evidence: jadx:N5/g.java
+      x-confidence: observed
+  /loyalty-orchestrator/api/v1/user/voucher:
+    get:
+      tags:
+      - loyalty
+      summary: GET /loyalty-orchestrator/api/v1/user/voucher
+      operationId: get_loyalty_orchestrator_api_v1_user_voucher
+      description: Reconstructed from `g.c` (`N5/g.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: perPage
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: isActive
+        in: query
+        required: false
+        schema:
+          type: boolean
+      - name: isFuel
+        in: query
+        required: false
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoucherDto'
+        4XX: *id001
+      x-source: g#c
+      x-evidence: jadx:N5/g.java
+      x-confidence: observed
+  /loyalty-orchestrator/api/v2/user/voucher-selection:
+    post:
+      tags:
+      - loyalty
+      summary: POST /loyalty-orchestrator/api/v2/user/voucher-selection
+      operationId: post_loyalty_orchestrator_api_v2_user_voucher_selection
+      description: Reconstructed from `g.d` (`N5/g.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AutoAppliedVoucherRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutoAppliedVoucherDto'
+        4XX: *id001
+      x-source: g#d
+      x-evidence: jadx:N5/g.java
+      x-confidence: observed
+components:
+  schemas:
+    AutoAppliedVoucherDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/AutoAppliedVoucherDto_Data'
+        success:
+          type: boolean
+    AutoAppliedVoucherDto_Data:
+      type: object
+      properties:
+        overpay:
+          type: string
+        totalVoucherAmount:
+          type: string
+        Voucher:
+          type: array
+          items:
+            $ref: '#/components/schemas/AutoAppliedVoucherDto_Data'
+    AutoAppliedVoucherRequest:
+      type: object
+      properties:
+        isFuel:
+          type: boolean
+        originalPrice:
+          type: string
+        specialPrice:
+          type: string
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    GradeDto:
+      type: object
+      properties:
+        accumulatedValue:
+          type: integer
+          format: int32
+        endPeriod:
+          type: string
+        levels:
+          type: array
+          items:
+            $ref: '#/components/schemas/LevelDto'
+        startPeriod:
+          type: string
+    LevelDto:
+      type: object
+      properties:
+        isCurrentValue:
+          type: boolean
+        name:
+          type: string
+        targetValue:
+          type: integer
+          format: int32
+    LoyaltyDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/LoyaltyDto_Data'
+        success:
+          type: boolean
+    LoyaltyDto_Data:
+      type: object
+      properties:
+        grade:
+          $ref: '#/components/schemas/GradeDto'
+        point:
+          $ref: '#/components/schemas/PointDto'
+        referralCode:
+          type: string
+        totalVoucher:
+          type: string
+        userId:
+          type: string
+    PhoneBooks:
+      type: object
+      properties:
+        name:
+          type: string
+        phoneNumber:
+          type: string
+    PointDto:
+      type: object
+      properties:
+        expiredAt:
+          type: string
+        point:
+          type: string
+    SavePhoneBookRequest:
+      type: object
+      properties:
+        phoneBooks:
+          type: array
+          items:
+            $ref: '#/components/schemas/PhoneBooks'
+    VoucherDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/VoucherDto_Data'
+        pagination:
+          $ref: '#/components/schemas/VoucherDto_Pagination'
+        success:
+          type: boolean
+    VoucherDto_Data:
+      type: object
+      properties:
+        bannerImage:
+          type: string
+        description:
+          type: string
+        detailVoucher:
+          $ref: '#/components/schemas/VoucherDto_DetailVoucher'
+        headerImage:
+          type: string
+        isFuel:
+          type: boolean
+        name:
+          type: string
+        terms:
+          type: string
+        tileImage:
+          type: string
+    VoucherDto_DetailVoucher:
+      type: object
+      properties:
+        amount:
+          type: string
+        code:
+          type: string
+        expiredAt:
+          type: string
+        status:
+          type: string
+    VoucherDto_Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        totalPage:
+          type: integer
+          format: int32
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

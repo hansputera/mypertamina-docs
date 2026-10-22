@@ -1,0 +1,1011 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — profile
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: profile
+  description: profile endpoints recovered from the client
+paths:
+  /user/v1/customers/profile/me:
+    get:
+      tags:
+      - profile
+      summary: GET /user/v1/customers/profile/me
+      operationId: get_user_v1_customers_profile_me
+      description: Reconstructed from `s.a` (`N5/s.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - $ref: '#/components/schemas/GetProfileDto'
+                - $ref: '#/components/schemas/UserVehiclesDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      x-source: s#a
+      x-evidence: jadx:N5/s.java
+      x-confidence: observed
+      x-variants:
+      - x-source: s#l
+        x-evidence: jadx:N5/s.java
+        response: UserVehiclesDto
+        request: null
+    put:
+      tags:
+      - profile
+      summary: PUT /user/v1/customers/profile/me
+      operationId: put_user_v1_customers_profile_me
+      description: Reconstructed from `s.j` (`N5/s.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: s#j
+      x-evidence: jadx:N5/s.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/profile/me:
+    put:
+      tags:
+      - profile
+      summary: PUT /user-orchestrator/api/v1/user/profile/me
+      operationId: put_user_orchestrator_api_v1_user_profile_me
+      description: Reconstructed from `s.e` (`N5/s.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserProfileRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: s#e
+      x-evidence: jadx:N5/s.java
+      x-confidence: observed
+    get:
+      tags:
+      - profile
+      summary: GET /user-orchestrator/api/v1/user/profile/me
+      operationId: get_user_orchestrator_api_v1_user_profile_me
+      description: Reconstructed from `r.a` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetProfileDto'
+        4XX: *id001
+      x-source: r#a
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/fcm-token:
+    put:
+      tags:
+      - profile
+      summary: PUT /user-orchestrator/api/v1/user/fcm-token
+      operationId: put_user_orchestrator_api_v1_user_fcm_token
+      description: Reconstructed from `r.C` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFcmTokenRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: r#C
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/download-profile:
+    post:
+      tags:
+      - profile
+      summary: POST /user-orchestrator/api/v1/user/download-profile
+      operationId: post_user_orchestrator_api_v1_user_download_profile
+      description: Reconstructed from `r.b` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: x-pin
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonalDataRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonalDataDto'
+        4XX: *id001
+      x-source: r#b
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/delete/request:
+    post:
+      tags:
+      - profile
+      summary: POST /user-orchestrator/api/v1/user/delete/request
+      operationId: post_user_orchestrator_api_v1_user_delete_request
+      description: Reconstructed from `r.f` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: x-pin
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteAccountRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: r#f
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/delete/check:
+    get:
+      tags:
+      - profile
+      summary: GET /user-orchestrator/api/v1/user/delete/check
+      operationId: get_user_orchestrator_api_v1_user_delete_check
+      description: Reconstructed from `r.g` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OngoingDeleteRequestDto'
+        4XX: *id001
+      x-source: r#g
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/download-profile/check:
+    get:
+      tags:
+      - profile
+      summary: GET /user-orchestrator/api/v1/user/download-profile/check
+      operationId: get_user_orchestrator_api_v1_user_download_profile_check
+      description: Reconstructed from `r.i` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonalDataRequestCheckDto'
+        4XX: *id001
+      x-source: r#i
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v2/user/email/change/request:
+    post:
+      tags:
+      - profile
+      summary: POST /user-orchestrator/api/v2/user/email/change/request
+      operationId: post_user_orchestrator_api_v2_user_email_change_request
+      description: Reconstructed from `r.k` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization-Transaction
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestChangeEmail'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendEmailRequestDto'
+        4XX: *id001
+      x-source: r#k
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/email/change/verify:
+    post:
+      tags:
+      - profile
+      summary: POST /user-orchestrator/api/v1/user/email/change/verify
+      operationId: post_user_orchestrator_api_v1_user_email_change_verify
+      description: Reconstructed from `r.w` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyChangeEmail'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: r#w
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/email/request:
+    post:
+      tags:
+      - profile
+      summary: POST /user-orchestrator/api/v1/user/email/request
+      operationId: post_user_orchestrator_api_v1_user_email_request
+      description: Reconstructed from `r.x` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserEmailRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendEmailRequestDto'
+        4XX: *id001
+      x-source: r#x
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/email/verify:
+    post:
+      tags:
+      - profile
+      summary: POST /user-orchestrator/api/v1/user/email/verify
+      operationId: post_user_orchestrator_api_v1_user_email_verify
+      description: Reconstructed from `r.y` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserEmailVerify'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: r#y
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/users/link-profile:
+    post:
+      tags:
+      - profile
+      summary: POST /user-subsidy-orchestrator/api/v1/users/link-profile
+      operationId: post_user_subsidy_orchestrator_api_v1_users_link_profile
+      description: Reconstructed from `t.C` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkSingleProfileRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#C
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+    get:
+      tags:
+      - profile
+      summary: GET /user-subsidy-orchestrator/api/v1/users/link-profile
+      operationId: get_user_subsidy_orchestrator_api_v1_users_link_profile
+      description: Reconstructed from `t.v` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LinkProfileDto'
+        4XX: *id001
+      x-source: t#v
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/users/contact/address:
+    put:
+      tags:
+      - profile
+      summary: PUT /user-subsidy-orchestrator/api/v1/users/contact/address
+      operationId: put_user_subsidy_orchestrator_api_v1_users_contact_address
+      description: Reconstructed from `t.D` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/account_UpdateAddressRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#D
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/users/complete-profile:
+    put:
+      tags:
+      - profile
+      summary: PUT /user-subsidy-orchestrator/api/v1/users/complete-profile
+      operationId: put_user_subsidy_orchestrator_api_v1_users_complete_profile
+      description: Reconstructed from `t.F` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteProfileRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#F
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/user/profile/check:
+    get:
+      tags:
+      - profile
+      summary: GET /user-orchestrator/api/v1/user/profile/check
+      operationId: get_user_orchestrator_api_v1_user_profile_check
+      description: Reconstructed from `t.T` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckDto'
+        4XX: *id001
+      x-source: t#T
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/users/delete/request:
+    delete:
+      tags:
+      - profile
+      summary: DELETE /user-subsidy-orchestrator/api/v1/users/delete/request
+      operationId: delete_user_subsidy_orchestrator_api_v1_users_delete_request
+      description: Reconstructed from `t.Y` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#Y
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/users/tnc-confirm:
+    post:
+      tags:
+      - profile
+      summary: POST /user-subsidy-orchestrator/api/v1/users/tnc-confirm
+      operationId: post_user_subsidy_orchestrator_api_v1_users_tnc_confirm
+      description: Reconstructed from `t.d` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#d
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/users/delete/confirm:
+    post:
+      tags:
+      - profile
+      summary: POST /user-subsidy-orchestrator/api/v1/users/delete/confirm
+      operationId: post_user_subsidy_orchestrator_api_v1_users_delete_confirm
+      description: Reconstructed from `t.e0` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmDeleteAccountRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#e0
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+components:
+  schemas:
+    AccountDomicileAddressSingleProfileRequest:
+      type: object
+      properties:
+        city:
+          type: string
+        district:
+          type: string
+        province:
+          type: string
+        street:
+          type: string
+        village:
+          type: string
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    CheckDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CheckDto_Data'
+        success:
+          type: boolean
+    CheckDto_Data:
+      type: object
+      properties:
+        isComplete:
+          type: boolean
+        isEmailVerified:
+          type: boolean
+    CompleteProfileRequest:
+      type: object
+      properties:
+        dob:
+          type: string
+        domicileAddress:
+          $ref: '#/components/schemas/completeProfile_DomicileAddress'
+        email:
+          type: string
+        name:
+          type: string
+        nationalityId:
+          type: string
+        nationalityIdImage:
+          type: string
+        phoneNumber:
+          type: string
+        registrationNumberBucket:
+          type: string
+        registrationNumberFileName:
+          type: string
+    ConfirmDeleteAccountRequest:
+      type: object
+      properties:
+        nationalityId:
+          type: string
+        reason:
+          type: string
+        sessionId:
+          type: string
+    Data_Vehicle:
+      type: object
+      properties:
+        function:
+          type: string
+        manufacturer:
+          type: string
+        registrationNumber:
+          type: string
+        type:
+          type: string
+    DeleteAccountRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+    Detail:
+      type: object
+      properties:
+        id:
+          type: string
+        requestDate:
+          type: string
+        status:
+          type: string
+    GetProfileDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GetProfileDto_Data'
+    GetProfileDto_Data:
+      type: object
+      properties:
+        activeSubsidyVehicleCount:
+          type: integer
+          format: int32
+        address:
+          $ref: '#/components/schemas/detail_GetProfileDto_Data_Address'
+        dob:
+          type: string
+        email:
+          type: string
+        gender:
+          type: string
+        hobbies:
+          type: array
+          items:
+            type: string
+        id:
+          type: string
+        isBiometricEnabled:
+          type: boolean
+        isBlacklistedPoint:
+          type: boolean
+        isBlacklistedPromo:
+          type: boolean
+        isConnectedSubsidy:
+          type: boolean
+        isConsent:
+          type: boolean
+        isEmailVerified:
+          type: boolean
+        isSingleProfile:
+          type: boolean
+        linkAjaPairedStatus:
+          type: boolean
+        mobileNumber:
+          type: string
+        name:
+          type: string
+        nationalityId:
+          type: string
+        nickname:
+          type: string
+        onboardingStatus:
+          type: boolean
+        pob:
+          type: string
+        point:
+          type: integer
+          format: int32
+        status:
+          type: string
+        vehicles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Data_Vehicle'
+    LinkProfileDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/linkProfile_Data'
+        success:
+          type: boolean
+      required:
+      - success
+    LinkSingleProfileRequest:
+      type: object
+      properties:
+        dob:
+          type: string
+        domicileAddress:
+          $ref: '#/components/schemas/AccountDomicileAddressSingleProfileRequest'
+        email:
+          type: string
+        name:
+          type: string
+        nationalityId:
+          type: string
+        phoneNumber:
+          type: string
+        privacyPolicy:
+          type: boolean
+      required:
+      - privacyPolicy
+    OngoingDeleteRequestDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OngoingDeleteRequestDto_Data'
+        success:
+          type: boolean
+    OngoingDeleteRequestDto_Data:
+      type: object
+      properties:
+        detail:
+          $ref: '#/components/schemas/Detail'
+        isCanDelete:
+          type: boolean
+    PersonInfo:
+      type: object
+      properties:
+        dob:
+          type: string
+        domicileAddress:
+          $ref: '#/components/schemas/linkProfile_DomicileAddress'
+        email:
+          type: string
+        isEmailVerified:
+          type: boolean
+        isPhoneNumberVerified:
+          type: boolean
+        mobileNumber:
+          type: string
+        name:
+          type: string
+        nationalityId:
+          type: string
+        status:
+          type: string
+      required:
+      - isEmailVerified
+      - isPhoneNumberVerified
+    PersonalDataDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PersonalDataDto_Data'
+        success:
+          type: boolean
+    PersonalDataDto_Data:
+      type: object
+      properties:
+        dateDownloaded:
+          type: string
+    PersonalDataRequest:
+      type: object
+      properties: {}
+    PersonalDataRequestCheckDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PersonalDataRequestCheckDto_Data'
+        success:
+          type: boolean
+    PersonalDataRequestCheckDto_Data:
+      type: object
+      properties:
+        dateNextDownloaded:
+          type: string
+        isDownloaded:
+          type: boolean
+      required:
+      - isDownloaded
+    RequestChangeEmail:
+      type: object
+      properties:
+        newEmail:
+          type: string
+    SendEmailRequestDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SendEmailRequestDto_Data'
+        success:
+          type: boolean
+    SendEmailRequestDto_Data:
+      type: object
+      properties:
+        attempt:
+          type: integer
+          format: int32
+        expireTokenCountdown:
+          type: integer
+          format: int64
+        requestCountdown:
+          type: integer
+          format: int64
+        type:
+          type: string
+    UpdateAddressRequest_DomicileAddress:
+      type: object
+      properties:
+        cityId:
+          type: string
+        districtId:
+          type: string
+        provinceId:
+          type: string
+        street:
+          type: string
+        villageId:
+          type: string
+    UpdateFcmTokenRequest:
+      type: object
+      properties:
+        fcmToken:
+          type: string
+    UpdateProfileRequest:
+      type: object
+      properties:
+        address:
+          $ref: '#/components/schemas/UpdateProfileRequest_Address'
+        dob:
+          type: string
+        gender:
+          type: string
+        hobbies:
+          type: array
+          items:
+            type: string
+        name:
+          type: string
+        nationalityId:
+          type: string
+        pob:
+          type: string
+        status:
+          type: string
+        vehicles:
+          type: array
+          items:
+            $ref: '#/components/schemas/UpdateProfileRequest_Vehicle'
+    UpdateProfileRequest_Address:
+      type: object
+      properties:
+        district:
+          type: string
+        province:
+          type: string
+        street:
+          type: string
+        subDistrict:
+          type: string
+        village:
+          type: string
+        zipCode:
+          type: string
+    UpdateProfileRequest_Vehicle:
+      type: object
+      properties:
+        function:
+          type: string
+        manufacturer:
+          type: string
+        model:
+          type: string
+        registrationNumber:
+          type: string
+        type:
+          type: string
+    UpdateUserProfileRequest:
+      type: object
+      properties:
+        address:
+          $ref: '#/components/schemas/profile_Address'
+        dob:
+          type: string
+        email:
+          type: string
+        gender:
+          type: string
+        hobbies:
+          type: array
+          items:
+            type: string
+        mobileNumber:
+          type: string
+        name:
+          type: string
+        nationalityId:
+          type: string
+        pob:
+          type: string
+    UserEmailRequest:
+      type: object
+      properties:
+        email:
+          type: string
+    UserEmailVerify:
+      type: object
+      properties:
+        email:
+          type: string
+        otp:
+          type: string
+    UserVehiclesDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/UserVehiclesDto_Data'
+    UserVehiclesDto_Data:
+      type: object
+      properties:
+        vehicles:
+          type: array
+          items:
+            $ref: '#/components/schemas/vehicle_UserVehiclesDto_Data_Vehicle'
+    VerifyChangeEmail:
+      type: object
+      properties:
+        newEmail:
+          type: string
+        otp:
+          type: string
+    account_UpdateAddressRequest:
+      type: object
+      properties:
+        domicileAddress:
+          $ref: '#/components/schemas/UpdateAddressRequest_DomicileAddress'
+        phoneNumber:
+          type: string
+    completeProfile_DomicileAddress:
+      type: object
+      properties:
+        cityId:
+          type: string
+        districtId:
+          type: string
+        provinceId:
+          type: string
+        street:
+          type: string
+        villageId:
+          type: string
+    detail_GetProfileDto_Data_Address:
+      type: object
+      properties:
+        city:
+          type: string
+        province:
+          type: string
+        street:
+          type: string
+        district:
+          type: string
+        village:
+          type: string
+        zipCode:
+          type: string
+    linkProfile_Data:
+      type: object
+      properties:
+        pertamina:
+          $ref: '#/components/schemas/PersonInfo'
+        subsidy:
+          $ref: '#/components/schemas/PersonInfo'
+    linkProfile_DomicileAddress:
+      type: object
+      properties:
+        cityId:
+          type: string
+        cityName:
+          type: string
+        districtId:
+          type: string
+        districtName:
+          type: string
+        provinceId:
+          type: string
+        provinceName:
+          type: string
+        street:
+          type: string
+        villageId:
+          type: string
+        villageName:
+          type: string
+    profile_Address:
+      type: object
+      properties:
+        city:
+          type: string
+        district:
+          type: string
+        province:
+          type: string
+        street:
+          type: string
+        village:
+          type: string
+    vehicle_UserVehiclesDto_Data_Vehicle:
+      type: object
+      properties:
+        function:
+          type: string
+        image:
+          type: string
+        manufacturer:
+          type: string
+        model:
+          type: string
+        registrationNumber:
+          type: string
+        type:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

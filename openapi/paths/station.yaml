@@ -1,0 +1,555 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — station
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: station
+  description: station endpoints recovered from the client
+paths:
+  /spklu-orchestrator/api/v1/transaction/detail/{transactionId}:
+    get:
+      tags:
+      - station
+      summary: GET /spklu-orchestrator/api/v1/transaction/detail/{transactionId}
+      operationId: get_spklu_orchestrator_api_v1_transaction_detail_transactionId
+      description: Reconstructed from `n.a` (`N5/n.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: transactionId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpkluTransactionDetailDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      x-source: n#a
+      x-evidence: jadx:N5/n.java
+      x-confidence: observed
+  /spklu-orchestrator/api/v1/transaction/history:
+    get:
+      tags:
+      - station
+      summary: GET /spklu-orchestrator/api/v1/transaction/history
+      operationId: get_spklu_orchestrator_api_v1_transaction_history
+      description: Reconstructed from `n.b` (`N5/n.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response (body not recoverable from the artifact)
+        4XX: *id001
+      x-source: n#b
+      x-evidence: jadx:N5/n.java
+      x-confidence: observed
+      x-body-status: response type not present in decompiled signature
+  /tool-orchestrator/api/v1/spbu/rating/eligibility:
+    get:
+      tags:
+      - station
+      summary: GET /tool-orchestrator/api/v1/spbu/rating/eligibility
+      operationId: get_tool_orchestrator_api_v1_spbu_rating_eligibility
+      description: Reconstructed from `p.a` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: spbuId
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GasStationRatingEligibleDto'
+        4XX: *id001
+      x-source: p#a
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/fuel-station/by-agent-number:
+    post:
+      tags:
+      - station
+      summary: POST /tool-orchestrator/api/v1/fuel-station/by-agent-number
+      operationId: post_tool_orchestrator_api_v1_fuel_station_by_agent_number
+      description: Reconstructed from `p.c` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GasStationByAgentNumberRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GasStationDetailDto'
+        4XX: *id001
+      x-source: p#c
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/spbu/rating/categories:
+    get:
+      tags:
+      - station
+      summary: GET /tool-orchestrator/api/v1/spbu/rating/categories
+      operationId: get_tool_orchestrator_api_v1_spbu_rating_categories
+      description: Reconstructed from `p.e` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GasStationRatingCategoriesDto'
+        4XX: *id001
+      x-source: p#e
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/fuel-station/nearby:
+    post:
+      tags:
+      - station
+      summary: POST /tool-orchestrator/api/v1/fuel-station/nearby
+      operationId: post_tool_orchestrator_api_v1_fuel_station_nearby
+      description: Reconstructed from `p.h` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NearbyFuelRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NearbyOutletDto'
+        4XX: *id001
+      x-source: p#h
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/spbu/rating:
+    post:
+      tags:
+      - station
+      summary: POST /tool-orchestrator/api/v1/spbu/rating
+      operationId: post_tool_orchestrator_api_v1_spbu_rating
+      description: Reconstructed from `p.p` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitGasStationRatingRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmitGasStationRatingDto'
+        4XX: *id001
+      x-source: p#p
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+components:
+  schemas:
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    DataOutlet:
+      type: object
+      properties:
+        address:
+          $ref: '#/components/schemas/DataOutlet_Address'
+        agentNumber:
+          type: string
+        avgRating:
+          type: number
+          format: double
+        facilities:
+          type: array
+          items:
+            type: string
+        isMyPertaminaSupport:
+          type: boolean
+        location:
+          $ref: '#/components/schemas/DataOutlet_Location'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataOutlet_Product'
+        queueDensity:
+          $ref: '#/components/schemas/DataOutlet_QueueDensity'
+        range:
+          type: number
+          format: double
+    DataOutlet_Address:
+      type: object
+      properties:
+        formattedAddress:
+          type: string
+        street:
+          type: string
+    DataOutlet_Location:
+      type: object
+      properties:
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+    DataOutlet_Product:
+      type: object
+      properties:
+        name:
+          type: string
+        price:
+          type: number
+          format: float
+    DataOutlet_QueueDensity:
+      type: object
+      properties:
+        isCrowded:
+          type: boolean
+        label:
+          type: string
+        nonSubsidy:
+          $ref: '#/components/schemas/DataOutlet_Subsidy'
+        subsidy:
+          $ref: '#/components/schemas/DataOutlet_Subsidy'
+    DataOutlet_Subsidy:
+      type: object
+      properties:
+        status:
+          type: string
+    DensityFeedback:
+      type: object
+      properties:
+        canReport:
+          type: boolean
+    GasStationByAgentNumberRequest:
+      type: object
+      properties:
+        agentNumbers:
+          type: array
+          items:
+            type: string
+    GasStationDetailDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/GasStationDetailDto_Data'
+        success:
+          type: boolean
+    GasStationDetailDto_Address:
+      type: object
+      properties:
+        district:
+          type: string
+        formattedAddress:
+          type: string
+        street:
+          type: string
+    GasStationDetailDto_Data:
+      type: object
+      properties:
+        address:
+          $ref: '#/components/schemas/GasStationDetailDto_Address'
+        agentNumber:
+          type: string
+        avgRating:
+          type: number
+          format: double
+        badge:
+          type: string
+        densityFeedback:
+          $ref: '#/components/schemas/DensityFeedback'
+        facilities:
+          type: array
+          items:
+            type: string
+        grade:
+          type: string
+        isMyPertaminaSupport:
+          type: boolean
+        isOpenNow:
+          type: boolean
+        location:
+          $ref: '#/components/schemas/GasStationDetailDto_Location'
+        outletType:
+          type: string
+        ownership:
+          type: string
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/GasStationDetailDto_Product'
+        queueDensity:
+          $ref: '#/components/schemas/GasStationDetailDto_QueueDensity'
+        range:
+          type: number
+          format: double
+        reviewCount:
+          type: integer
+          format: int32
+        showReviews:
+          type: boolean
+        street:
+          type: string
+        type:
+          type: string
+    GasStationDetailDto_Location:
+      type: object
+      properties:
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+    GasStationDetailDto_Product:
+      type: object
+      properties:
+        isSubsidized:
+          type: boolean
+        name:
+          type: string
+        previousPrice:
+          type: integer
+          format: int32
+        price:
+          type: integer
+          format: int32
+        priceDropped:
+          type: boolean
+    GasStationDetailDto_QueueDensity:
+      type: object
+      properties:
+        isCrowded:
+          type: boolean
+        label:
+          type: string
+        nonSubsidy:
+          $ref: '#/components/schemas/GasStationDetailDto_Subsidy'
+        subsidy:
+          $ref: '#/components/schemas/GasStationDetailDto_Subsidy'
+    GasStationDetailDto_Subsidy:
+      type: object
+      properties:
+        status:
+          type: string
+    GasStationRatingCategoriesDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GasStationRatingCategoriesDto_Data'
+        success:
+          type: boolean
+    GasStationRatingCategoriesDto_Data:
+      type: object
+      properties:
+        bad:
+          $ref: '#/components/schemas/ReviewOptionDto'
+        good:
+          $ref: '#/components/schemas/ReviewOptionDto'
+    GasStationRatingCategoriesDto_ReviewOption:
+      type: object
+      properties:
+        code:
+          type: string
+        icon:
+          type: string
+        title:
+          type: string
+    GasStationRatingEligibleDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GasStationRatingEligibleDto_Data'
+        success:
+          type: boolean
+    GasStationRatingEligibleDto_Data:
+      type: object
+      properties:
+        eligible:
+          type: boolean
+        lastRatedAt:
+          type: string
+    NearbyFuelRequest:
+      type: object
+      properties:
+        fuelType:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+      required:
+      - latitude
+      - longitude
+    NearbyOutletDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DataOutlet'
+    ReviewOptionDto:
+      type: object
+      properties:
+        reviewOptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/GasStationRatingCategoriesDto_ReviewOption'
+    SpkluTransactionDetailDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SpkluTransactionDetailDto_Data'
+        success:
+          type: boolean
+    SpkluTransactionDetailDto_Data:
+      type: object
+      properties:
+        amountOfOrderCharges:
+          type: number
+          format: double
+        chargeboxId:
+          type: string
+        chargedKwh:
+          type: number
+          format: double
+        claimedPoint:
+          type: integer
+          format: int32
+        createdAt:
+          type: string
+        finalAmount:
+          type: number
+          format: double
+        initialAmount:
+          type: number
+          format: double
+        paymentId:
+          type: string
+        paymentMethod:
+          type: string
+        paymentTotal:
+          type: number
+          format: double
+        pricePerKwh:
+          type: number
+          format: double
+        serviceFee:
+          type: number
+          format: double
+        status:
+          type: string
+        totalKwh:
+          type: number
+          format: double
+        totalRefundAmount:
+          type: number
+          format: double
+        transactionId:
+          type: string
+    SubmitGasStationRatingDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SubmitGasStationRatingDto_Data'
+        success:
+          type: boolean
+    SubmitGasStationRatingDto_Data:
+      type: object
+      properties:
+        id:
+          type: string
+        message:
+          type: string
+    SubmitGasStationRatingRequest:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            type: string
+        rating:
+          type: integer
+          format: int32
+        source:
+          type: string
+        spbuId:
+          type: string
+        transactionId:
+          type: string
+      required:
+      - rating
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

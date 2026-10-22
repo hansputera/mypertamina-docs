@@ -1,0 +1,253 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — user-legacy
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: user-legacy
+  description: user-legacy endpoints recovered from the client
+paths:
+  /user/v1/area-administrative/province:
+    get:
+      tags:
+      - user-legacy
+      summary: GET /user/v1/area-administrative/province
+      operationId: get_user_v1_area_administrative_province
+      description: Reconstructed from `s.b` (`N5/s.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvinceDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      x-source: s#b
+      x-evidence: jadx:N5/s.java
+      x-confidence: observed
+  /user/v1/area-administrative/province/{provinceId}/district:
+    get:
+      tags:
+      - user-legacy
+      summary: GET /user/v1/area-administrative/province/{provinceId}/district
+      operationId: get_user_v1_area_administrative_province_provinceId_district
+      description: Reconstructed from `s.f` (`N5/s.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: provinceId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DistrictDto'
+        4XX: *id001
+      x-source: s#f
+      x-evidence: jadx:N5/s.java
+      x-confidence: observed
+  /user/v1/area-administrative/province/{provinceId}/district/{districtId}/sub-district/{subDistrictId}/village:
+    get:
+      tags:
+      - user-legacy
+      summary: GET /user/v1/area-administrative/province/{provinceId}/district/{districtId}/sub-district/{subDistrictId}/village
+      operationId: get_user_v1_area_administrative_province_provinceId_district_districtId_sub_district_subDistrictId_village
+      description: Reconstructed from `s.h` (`N5/s.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: provinceId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: districtId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: subDistrictId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UrbanVillageDto'
+        4XX: *id001
+      x-source: s#h
+      x-evidence: jadx:N5/s.java
+      x-confidence: observed
+  /user/v1/area-administrative/province/{provinceId}/district/{districtId}/sub-district:
+    get:
+      tags:
+      - user-legacy
+      summary: GET /user/v1/area-administrative/province/{provinceId}/district/{districtId}/sub-district
+      operationId: get_user_v1_area_administrative_province_provinceId_district_districtId_sub_district
+      description: Reconstructed from `s.k` (`N5/s.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: provinceId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: districtId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubDistrictDto'
+        4XX: *id001
+      x-source: s#k
+      x-evidence: jadx:N5/s.java
+      x-confidence: observed
+components:
+  schemas:
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    DistrictDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DistrictDto_Data'
+    DistrictDto_Data:
+      type: object
+      properties:
+        districtId:
+          type: integer
+          format: int32
+        districtName:
+          type: string
+        provinceId:
+          type: integer
+          format: int32
+        provinceName:
+          type: string
+    ProvinceDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProvinceDto_Data'
+    ProvinceDto_Data:
+      type: object
+      properties:
+        provinceId:
+          type: integer
+          format: int32
+        provinceName:
+          type: string
+    SubDistrictDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubDistrictDto_Data'
+    SubDistrictDto_Data:
+      type: object
+      properties:
+        districtId:
+          type: integer
+          format: int32
+        districtName:
+          type: string
+        provinceId:
+          type: integer
+          format: int32
+        provinceName:
+          type: string
+        subDistrictId:
+          type: integer
+          format: int32
+        subDistrictName:
+          type: string
+    UrbanVillageDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/UrbanVillageDto_Data'
+    UrbanVillageDto_Data:
+      type: object
+      properties:
+        districtId:
+          type: integer
+          format: int32
+        districtName:
+          type: string
+        postalCode:
+          type: string
+        provinceId:
+          type: integer
+          format: int32
+        provinceName:
+          type: string
+        subDistrictId:
+          type: integer
+          format: int32
+        subDistrictName:
+          type: string
+        villageId:
+          type: integer
+          format: int32
+        villageName:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

@@ -1,0 +1,876 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — transaction
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: transaction
+  description: transaction endpoints recovered from the client
+paths:
+  /transaction-orchestrator/api/v1/order/lpg/{transactionId}:
+    get:
+      tags:
+      - transaction
+      summary: GET /transaction-orchestrator/api/v1/order/lpg/{transactionId}
+      operationId: get_transaction_orchestrator_api_v1_order_lpg_transactionId
+      description: Reconstructed from `q.a` (`N5/q.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: transactionId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelTransactionDetailDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      x-source: q#a
+      x-evidence: jadx:N5/q.java
+      x-confidence: observed
+  /transaction-orchestrator/api/v1/order/lpg:
+    get:
+      tags:
+      - transaction
+      summary: GET /transaction-orchestrator/api/v1/order/lpg
+      operationId: get_transaction_orchestrator_api_v1_order_lpg
+      description: Reconstructed from `q.b` (`N5/q.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GasTransactionsHistoryDto'
+        4XX: *id001
+      x-source: q#b
+      x-evidence: jadx:N5/q.java
+      x-confidence: observed
+  /transaction-orchestrator/api/v1/order/nfr/{transactionId}:
+    get:
+      tags:
+      - transaction
+      summary: GET /transaction-orchestrator/api/v1/order/nfr/{transactionId}
+      operationId: get_transaction_orchestrator_api_v1_order_nfr_transactionId
+      description: Reconstructed from `q.c` (`N5/q.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: transactionId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NfrTransactionDetailDto'
+        4XX: *id001
+      x-source: q#c
+      x-evidence: jadx:N5/q.java
+      x-confidence: observed
+  /transaction-orchestrator/api/v1/order/{transactionId}:
+    get:
+      tags:
+      - transaction
+      summary: GET /transaction-orchestrator/api/v1/order/{transactionId}
+      operationId: get_transaction_orchestrator_api_v1_order_transactionId
+      description: Reconstructed from `q.d` (`N5/q.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: transactionId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoucherTransactionDetailDto'
+        4XX: *id001
+      x-source: q#d
+      x-evidence: jadx:N5/q.java
+      x-confidence: observed
+  /transaction-orchestrator/api/v1/order/bbm:
+    get:
+      tags:
+      - transaction
+      summary: GET /transaction-orchestrator/api/v1/order/bbm
+      operationId: get_transaction_orchestrator_api_v1_order_bbm
+      description: Reconstructed from `q.e` (`N5/q.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelTransactionHistoryDto'
+        4XX: *id001
+      x-source: q#e
+      x-evidence: jadx:N5/q.java
+      x-confidence: observed
+  /transaction-orchestrator/api/v1/order/bbm/{transactionId}:
+    get:
+      tags:
+      - transaction
+      summary: GET /transaction-orchestrator/api/v1/order/bbm/{transactionId}
+      operationId: get_transaction_orchestrator_api_v1_order_bbm_transactionId
+      description: Reconstructed from `q.f` (`N5/q.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: transactionId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelTransactionDetailDto'
+        4XX: *id001
+      x-source: q#f
+      x-evidence: jadx:N5/q.java
+      x-confidence: observed
+  /transaction-orchestrator/api/v1/order/pending/latest:
+    get:
+      tags:
+      - transaction
+      summary: GET /transaction-orchestrator/api/v1/order/pending/latest
+      operationId: get_transaction_orchestrator_api_v1_order_pending_latest
+      description: Reconstructed from `q.g` (`N5/q.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetLatestPendingTransactionStatusDto'
+        4XX: *id001
+      x-source: q#g
+      x-evidence: jadx:N5/q.java
+      x-confidence: observed
+  /transaction-orchestrator/api/v1/order/nfr:
+    get:
+      tags:
+      - transaction
+      summary: GET /transaction-orchestrator/api/v1/order/nfr
+      operationId: get_transaction_orchestrator_api_v1_order_nfr
+      description: Reconstructed from `q.h` (`N5/q.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NfrTransactionHistoryDto'
+        4XX: *id001
+      x-source: q#h
+      x-evidence: jadx:N5/q.java
+      x-confidence: observed
+  /transaction-orchestrator/api/v1/order:
+    get:
+      tags:
+      - transaction
+      summary: GET /transaction-orchestrator/api/v1/order
+      operationId: get_transaction_orchestrator_api_v1_order
+      description: Reconstructed from `q.i` (`N5/q.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: perPage
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Successful response (body not recoverable from the artifact)
+        4XX: *id001
+      x-source: q#i
+      x-evidence: jadx:N5/q.java
+      x-confidence: observed
+      x-body-status: response type not present in decompiled signature
+  /order/v1/fuel/transactions/me:
+    get:
+      tags:
+      - transaction
+      summary: GET /order/v1/fuel/transactions/me
+      operationId: get_order_v1_fuel_transactions_me
+      description: Reconstructed from `i.a` (`N5/i.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: string
+          example: '1'
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: string
+          example: '500'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelTransactionHistoryDto'
+        4XX: *id001
+      x-source: i#a
+      x-evidence: jadx:N5/i.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/transaction/list:
+    get:
+      tags:
+      - transaction
+      summary: GET /user-subsidy-orchestrator/api/v1/transaction/list
+      operationId: get_user_subsidy_orchestrator_api_v1_transaction_list
+      description: Reconstructed from `t.n` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: perPage
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: vehicleId
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VehicleTransactionDto'
+        4XX: *id001
+      x-source: t#n
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+  /user-subsidy-orchestrator/api/v1/transaction/{qrCodeId}/method:
+    put:
+      tags:
+      - transaction
+      summary: PUT /user-subsidy-orchestrator/api/v1/transaction/{qrCodeId}/method
+      operationId: put_user_subsidy_orchestrator_api_v1_transaction_qrCodeId_method
+      description: Reconstructed from `t.u` (`N5/t.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: qrCodeId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeTransactionMethodRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: t#u
+      x-evidence: jadx:N5/t.java
+      x-confidence: observed
+components:
+  schemas:
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    ChangeTransactionMethodRequest:
+      type: object
+      properties:
+        qrOnly:
+          type: boolean
+      required:
+      - qrOnly
+    Data_AppliedVoucher:
+      type: object
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        value:
+          type: integer
+          format: int64
+    Data_DetailVoucher:
+      type: object
+      properties:
+        code:
+          type: string
+        id:
+          type: string
+        title:
+          type: string
+        value:
+          type: string
+    Data_Recipient:
+      type: object
+      properties:
+        customerRecipientGamificationId:
+          type: string
+        customerRecipientId:
+          type: string
+        mobileNumber:
+          type: string
+        name:
+          type: string
+        message:
+          type: string
+    FuelTransactionDetailDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/FuelTransactionDetailDto_Data'
+        success:
+          type: boolean
+    FuelTransactionDetailDto_Data:
+      type: object
+      properties:
+        adminFee:
+          type: integer
+          format: int64
+        agentNumber:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        appliedVoucher:
+          $ref: '#/components/schemas/Data_AppliedVoucher'
+        cardNumber:
+          type: string
+        claimedPoint:
+          type: integer
+          format: int32
+        createdAt:
+          type: string
+        detailVoucher:
+          type: array
+          items:
+            $ref: '#/components/schemas/Data_AppliedVoucher'
+        discount:
+          type: integer
+          format: int64
+        id:
+          type: string
+        mpsInvoiceId:
+          type: string
+        isBlacklistedPoint:
+          type: boolean
+        isBlacklistedPromo:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/detail_FuelTransactionDetailDto_Data_Item'
+        label:
+          type: string
+        mId:
+          type: string
+        mobileNumber:
+          type: string
+        orderType:
+          type: string
+        originalPrice:
+          type: integer
+          format: int64
+        paymentAmount:
+          type: integer
+          format: int64
+        mpsPaymentId:
+          type: string
+        paymentStatus:
+          type: string
+        referenceNumber:
+          type: string
+        sourceOfFund:
+          type: string
+        transactionId:
+          type: string
+    FuelTransactionHistoryDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FuelTransactionHistoryDto_Data'
+        success:
+          type: boolean
+    FuelTransactionHistoryDto_Data:
+      type: object
+      properties:
+        agentNumber:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        createdAt:
+          type: string
+        icon:
+          type: string
+        label:
+          type: string
+        orderType:
+          type: string
+        paymentAmount:
+          type: integer
+          format: int64
+        paymentStatus:
+          type: string
+        price:
+          type: integer
+          format: int64
+        productName:
+          type: string
+        qrContent:
+          type: string
+        qrExpireTime:
+          type: string
+        quantity:
+          type: number
+          format: float
+        sourceOfFund:
+          type: string
+        transactionId:
+          type: string
+        unit:
+          type: string
+    GasTransactionsHistoryDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/GasTransactionsHistoryDto_Data'
+        success:
+          type: boolean
+    GasTransactionsHistoryDto_Data:
+      type: object
+      properties:
+        amount:
+          type: integer
+          format: int64
+        createdAt:
+          type: string
+        productName:
+          type: string
+        transactionId:
+          type: string
+    GetLatestPendingTransactionStatusDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GetLatestPendingTransactionStatusDto_Data'
+        success:
+          type: boolean
+    GetLatestPendingTransactionStatusDto_Data:
+      type: object
+      properties:
+        adminFee:
+          type: integer
+          format: int64
+        agentNumber:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        appliedVoucher:
+          $ref: '#/components/schemas/home_GetLatestPendingTransactionStatusDto_Data_AppliedVoucher'
+        cardNumber:
+          type: string
+        claimedPoint:
+          type: integer
+          format: int32
+        createdAt:
+          type: string
+        detailVoucher:
+          type: array
+          items:
+            $ref: '#/components/schemas/home_GetLatestPendingTransactionStatusDto_Data_AppliedVoucher'
+        discount:
+          type: integer
+          format: int64
+        id:
+          type: string
+        mpsInvoiceId:
+          type: string
+        isBlacklistedPoint:
+          type: boolean
+        isBlacklistedPromo:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/home_GetLatestPendingTransactionStatusDto_Data_Item'
+        label:
+          type: string
+        mId:
+          type: string
+        mobileNumber:
+          type: string
+        orderType:
+          type: string
+        originalPrice:
+          type: integer
+          format: int64
+        paymentAmount:
+          type: integer
+          format: int64
+        mpsPaymentId:
+          type: string
+        paymentStatus:
+          type: string
+        paymentTime:
+          type: string
+        qrContent:
+          type: string
+        qrExpireTime:
+          type: string
+        qrType:
+          type: string
+        referenceNumber:
+          type: string
+        sourceOfFund:
+          type: string
+        transactionId:
+          type: string
+    NfrTransactionDetailDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/NfrTransactionDetailDto_Data'
+        success:
+          type: boolean
+    NfrTransactionDetailDto_Data:
+      type: object
+      properties:
+        amount:
+          type: integer
+          format: int64
+        cardNumber:
+          type: string
+        claimedPoint:
+          type: integer
+          format: int32
+        createdAt:
+          type: string
+        detailVoucher:
+          type: array
+          items:
+            $ref: '#/components/schemas/Data_DetailVoucher'
+        discount:
+          type: integer
+          format: int64
+        fee:
+          type: integer
+          format: int64
+        isBlacklistedPoint:
+          type: boolean
+        isBlacklistedPromo:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/detail_NfrTransactionDetailDto_Data_Item'
+        label:
+          type: string
+        merchantId:
+          type: string
+        merchantName:
+          type: string
+        orderId:
+          type: string
+        originalPrice:
+          type: integer
+          format: int64
+        paymentAmount:
+          type: integer
+          format: int64
+        paymentStatus:
+          type: string
+        referenceNumber:
+          type: string
+        sourceOfFund:
+          type: string
+        terminalId:
+          type: string
+        transactionId:
+          type: string
+        updatedAt:
+          type: string
+        voucherAmount:
+          type: integer
+          format: int64
+    NfrTransactionHistoryDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/NfrTransactionHistoryDto_Data'
+        success:
+          type: boolean
+    NfrTransactionHistoryDto_Data:
+      type: object
+      properties:
+        agentNumber:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        createdAt:
+          type: string
+        fee:
+          type: integer
+          format: int64
+        icon:
+          type: string
+        label:
+          type: string
+        merchantName:
+          type: string
+        paymentAmount:
+          type: integer
+          format: int64
+        paymentStatus:
+          type: string
+        productName:
+          type: string
+        qrContent:
+          type: string
+        qrExpireTime:
+          type: string
+        qrType:
+          type: string
+        quantity:
+          type: number
+          format: float
+        sourceOfFund:
+          type: string
+        transactionId:
+          type: string
+        unit:
+          type: string
+    VehicleTransactionDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/VehicleTransactionDto_Data'
+        pagination:
+          $ref: '#/components/schemas/VehicleTransactionDto_Pagination'
+        success:
+          type: boolean
+    VehicleTransactionDto_Data:
+      type: object
+      properties:
+        product:
+          type: string
+        totalAmount:
+          type: number
+          format: double
+        transactionDate:
+          type: string
+        transactionId:
+          type: string
+        volume:
+          type: number
+          format: double
+    VehicleTransactionDto_Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        totalPage:
+          type: integer
+          format: int32
+    VoucherTransactionDetailDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/VoucherTransactionDetailDto_Data'
+    VoucherTransactionDetailDto_Data:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/detail_VoucherTransactionDetailDto_Data_Item'
+        paymentId:
+          type: string
+        recipient:
+          $ref: '#/components/schemas/Data_Recipient'
+        sourceOfFund:
+          type: string
+        status:
+          type: string
+        totalAmount:
+          type: integer
+          format: int64
+        totalVoucher:
+          type: integer
+          format: int32
+        transactionDate:
+          type: string
+        transactionId:
+          type: string
+    detail_FuelTransactionDetailDto_Data_Item:
+      type: object
+      properties:
+        icon:
+          type: string
+        price:
+          type: integer
+          format: int64
+        productName:
+          type: string
+        quantity:
+          type: number
+          format: float
+        unit:
+          type: string
+    detail_NfrTransactionDetailDto_Data_Item:
+      type: object
+      properties:
+        category:
+          type: string
+        code:
+          type: string
+        discount:
+          type: integer
+          format: int64
+        icon:
+          type: string
+        name:
+          type: string
+        price:
+          type: integer
+          format: int64
+        quantity:
+          type: number
+          format: float
+        unit:
+          type: string
+    detail_VoucherTransactionDetailDto_Data_Item:
+      type: object
+      properties:
+        name:
+          type: string
+        price:
+          type: integer
+          format: int64
+        qty:
+          type: integer
+          format: int32
+        totalPrice:
+          type: integer
+          format: int64
+    home_GetLatestPendingTransactionStatusDto_Data_AppliedVoucher:
+      type: object
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        value:
+          type: integer
+          format: int64
+    home_GetLatestPendingTransactionStatusDto_Data_Item:
+      type: object
+      properties:
+        icon:
+          type: string
+        price:
+          type: integer
+          format: int64
+        productName:
+          type: string
+        quantity:
+          type: number
+          format: float
+        unit:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

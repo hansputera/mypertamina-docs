@@ -1,0 +1,10 @@
+type,name,exported,trigger_or_intent,apis_called,local_writes,failure_behaviour,evidence_id
+service,com.dafturn.mypertamina.data.service.external.FirebaseMessagingService (subclass of com.google.firebase.messaging.e),false,Push message delivery and token refresh,PUT /user-orchestrator/api/v1/user/fcm-token (on new token while logged in); routes by data `type`; Braze remote messages handled first,SharedPreferences "fcm-token" updated; post-login flag checked,Unknown `type` values are ignored; Braze messages returned early,ev_5ee4553dfcf7ffbac4bed0fb391973ef22d4e7267d7182fed9d155ea1774b72e
+service,com.dafturn.mypertamina.domain.usecase.user.location.LocationUpdatesService,false,Bound by SelectDeliveryServiceAddressActivity; high-accuracy location request (priority 100; 10 s interval / 5 s fastest); START_NOT_STICKY,null,Location callbacks only; no API call observed,Stops itself when the location request fails; SecurityException swallowed,tool:jadx:LocationUpdatesService
+receiver,com.dafturn.mypertamina.presentation.onboarding.helper.SmsBroadcastReceiver,true,com.google.android.gms.auth.api.phone.SMS_RETRIEVED (SMS Retriever),null,Extracts a 6-digit code and pushes it into the OTP screen state,n/a (no retry); status 15 signals timeout and re-enables resend,tool:jadx:SmsBroadcastReceiver
+receiver,androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver,false,Internal WorkManager (no first-party scheduling found),null,null,n/a,ev_c5190faa
+service,androidx.work.impl.background.systemjob.SystemJobService,true,WorkManager job execution (library default),null,null,n/a,ev_c5190faa
+provider,androidx.core.content.FileProvider,false,Sharing files (e.g. report/export paths),null,null,n/a,ev_c5190faa
+provider,com.datadog.android.rum.DdRumContentProvider,false,Datadog RUM initialisation,null,Datadog internal storage,null,ev_c5190faa
+provider,com.google.firebase.provider.FirebaseInitProvider,false,Firebase auto-init,null,Firebase local state,null,ev_c5190faa
+provider,androidx.startup.InitializationProvider,false,AndroidX startup initialisers,null,null,null,ev_c5190faa

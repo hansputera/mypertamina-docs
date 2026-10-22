@@ -1,0 +1,265 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — identity
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: identity
+  description: identity endpoints recovered from the client
+paths:
+  /user-orchestrator/api/v1/biometric:
+    delete:
+      tags:
+      - identity
+      summary: DELETE /user-orchestrator/api/v1/biometric
+      operationId: delete_user_orchestrator_api_v1_biometric
+      description: Reconstructed from `r.B` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      x-source: r#B
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/digital-passport/{id}:
+    get:
+      tags:
+      - identity
+      summary: GET /user-orchestrator/api/v1/digital-passport/{id}
+      operationId: get_user_orchestrator_api_v1_digital_passport_id
+      description: Reconstructed from `r.j` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetailDigitalPassportDto'
+        4XX: *id001
+      x-source: r#j
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/biometric/enroll:
+    post:
+      tags:
+      - identity
+      summary: POST /user-orchestrator/api/v1/biometric/enroll
+      operationId: post_user_orchestrator_api_v1_biometric_enroll
+      description: Reconstructed from `r.l` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: x-pin
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollBiometricRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnrollBiometricDto'
+        4XX: *id001
+      x-source: r#l
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v2/digital-passport/generate:
+    get:
+      tags:
+      - identity
+      summary: GET /user-orchestrator/api/v2/digital-passport/generate
+      operationId: get_user_orchestrator_api_v2_digital_passport_generate
+      description: Reconstructed from `r.m` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization-Transaction
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DigitalPassportDto'
+        4XX: *id001
+      x-source: r#m
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+  /user-orchestrator/api/v1/transaction/token:
+    post:
+      tags:
+      - identity
+      summary: POST /user-orchestrator/api/v1/transaction/token
+      operationId: post_user_orchestrator_api_v1_transaction_token
+      description: Reconstructed from `r.u` (`N5/r.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BiometricTransactionTokenRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BiometricTransactionTokenDto'
+        4XX: *id001
+      x-source: r#u
+      x-evidence: jadx:N5/r.java
+      x-confidence: observed
+components:
+  schemas:
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    BiometricTransactionTokenDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/BiometricTransactionTokenDto_Data'
+        success:
+          type: boolean
+    BiometricTransactionTokenDto_Data:
+      type: object
+      properties:
+        token:
+          type: string
+        tokenExpire:
+          type: integer
+          format: int64
+    BiometricTransactionTokenRequest:
+      type: object
+      properties:
+        path:
+          type: string
+        pin:
+          type: string
+        signature:
+          type: string
+        timeStamp:
+          type: string
+        transactionId:
+          type: string
+        type:
+          type: string
+    DetailDigitalPassportDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/DetailDigitalPassportDto_Data'
+        success:
+          type: boolean
+    DetailDigitalPassportDto_Data:
+      type: object
+      properties:
+        amountType:
+          type: string
+        balance:
+          type: integer
+          format: int32
+        partnerName:
+          type: string
+        status:
+          type: string
+        transactionId:
+          type: string
+        transactionType:
+          type: string
+    DigitalPassportDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/DigitalPassportDto_Data'
+        success:
+          type: boolean
+    DigitalPassportDto_Customer:
+      type: object
+      properties:
+        mobileNumber:
+          type: string
+        name:
+          type: string
+        point:
+          type: string
+    DigitalPassportDto_Data:
+      type: object
+      properties:
+        customer:
+          $ref: '#/components/schemas/DigitalPassportDto_Customer'
+        expiredIn:
+          type: string
+        passport:
+          type: string
+    EnrollBiometricDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/EnrollBiometricDto_Data'
+        success:
+          type: boolean
+    EnrollBiometricDto_Data:
+      type: object
+      properties:
+        secretKey:
+          type: string
+    EnrollBiometricRequest:
+      type: object
+      properties:
+        publickey:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

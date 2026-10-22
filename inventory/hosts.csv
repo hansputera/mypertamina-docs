@@ -1,0 +1,30 @@
+host,role,environment,confidence,evidence_or_location
+api.mypertamina.id,core API (Retrofit base URL),production,observed,work/jadx/sources/p281q4/g.java case 3/6/17
+assets.mypertamina.id,static media/CDN,production,observed,17 URL literals across sources
+microsites.mypertamina.id,web content/microsites (WebView),production,observed,16 URL literals across sources
+mobile.mypertamina.id,help/FAQ pages,production,observed,8 URL literals across sources
+loyalty.mypertamina.id,loyalty web payments and voucher landing,production,observed,sources URL literals
+subsiditepat.mypertamina.id,subsidised-fuel web properties,production,observed,5 URL literals across sources
+spklu.mypertamina.id,EV charging station microsite,production,observed,sources URL literals
+link.mypertamina.id,deep-link host,production,observed,decoded manifest intent filter
+webchat.mypertamina.id,customer chat (WebView),production,observed,sources URL literals
+mypertamina.kios.brightgas.co.id,BrightGas kiosk/order web,production,observed,7 URL literals across sources
+mypertamina.page.link,Firebase Dynamic Links,production,observed,decoded manifest intent filter
+pds135.com,delivery-service (PDS) web property,production,inferred,1 URL literal (pds135.com)
+edd-web.linkaja.com,LinkAja payment (3rd party),production,observed,5 URL literals
+payment.linkaja.id,LinkAja direct-debit enablement (3rd party),production,observed,3 URL literals
+linkaja.id,LinkAja app link (3rd party),production,observed,sources URL literals
+www.ovo.id,OVO top-up help (3rd party),production,observed,sources URL literals
+gopay.co.id,GoPay top-up help (3rd party),production,observed,sources URL literals
+sdk.iad-01.braze.com,Braze messaging (3rd party),production,observed,Braze SDK constants
+sondheim.braze.com,Braze messaging (3rd party),production,observed,Braze SDK constants
+firebaseinstallations.googleapis.com,Firebase Installations (3rd party),production,observed,Firebase SDK
+firebaseremoteconfig.googleapis.com,Firebase Remote Config (3rd party),production,observed,Firebase SDK
+firebaseremoteconfigrealtime.googleapis.com,Firebase Remote Config realtime (3rd party),production,observed,Firebase SDK
+firebase-settings.crashlytics.com,Crashlytics settings (3rd party),production,observed,Crashlytics SDK
+app-measurement.com,Google Analytics for Firebase (3rd party),production,observed,GA4 SDK
+www.googleadservices.com,Google Ads attribution (3rd party),production,observed,Play Services
+pagead2.googlesyndication.com,Google ads (3rd party),production,observed,sources URL literals
+fonts.googleapis.com,Google Fonts (3rd party),production,observed,sources URL literals
+www.bca.co.id,BCA transfer help (3rd party),production,observed,sources URL literals
+help.shopee.co.id,ShopeePay top-up help (3rd party),production,observed,sources URL literals

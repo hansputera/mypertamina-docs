@@ -1,0 +1,4983 @@
+schemas:
+  AccountDomicileAddressRequest:
+    type: object
+    properties:
+      cityId:
+        type: string
+      districtId:
+        type: string
+      provinceId:
+        type: string
+      street:
+        type: string
+      villageId:
+        type: string
+  AccountDomicileAddressSingleProfileRequest:
+    type: object
+    properties:
+      city:
+        type: string
+      district:
+        type: string
+      province:
+        type: string
+      street:
+        type: string
+      village:
+        type: string
+  AddAddressRequest:
+    type: object
+    properties:
+      customName:
+        type: string
+      description:
+        type: string
+      district:
+        type: string
+      formattedAddress:
+        type: string
+      label:
+        type: string
+      location:
+        $ref: '#/components/schemas/AddAddressRequest_Location'
+      name:
+        type: string
+      province:
+        type: string
+      recipientMobileNumber:
+        type: string
+      recipientName:
+        type: string
+      street:
+        type: string
+      subDistrict:
+        type: string
+      village:
+        type: string
+      zipCode:
+        type: string
+  AddAddressRequest_Location:
+    type: object
+    properties:
+      coordinates:
+        type: array
+        items:
+          type: number
+          format: double
+      type:
+        type: string
+  AppMicrosites:
+    type: object
+    properties:
+      point_history:
+        type: string
+  AutoAppliedVoucherDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/AutoAppliedVoucherDto_Data'
+      success:
+        type: boolean
+  AutoAppliedVoucherDto_Data:
+    type: object
+    properties:
+      overpay:
+        type: string
+      totalVoucherAmount:
+        type: string
+      Voucher:
+        type: array
+        items:
+          $ref: '#/components/schemas/AutoAppliedVoucherDto_Data'
+  AutoAppliedVoucherRequest:
+    type: object
+    properties:
+      isFuel:
+        type: boolean
+      originalPrice:
+        type: string
+      specialPrice:
+        type: string
+  AvailablePaymentMethodBalanceDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/PaymentMethodDto'
+  AvailablePaymentMethodDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/AvailablePaymentMethodDto_Data'
+  AvailablePaymentMethodDto_Data:
+    type: object
+    properties:
+      isLimitCreditBinding:
+        type: boolean
+      isLimitDebitBinding:
+        type: boolean
+      isReleaseCreditBinding:
+        type: boolean
+      isReleaseDebitBinding:
+        type: boolean
+      limitCreditBindingReason:
+        type: string
+      limitDebitBindingReason:
+        type: string
+      paymentMethod:
+        type: array
+        items:
+          $ref: '#/components/schemas/PaymentMethodDto'
+  BannerDto:
+    type: object
+    properties:
+      description:
+        type: string
+      isActivate:
+        type: boolean
+      link:
+        type: string
+      title:
+        type: string
+  BaseDto:
+    type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      errorType:
+        type: string
+      message:
+        type: string
+      success:
+        type: boolean
+  BiometricTransactionTokenDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/BiometricTransactionTokenDto_Data'
+      success:
+        type: boolean
+  BiometricTransactionTokenDto_Data:
+    type: object
+    properties:
+      token:
+        type: string
+      tokenExpire:
+        type: integer
+        format: int64
+  BiometricTransactionTokenRequest:
+    type: object
+    properties:
+      path:
+        type: string
+      pin:
+        type: string
+      signature:
+        type: string
+      timeStamp:
+        type: string
+      transactionId:
+        type: string
+      type:
+        type: string
+  CancelOrderRequest:
+    type: object
+    properties:
+      reasonOfCancelation:
+        type: string
+  CancellationReasonDetailDto:
+    type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      data:
+        $ref: '#/components/schemas/CancellationReasonDetailDto_Data'
+      message:
+        type: string
+      success:
+        type: boolean
+  CancellationReasonDetailDto_Data:
+    type: object
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: string
+      orderId:
+        type: string
+      reasons:
+        type: array
+        items:
+          type: string
+      type:
+        type: string
+      updatedAt:
+        type: string
+  ChangePinDriverRequest:
+    type: object
+    properties:
+      nationalityId:
+        type: string
+      newPin:
+        type: string
+      oldPin:
+        type: string
+      vehicleId:
+        type: string
+  ChangePinRequest:
+    type: object
+    properties:
+      currentPin:
+        type: string
+      newPin:
+        type: string
+  ChangeTransactionMethodRequest:
+    type: object
+    properties:
+      qrOnly:
+        type: boolean
+    required:
+    - qrOnly
+  ChatAjaUserInfoDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ChatAjaUserInfoDto_Data'
+  ChatAjaUserInfoDto_Data:
+    type: object
+    properties:
+      avatar_url:
+        type: string
+      fullname:
+        type: string
+      ID:
+        type: string
+      phone_number:
+        type: string
+  ChatRoomDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ChatRoomDto_Data'
+      success:
+        type: boolean
+  ChatRoomDto_Data:
+    type: object
+    properties:
+      orderId:
+        type: string
+      roomId:
+        type: integer
+        format: int32
+  CheckAppVersionRequest:
+    type: object
+    properties:
+      deviceType:
+        type: string
+  CheckDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/CheckDto_Data'
+      success:
+        type: boolean
+  CheckDto_Data:
+    type: object
+    properties:
+      isComplete:
+        type: boolean
+      isEmailVerified:
+        type: boolean
+  CheckoutDeliveryServiceOrderRequest:
+    type: object
+    properties:
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/CheckoutDeliveryServiceOrderRequest_Item'
+  CheckoutDeliveryServiceOrderRequest_Item:
+    type: object
+    properties:
+      category:
+        type: string
+      measurement:
+        type: string
+      merchantProductId:
+        type: string
+      name:
+        type: string
+      net:
+        type: number
+        format: float
+      price:
+        type: integer
+        format: int32
+      quantity:
+        type: integer
+        format: int32
+      variant:
+        type: string
+    required:
+    - net
+    - price
+    - quantity
+  CompleteProfileRequest:
+    type: object
+    properties:
+      dob:
+        type: string
+      domicileAddress:
+        $ref: '#/components/schemas/completeProfile_DomicileAddress'
+      email:
+        type: string
+      name:
+        type: string
+      nationalityId:
+        type: string
+      nationalityIdImage:
+        type: string
+      phoneNumber:
+        type: string
+      registrationNumberBucket:
+        type: string
+      registrationNumberFileName:
+        type: string
+  ConfirmDeleteAccountRequest:
+    type: object
+    properties:
+      nationalityId:
+        type: string
+      reason:
+        type: string
+      sessionId:
+        type: string
+  ConsentCheckDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/ConsentCheckDto_Data'
+      success:
+        type: boolean
+  ConsentCheckDto_Data:
+    type: object
+    properties:
+      code:
+        type: string
+      isMandatory:
+        type: boolean
+      value:
+        type: boolean
+  ConsentRequest:
+    type: object
+    properties:
+      codes:
+        type: array
+        items:
+          type: string
+  Content_StoreUrl:
+    type: object
+    properties:
+      appStore:
+        type: string
+      playStore:
+        type: string
+  CreateDeliveryServiceOrderDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/CreateDeliveryServiceOrderDto_Data'
+  CreateDeliveryServiceOrderDto_Data:
+    type: object
+    properties:
+      availablePaymentSources:
+        type: array
+        items:
+          type: string
+      claimedPoint:
+        type: integer
+        format: int32
+      createdAt:
+        type: string
+      deliveryAddress:
+        $ref: '#/components/schemas/Data_DeliveryAddress'
+      deliveryCost:
+        type: integer
+        format: int32
+      deliveryDescription:
+        type: string
+      distanceInKm:
+        type: integer
+        format: int32
+      id:
+        type: string
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/order_CreateDeliveryServiceOrderDto_Data_Item'
+      orderStatus:
+        type: string
+      paymentReferenceNumber:
+        type: string
+      paymentStatus:
+        type: string
+      sourceOfFund:
+        type: string
+      totalAmount:
+        type: integer
+        format: int32
+      transactionId:
+        type: string
+      updatedAt:
+        type: string
+  CreateDeliveryServiceOrderDto_Data_DeliveryAddress_Location:
+    type: object
+    properties:
+      lat:
+        type: number
+        format: double
+      lon:
+        type: number
+        format: double
+  CreateDeliveryServiceOrderRequest:
+    type: object
+    properties:
+      deliveryAddress:
+        $ref: '#/components/schemas/CreateDeliveryServiceOrderRequest_DeliveryAddress'
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/CreateDeliveryServiceOrderRequest_Item'
+  CreateDeliveryServiceOrderRequest_DeliveryAddress:
+    type: object
+    properties:
+      description:
+        type: string
+      formattedAddress:
+        type: string
+      location:
+        $ref: '#/components/schemas/DeliveryAddress_Location'
+      name:
+        type: string
+      recipientMobileNumber:
+        type: string
+      recipientName:
+        type: string
+      street:
+        type: string
+  CreateDeliveryServiceOrderRequest_Item:
+    type: object
+    properties:
+      category:
+        type: string
+      generalProductId:
+        type: string
+      name:
+        type: string
+      net:
+        type: number
+        format: double
+      quantity:
+        type: integer
+        format: int32
+      variant:
+        type: string
+    required:
+    - net
+    - quantity
+  CreateDriverRequest:
+    type: object
+    properties:
+      name:
+        type: string
+      nationalityId:
+        type: string
+      pin:
+        type: string
+      vehicleId:
+        type: integer
+        format: int32
+    required:
+    - vehicleId
+  CreateVehicleDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/CreateVehicleDto_Data'
+      success:
+        type: boolean
+  CreateVehicleDto_Data:
+    type: object
+    properties:
+      status:
+        type: string
+  CreateVehicleRequest:
+    type: object
+    properties:
+      businessTypeId:
+        type: string
+      categoryId:
+        type: string
+      chassisNumber:
+        type: string
+      customerType:
+        type: string
+      customerTypeId:
+        type: string
+      cylinderVolume:
+        type: string
+      default:
+        type: boolean
+      korlantasValidation:
+        type: boolean
+      licensePlate:
+        type: string
+      licensePlateColor:
+        type: string
+      registrationNumberBucket:
+        type: string
+      registrationNumberFileName:
+        type: string
+      subsidyType:
+        type: string
+      typeId:
+        type: string
+      vehicleBucket:
+        type: string
+      vehicleFileName:
+        type: string
+      wheelsNumber:
+        type: string
+    required:
+    - korlantasValidation
+  CustomValue:
+    type: object
+    properties:
+      partnerCode:
+        type: string
+  CustomValueDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/CustomValueDto_Data'
+      success:
+        type: boolean
+  CustomValueDto_Data:
+    type: object
+    properties:
+      value:
+        $ref: '#/components/schemas/DynamicValue'
+  CustomerTypeDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/CustomerTypeDto_Data'
+      success:
+        type: boolean
+  CustomerTypeDto_Data:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int32
+      name:
+        type: string
+      type:
+        type: string
+  DataItem:
+    type: object
+    properties:
+      address:
+        $ref: '#/components/schemas/merchant_Address'
+      agentNumber:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: string
+      location:
+        $ref: '#/components/schemas/merchant_Location'
+      mor:
+        type: string
+      name:
+        type: string
+      paymentSources:
+        type: array
+        items:
+          $ref: '#/components/schemas/PaymentSourcesItem'
+      phoneNumber:
+        type: string
+      serviceStatus:
+        type: boolean
+      updatedAt:
+        type: string
+  DataOutlet:
+    type: object
+    properties:
+      address:
+        $ref: '#/components/schemas/DataOutlet_Address'
+      agentNumber:
+        type: string
+      avgRating:
+        type: number
+        format: double
+      facilities:
+        type: array
+        items:
+          type: string
+      isMyPertaminaSupport:
+        type: boolean
+      location:
+        $ref: '#/components/schemas/DataOutlet_Location'
+      products:
+        type: array
+        items:
+          $ref: '#/components/schemas/DataOutlet_Product'
+      queueDensity:
+        $ref: '#/components/schemas/DataOutlet_QueueDensity'
+      range:
+        type: number
+        format: double
+  DataOutlet_Address:
+    type: object
+    properties:
+      formattedAddress:
+        type: string
+      street:
+        type: string
+  DataOutlet_Location:
+    type: object
+    properties:
+      latitude:
+        type: number
+        format: double
+      longitude:
+        type: number
+        format: double
+  DataOutlet_Product:
+    type: object
+    properties:
+      name:
+        type: string
+      price:
+        type: number
+        format: float
+  DataOutlet_QueueDensity:
+    type: object
+    properties:
+      isCrowded:
+        type: boolean
+      label:
+        type: string
+      nonSubsidy:
+        $ref: '#/components/schemas/DataOutlet_Subsidy'
+      subsidy:
+        $ref: '#/components/schemas/DataOutlet_Subsidy'
+  DataOutlet_Subsidy:
+    type: object
+    properties:
+      status:
+        type: string
+  Data_AdditionalUser:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int32
+      isOwner:
+        type: boolean
+      isPasswordAlreadySet:
+        type: boolean
+      name:
+        type: string
+      nationalityId:
+        type: string
+  Data_AppliedVoucher:
+    type: object
+    properties:
+      code:
+        type: string
+      title:
+        type: string
+      value:
+        type: integer
+        format: int64
+  Data_Customer:
+    type: object
+    properties:
+      gamificationId:
+        type: string
+      id:
+        type: string
+      linkAjaPairedStatus:
+        type: boolean
+      mobileNumber:
+        type: string
+      name:
+        type: string
+      deviceId:
+        type: string
+  Data_CustomerRating:
+    type: object
+    properties:
+      tags:
+        type: array
+        items:
+          type: string
+      value:
+        type: integer
+        format: int32
+  Data_DeliveryAddress:
+    type: object
+    properties:
+      description:
+        type: string
+      formattedAddress:
+        type: string
+      location:
+        $ref: '#/components/schemas/CreateDeliveryServiceOrderDto_Data_DeliveryAddress_Location'
+      name:
+        type: string
+      recipientMobileNumber:
+        type: string
+      recipientName:
+        type: string
+      street:
+        type: string
+  Data_DetailVoucher:
+    type: object
+    properties:
+      code:
+        type: string
+      id:
+        type: string
+      title:
+        type: string
+      value:
+        type: string
+  Data_Location:
+    type: object
+    properties:
+      coordinates:
+        type: array
+        items:
+          type: number
+          format: double
+      type:
+        type: string
+  Data_OfferingBanner:
+    type: object
+    properties:
+      captionLabel:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      isNewTag:
+        type: boolean
+      linkLabel:
+        type: string
+      linkUrl:
+        type: string
+      title:
+        type: string
+  Data_QrCode:
+    type: object
+    properties:
+      claimerName:
+        type: string
+      expiredAt:
+        type: string
+      id:
+        type: integer
+        format: int64
+      isDynamic:
+        type: boolean
+      isRideHailingActive:
+        type: boolean
+      lastResetQR:
+        type: string
+      licenseNumber:
+        type: string
+      productName:
+        type: string
+      qrDatetime:
+        type: string
+      qrOnly:
+        type: boolean
+      qrOnlyCreatedAt:
+        type: string
+      qrUniqueId:
+        type: string
+      quota:
+        type: number
+        format: double
+      remainingQuota:
+        type: number
+        format: double
+      wheelsNumber:
+        type: string
+  Data_Recipient:
+    type: object
+    properties:
+      customerRecipientGamificationId:
+        type: string
+      customerRecipientId:
+        type: string
+      mobileNumber:
+        type: string
+      name:
+        type: string
+      message:
+        type: string
+  Data_Runner:
+    type: object
+    properties:
+      id:
+        type: string
+      mobileNumber:
+        type: string
+      name:
+        type: string
+      profileImageUrl:
+        type: string
+  Data_RunnerRating:
+    type: object
+    properties:
+      tags:
+        type: array
+        items:
+          type: string
+      value:
+        type: integer
+        format: int32
+  Data_SliderBanner:
+    type: object
+    properties:
+      buttonUrl:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      title:
+        type: string
+  Data_StatusResponse:
+    type: object
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+  Data_Vehicle:
+    type: object
+    properties:
+      function:
+        type: string
+      manufacturer:
+        type: string
+      registrationNumber:
+        type: string
+      type:
+        type: string
+  Data_Voucher:
+    type: object
+    properties:
+      Amount:
+        type: integer
+        format: int64
+      Code:
+        type: string
+      Name:
+        type: string
+      ProgramCode:
+        type: string
+  DecorationDto:
+    type: object
+    properties:
+      backgroundUrl:
+        type: string
+      iconUrl:
+        type: string
+  DefaultQrCodeDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/DefaultQrCodeDto_Data'
+      success:
+        type: boolean
+  DefaultQrCodeDto_Data:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int32
+      isNationalityIdSet:
+        type: boolean
+      isOwner:
+        type: boolean
+      isPasswordAlreadySet:
+        type: boolean
+      isPinSet:
+        type: boolean
+      nationalityId:
+        type: string
+      notification:
+        type: string
+      qr-code:
+        $ref: '#/components/schemas/Data_QrCode'
+      status:
+        $ref: '#/components/schemas/VehicleStatus'
+  DeleteAccountRequest:
+    type: object
+    properties:
+      reason:
+        type: string
+  DeleteVehicleDriverRequest:
+    type: object
+    properties:
+      fuelType:
+        type: string
+      licensePlate:
+        type: string
+      vehicleId:
+        type: integer
+        format: int32
+    required:
+    - vehicleId
+  DeliveryAddress_Location:
+    type: object
+    properties:
+      lat:
+        type: number
+        format: double
+      lon:
+        type: number
+        format: double
+    required:
+    - lat
+    - lon
+  DeliveryServiceCancellationReasonDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          type: string
+  DeliveryServiceOrderDetailDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/DeliveryServiceOrderDetailDto_Data'
+  DeliveryServiceOrderDetailDto_Data:
+    type: object
+    properties:
+      childMerchant:
+        $ref: '#/components/schemas/order_DeliveryServiceOrderDetailDto_Data_ChildMerchant'
+      claimedPoint:
+        type: integer
+        format: int32
+      createdAt:
+        type: string
+      customerRating:
+        $ref: '#/components/schemas/Data_CustomerRating'
+      deliveryAddress:
+        $ref: '#/components/schemas/order_DeliveryServiceOrderDetailDto_Data_DeliveryAddress'
+      deliveryCost:
+        type: integer
+        format: int64
+      deliveryDescription:
+        type: string
+      id:
+        type: string
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/order_DeliveryServiceOrderDetailDto_Data_Item'
+      orderStatus:
+        type: string
+      paymentReferenceNumber:
+        type: string
+      paymentStatus:
+        type: string
+      runner:
+        $ref: '#/components/schemas/Data_Runner'
+      runnerRating:
+        $ref: '#/components/schemas/Data_RunnerRating'
+      sourceOfFund:
+        type: string
+      totalAmount:
+        type: integer
+        format: int64
+      transactionId:
+        type: string
+  DeliveryServiceOrderDetailDto_Data_DeliveryAddress_Location:
+    type: object
+    properties:
+      lat:
+        type: number
+        format: double
+      lon:
+        type: number
+        format: double
+  DeliveryServiceReceivedPointDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/DeliveryServiceReceivedPointDto_Data'
+  DeliveryServiceReceivedPointDto_Data:
+    type: object
+    properties:
+      estimatedPoint:
+        type: integer
+        format: int32
+  DeliveryServiceSavedAddressDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/DeliveryServiceSavedAddressDto_Data'
+  DeliveryServiceSavedAddressDto_Data:
+    type: object
+    properties:
+      createdAt:
+        type: string
+      customName:
+        type: string
+      description:
+        type: string
+      district:
+        type: string
+      formattedAddress:
+        type: string
+      id:
+        type: string
+      isDefault:
+        type: boolean
+      label:
+        type: string
+      location:
+        $ref: '#/components/schemas/Data_Location'
+      name:
+        type: string
+      province:
+        type: string
+      recipientMobileNumber:
+        type: string
+      recipientName:
+        type: string
+      street:
+        type: string
+      subDistrict:
+        type: string
+      updatedAt:
+        type: string
+      village:
+        type: string
+      zipCode:
+        type: string
+  DensityFeedback:
+    type: object
+    properties:
+      canReport:
+        type: boolean
+  Detail:
+    type: object
+    properties:
+      id:
+        type: string
+      requestDate:
+        type: string
+      status:
+        type: string
+  DetailDigitalPassportDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/DetailDigitalPassportDto_Data'
+      success:
+        type: boolean
+  DetailDigitalPassportDto_Data:
+    type: object
+    properties:
+      amountType:
+        type: string
+      balance:
+        type: integer
+        format: int32
+      partnerName:
+        type: string
+      status:
+        type: string
+      transactionId:
+        type: string
+      transactionType:
+        type: string
+  DigitalPassportDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/DigitalPassportDto_Data'
+      success:
+        type: boolean
+  DigitalPassportDto_Customer:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+      name:
+        type: string
+      point:
+        type: string
+  DigitalPassportDto_Data:
+    type: object
+    properties:
+      customer:
+        $ref: '#/components/schemas/DigitalPassportDto_Customer'
+      expiredIn:
+        type: string
+      passport:
+        type: string
+  DistrictDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/DistrictDto_Data'
+  DistrictDto_Data:
+    type: object
+    properties:
+      districtId:
+        type: integer
+        format: int32
+      districtName:
+        type: string
+      provinceId:
+        type: integer
+        format: int32
+      provinceName:
+        type: string
+  DriverDefaultVehicleDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/DriverDefaultVehicleDto_Data'
+      success:
+        type: boolean
+  DriverDefaultVehicleDto_Data:
+    type: object
+    properties:
+      bbmType:
+        type: string
+      id:
+        type: integer
+        format: int32
+      isDefault:
+        type: boolean
+      isDynamic:
+        type: boolean
+      isOwner:
+        type: boolean
+      licenseNumber:
+        type: string
+      remainingQuota:
+        type: number
+        format: double
+      status:
+        $ref: '#/components/schemas/VehicleStatus'
+      wheelsNumber:
+        type: string
+  DynamicBanner:
+    type: object
+    properties:
+      description:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      link:
+        type: string
+      linkText:
+        type: string
+      type:
+        type: string
+  DynamicBannerDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/DynamicBannerDto_Data'
+      success:
+        type: boolean
+  DynamicBannerDto_Data:
+    type: object
+    properties:
+      body:
+        type: string
+      code:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      index:
+        type: integer
+        format: int32
+      link:
+        type: string
+      linkText:
+        type: string
+      title:
+        type: string
+      type:
+        type: string
+  DynamicQrActivationDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/DynamicQrActivationDto_Data'
+      success:
+        type: boolean
+  DynamicQrActivationDto_Data:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int32
+      isDynamic:
+        type: boolean
+      licenseNumber:
+        type: string
+      qrExpiredAt:
+        type: string
+      qrUniqueId:
+        type: string
+      subsidyType:
+        type: string
+  DynamicQrActivationRequest:
+    type: object
+    properties:
+      isDynamic:
+        type: boolean
+    required:
+    - isDynamic
+  DynamicThemeHeaderHomePageDto:
+    type: object
+    properties:
+      enable:
+        type: boolean
+      header:
+        $ref: '#/components/schemas/DynamicThemeHeaderHomePageDto_Header'
+      logoUrl:
+        type: string
+  DynamicThemeHeaderHomePageDto_Header:
+    type: object
+    properties:
+      phone:
+        $ref: '#/components/schemas/Header_HeaderItem'
+      tablet:
+        $ref: '#/components/schemas/Header_HeaderItem'
+  DynamicThemeLoginDto:
+    type: object
+    properties:
+      enable:
+        type: boolean
+      header:
+        $ref: '#/components/schemas/DynamicThemeLoginDto_Header'
+      logoUrl:
+        type: string
+  DynamicThemeLoginDto_Header:
+    type: object
+    properties:
+      phone:
+        $ref: '#/components/schemas/customvalue_DynamicThemeLoginDto_Header_HeaderItem'
+      tablet:
+        $ref: '#/components/schemas/customvalue_DynamicThemeLoginDto_Header_HeaderItem'
+  DynamicThemeNavigationBarDto:
+    type: object
+    properties:
+      activityUrl:
+        type: string
+      enable:
+        type: boolean
+      helpUrl:
+        type: string
+      homeUrl:
+        type: string
+      inboxUrl:
+        type: string
+      scanUrl:
+        type: string
+      textColor:
+        type: string
+  DynamicThemeSplashScreenDto:
+    type: object
+    properties:
+      bgColor:
+        type: string
+      duration:
+        type: integer
+        format: int64
+      enable:
+        type: boolean
+      imageUrl:
+        type: string
+      useDefault:
+        type: boolean
+  DynamicValue:
+    type: object
+    properties:
+      app_microsites:
+        $ref: '#/components/schemas/AppMicrosites'
+      banner:
+        $ref: '#/components/schemas/BannerDto'
+      banners:
+        type: array
+        items:
+          $ref: '#/components/schemas/DynamicBanner'
+      bgColor:
+        type: string
+      decoration:
+        $ref: '#/components/schemas/DecorationDto'
+      help:
+        type: array
+        items:
+          $ref: '#/components/schemas/HelpPaymentMethodListDto'
+      how_to_use_cc:
+        type: array
+        items:
+          type: string
+      icons:
+        type: array
+        items:
+          $ref: '#/components/schemas/IconDto'
+      imageUrl:
+        type: string
+      isActivate:
+        type: boolean
+      isDefault:
+        type: boolean
+      isEnabled:
+        type: boolean
+      isRelease:
+        type: boolean
+      message:
+        type: string
+      services:
+        type: array
+        items:
+          $ref: '#/components/schemas/MyPertaminaServicesDto'
+      sourceOfFund:
+        type: string
+      themeHeaderHomepage:
+        $ref: '#/components/schemas/DynamicThemeHeaderHomePageDto'
+      themeLogin:
+        $ref: '#/components/schemas/DynamicThemeLoginDto'
+      themeNavbar:
+        $ref: '#/components/schemas/DynamicThemeNavigationBarDto'
+      splashScreen:
+        $ref: '#/components/schemas/DynamicThemeSplashScreenDto'
+      tnc:
+        type: array
+        items:
+          type: string
+  EnrollBiometricDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/EnrollBiometricDto_Data'
+      success:
+        type: boolean
+  EnrollBiometricDto_Data:
+    type: object
+    properties:
+      secretKey:
+        type: string
+  EnrollBiometricRequest:
+    type: object
+    properties:
+      publickey:
+        type: string
+  EstimatedPrice:
+    type: object
+    properties:
+      max:
+        type: integer
+        format: int32
+      min:
+        type: integer
+        format: int32
+  FailedVehicleDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/FailedVehicleDto_Data'
+      success:
+        type: boolean
+  FailedVehicleDto_Data:
+    type: object
+    properties:
+      failedStatus:
+        type: string
+      isSubmissionFailed:
+        type: boolean
+  ForgetPasswordDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ForgetPasswordDto_Data'
+      success:
+        type: boolean
+  ForgetPasswordDto_Data:
+    type: object
+    properties:
+      email:
+        type: string
+      forgotPasswordSession:
+        type: string
+      forgotPasswordSessionExpiresIn:
+        type: integer
+        format: int64
+  ForgetPasswordRequest:
+    type: object
+    properties:
+      nationalityId:
+        type: string
+  ForgetPinDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ForgetPinDto_Data'
+      success:
+        type: boolean
+  ForgetPinDto_Data:
+    type: object
+    properties:
+      attempt:
+        type: integer
+        format: int32
+      expireTokenCountdown:
+        type: integer
+        format: int64
+      requestCountdown:
+        type: integer
+        format: int64
+      type:
+        type: string
+  ForgetPinRequest:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+      otpType:
+        type: string
+  ForgetPinResetDto:
+    type: object
+    properties:
+      success:
+        type: boolean
+  ForgetPinResetRequest:
+    type: object
+    properties:
+      confirmationPIN:
+        type: string
+      mobileNumber:
+        type: string
+      newPIN:
+        type: string
+      token:
+        type: string
+  ForgetPinRetryDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ForgetPinRetryDto_Data'
+      success:
+        type: boolean
+  ForgetPinRetryDto_Data:
+    type: object
+    properties:
+      attempt:
+        type: integer
+        format: int32
+      expireTokenCountdown:
+        type: integer
+        format: int64
+      requestCountdown:
+        type: integer
+        format: int64
+      type:
+        type: string
+  ForgetPinRetryRequest:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+      otpType:
+        type: string
+  FuelTransactionDetailDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/FuelTransactionDetailDto_Data'
+      success:
+        type: boolean
+  FuelTransactionDetailDto_Data:
+    type: object
+    properties:
+      adminFee:
+        type: integer
+        format: int64
+      agentNumber:
+        type: string
+      amount:
+        type: integer
+        format: int64
+      appliedVoucher:
+        $ref: '#/components/schemas/Data_AppliedVoucher'
+      cardNumber:
+        type: string
+      claimedPoint:
+        type: integer
+        format: int32
+      createdAt:
+        type: string
+      detailVoucher:
+        type: array
+        items:
+          $ref: '#/components/schemas/Data_AppliedVoucher'
+      discount:
+        type: integer
+        format: int64
+      id:
+        type: string
+      mpsInvoiceId:
+        type: string
+      isBlacklistedPoint:
+        type: boolean
+      isBlacklistedPromo:
+        type: boolean
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/detail_FuelTransactionDetailDto_Data_Item'
+      label:
+        type: string
+      mId:
+        type: string
+      mobileNumber:
+        type: string
+      orderType:
+        type: string
+      originalPrice:
+        type: integer
+        format: int64
+      paymentAmount:
+        type: integer
+        format: int64
+      mpsPaymentId:
+        type: string
+      paymentStatus:
+        type: string
+      referenceNumber:
+        type: string
+      sourceOfFund:
+        type: string
+      transactionId:
+        type: string
+  FuelTransactionHistoryDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/FuelTransactionHistoryDto_Data'
+      success:
+        type: boolean
+  FuelTransactionHistoryDto_Data:
+    type: object
+    properties:
+      agentNumber:
+        type: string
+      amount:
+        type: integer
+        format: int64
+      createdAt:
+        type: string
+      icon:
+        type: string
+      label:
+        type: string
+      orderType:
+        type: string
+      paymentAmount:
+        type: integer
+        format: int64
+      paymentStatus:
+        type: string
+      price:
+        type: integer
+        format: int64
+      productName:
+        type: string
+      qrContent:
+        type: string
+      qrExpireTime:
+        type: string
+      quantity:
+        type: number
+        format: float
+      sourceOfFund:
+        type: string
+      transactionId:
+        type: string
+      unit:
+        type: string
+  FuelTypeDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/FuelTypeDto_Data'
+      success:
+        type: boolean
+  FuelTypeDto_Data:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int32
+      name:
+        type: string
+  GasStationByAgentNumberRequest:
+    type: object
+    properties:
+      agentNumbers:
+        type: array
+        items:
+          type: string
+  GasStationDetailDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/GasStationDetailDto_Data'
+      success:
+        type: boolean
+  GasStationDetailDto_Address:
+    type: object
+    properties:
+      district:
+        type: string
+      formattedAddress:
+        type: string
+      street:
+        type: string
+  GasStationDetailDto_Data:
+    type: object
+    properties:
+      address:
+        $ref: '#/components/schemas/GasStationDetailDto_Address'
+      agentNumber:
+        type: string
+      avgRating:
+        type: number
+        format: double
+      badge:
+        type: string
+      densityFeedback:
+        $ref: '#/components/schemas/DensityFeedback'
+      facilities:
+        type: array
+        items:
+          type: string
+      grade:
+        type: string
+      isMyPertaminaSupport:
+        type: boolean
+      isOpenNow:
+        type: boolean
+      location:
+        $ref: '#/components/schemas/GasStationDetailDto_Location'
+      outletType:
+        type: string
+      ownership:
+        type: string
+      products:
+        type: array
+        items:
+          $ref: '#/components/schemas/GasStationDetailDto_Product'
+      queueDensity:
+        $ref: '#/components/schemas/GasStationDetailDto_QueueDensity'
+      range:
+        type: number
+        format: double
+      reviewCount:
+        type: integer
+        format: int32
+      showReviews:
+        type: boolean
+      street:
+        type: string
+      type:
+        type: string
+  GasStationDetailDto_Location:
+    type: object
+    properties:
+      latitude:
+        type: number
+        format: double
+      longitude:
+        type: number
+        format: double
+  GasStationDetailDto_Product:
+    type: object
+    properties:
+      isSubsidized:
+        type: boolean
+      name:
+        type: string
+      previousPrice:
+        type: integer
+        format: int32
+      price:
+        type: integer
+        format: int32
+      priceDropped:
+        type: boolean
+  GasStationDetailDto_QueueDensity:
+    type: object
+    properties:
+      isCrowded:
+        type: boolean
+      label:
+        type: string
+      nonSubsidy:
+        $ref: '#/components/schemas/GasStationDetailDto_Subsidy'
+      subsidy:
+        $ref: '#/components/schemas/GasStationDetailDto_Subsidy'
+  GasStationDetailDto_Subsidy:
+    type: object
+    properties:
+      status:
+        type: string
+  GasStationRatingCategoriesDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/GasStationRatingCategoriesDto_Data'
+      success:
+        type: boolean
+  GasStationRatingCategoriesDto_Data:
+    type: object
+    properties:
+      bad:
+        $ref: '#/components/schemas/ReviewOptionDto'
+      good:
+        $ref: '#/components/schemas/ReviewOptionDto'
+  GasStationRatingCategoriesDto_ReviewOption:
+    type: object
+    properties:
+      code:
+        type: string
+      icon:
+        type: string
+      title:
+        type: string
+  GasStationRatingEligibleDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/GasStationRatingEligibleDto_Data'
+      success:
+        type: boolean
+  GasStationRatingEligibleDto_Data:
+    type: object
+    properties:
+      eligible:
+        type: boolean
+      lastRatedAt:
+        type: string
+  GasTransactionsHistoryDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/GasTransactionsHistoryDto_Data'
+      success:
+        type: boolean
+  GasTransactionsHistoryDto_Data:
+    type: object
+    properties:
+      amount:
+        type: integer
+        format: int64
+      createdAt:
+        type: string
+      productName:
+        type: string
+      transactionId:
+        type: string
+  GeneralProductsDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/GeneralProductsDto_Data'
+  GeneralProductsDto_Data:
+    type: object
+    properties:
+      category:
+        type: string
+      createdAt:
+        type: string
+      description:
+        type: string
+      estimatedPrice:
+        $ref: '#/components/schemas/EstimatedPrice'
+      generalProductId:
+        type: string
+      imageUrl:
+        type: string
+      measurement:
+        type: string
+      name:
+        type: string
+      net:
+        type: number
+        format: float
+      updatedAt:
+        type: string
+      variant:
+        type: string
+  GetAllEventPromoDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/GetAllEventPromoDto_Data'
+  GetAllEventPromoDto_Data:
+    type: object
+    properties:
+      bannerImageUrl:
+        type: string
+      content:
+        type: string
+      endDate:
+        type: string
+      id:
+        type: string
+      informationUrl:
+        type: string
+      startDate:
+        type: string
+      title:
+        type: string
+  GetDeliveryServiceAddressDetailDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/GetDeliveryServiceAddressDetailDto_Data'
+  GetDeliveryServiceAddressDetailDto_Data:
+    type: object
+    properties:
+      district:
+        type: string
+      formattedAddress:
+        type: string
+      location:
+        $ref: '#/components/schemas/address_GetDeliveryServiceAddressDetailDto_Data_Location'
+      name:
+        type: string
+      province:
+        type: string
+      street:
+        type: string
+      subDistrict:
+        type: string
+      village:
+        type: string
+      zipCode:
+        type: string
+  GetLatestPendingTransactionStatusDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/GetLatestPendingTransactionStatusDto_Data'
+      success:
+        type: boolean
+  GetLatestPendingTransactionStatusDto_Data:
+    type: object
+    properties:
+      adminFee:
+        type: integer
+        format: int64
+      agentNumber:
+        type: string
+      amount:
+        type: integer
+        format: int64
+      appliedVoucher:
+        $ref: '#/components/schemas/home_GetLatestPendingTransactionStatusDto_Data_AppliedVoucher'
+      cardNumber:
+        type: string
+      claimedPoint:
+        type: integer
+        format: int32
+      createdAt:
+        type: string
+      detailVoucher:
+        type: array
+        items:
+          $ref: '#/components/schemas/home_GetLatestPendingTransactionStatusDto_Data_AppliedVoucher'
+      discount:
+        type: integer
+        format: int64
+      id:
+        type: string
+      mpsInvoiceId:
+        type: string
+      isBlacklistedPoint:
+        type: boolean
+      isBlacklistedPromo:
+        type: boolean
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/home_GetLatestPendingTransactionStatusDto_Data_Item'
+      label:
+        type: string
+      mId:
+        type: string
+      mobileNumber:
+        type: string
+      orderType:
+        type: string
+      originalPrice:
+        type: integer
+        format: int64
+      paymentAmount:
+        type: integer
+        format: int64
+      mpsPaymentId:
+        type: string
+      paymentStatus:
+        type: string
+      paymentTime:
+        type: string
+      qrContent:
+        type: string
+      qrExpireTime:
+        type: string
+      qrType:
+        type: string
+      referenceNumber:
+        type: string
+      sourceOfFund:
+        type: string
+      transactionId:
+        type: string
+  GetProfileDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/GetProfileDto_Data'
+  GetProfileDto_Data:
+    type: object
+    properties:
+      activeSubsidyVehicleCount:
+        type: integer
+        format: int32
+      address:
+        $ref: '#/components/schemas/detail_GetProfileDto_Data_Address'
+      dob:
+        type: string
+      email:
+        type: string
+      gender:
+        type: string
+      hobbies:
+        type: array
+        items:
+          type: string
+      id:
+        type: string
+      isBiometricEnabled:
+        type: boolean
+      isBlacklistedPoint:
+        type: boolean
+      isBlacklistedPromo:
+        type: boolean
+      isConnectedSubsidy:
+        type: boolean
+      isConsent:
+        type: boolean
+      isEmailVerified:
+        type: boolean
+      isSingleProfile:
+        type: boolean
+      linkAjaPairedStatus:
+        type: boolean
+      mobileNumber:
+        type: string
+      name:
+        type: string
+      nationalityId:
+        type: string
+      nickname:
+        type: string
+      onboardingStatus:
+        type: boolean
+      pob:
+        type: string
+      point:
+        type: integer
+        format: int32
+      status:
+        type: string
+      vehicles:
+        type: array
+        items:
+          $ref: '#/components/schemas/Data_Vehicle'
+  GetQRISScannerDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/GetQRISScannerDto_Data'
+  GetQRISScannerDto_Data:
+    type: object
+    properties:
+      url:
+        type: string
+  GetQRISScannerRequest:
+    type: object
+    properties:
+      msisdn:
+        type: string
+  GetRegionDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/GetRegionDto_Data'
+      success:
+        type: boolean
+  GetRegionDto_Data:
+    type: object
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+  GetVehicleDetailRequest:
+    type: object
+    properties:
+      bbmType:
+        type: string
+      licensePlate:
+        type: string
+      vehicleId:
+        type: string
+  GetVehicleQRRequest:
+    type: object
+    properties:
+      vehicleId:
+        type: integer
+        format: int32
+    required:
+    - vehicleId
+  GradeDto:
+    type: object
+    properties:
+      accumulatedValue:
+        type: integer
+        format: int32
+      endPeriod:
+        type: string
+      levels:
+        type: array
+        items:
+          $ref: '#/components/schemas/LevelDto'
+      startPeriod:
+        type: string
+  Header_HeaderItem:
+    type: object
+    properties:
+      imageUrl:
+        type: string
+      offset:
+        type: number
+        format: float
+      scaleType:
+        type: string
+  HelpPaymentMethodListDto:
+    type: object
+    properties:
+      list:
+        type: array
+        items:
+          type: string
+      name:
+        type: string
+  IconDto:
+    type: object
+    properties:
+      activityCode:
+        type: string
+      iconUrl:
+        type: string
+      title:
+        type: string
+      type:
+        type: string
+  InboxDetailDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/InboxDetailDto_Data'
+  InboxDetailDto_Data:
+    type: object
+    properties:
+      createdAt:
+        type: string
+      description:
+        type: string
+      descriptionHtml:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      isRead:
+        type: boolean
+      title:
+        type: string
+  InboxDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/InboxDto_Data'
+  InboxDto_Data:
+    type: object
+    properties:
+      category:
+        type: string
+      content:
+        type: string
+      createdAt:
+        type: string
+      description:
+        type: string
+      descriptionHtml:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      isRead:
+        type: boolean
+      title:
+        type: string
+  LevelDto:
+    type: object
+    properties:
+      isCurrentValue:
+        type: boolean
+      name:
+        type: string
+      targetValue:
+        type: integer
+        format: int32
+  LicenseAreaDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/LicenseAreaDto_Data'
+      success:
+        type: boolean
+  LicenseAreaDto_Data:
+    type: object
+    properties:
+      areaCode:
+        type: array
+        items:
+          type: string
+  LinkAjaActivationDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/LinkAjaActivationDto_Data'
+  LinkAjaActivationDto_Data:
+    type: object
+    properties:
+      pgpToken:
+        type: string
+  LinkAjaActivationRequest:
+    type: object
+    properties:
+      msisdn:
+        type: string
+      tid:
+        type: string
+  LinkProfileDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/linkProfile_Data'
+      success:
+        type: boolean
+    required:
+    - success
+  LinkSingleProfileRequest:
+    type: object
+    properties:
+      dob:
+        type: string
+      domicileAddress:
+        $ref: '#/components/schemas/AccountDomicileAddressSingleProfileRequest'
+      email:
+        type: string
+      name:
+        type: string
+      nationalityId:
+        type: string
+      phoneNumber:
+        type: string
+      privacyPolicy:
+        type: boolean
+    required:
+    - privacyPolicy
+  LoginDataRequest:
+    type: object
+    properties:
+      fcmToken:
+        type: string
+      isFreshInstall:
+        type: boolean
+      mobileNumber:
+        type: string
+      pin:
+        type: string
+  LoginDto_Data:
+    type: object
+    properties:
+      email:
+        type: string
+      isPhoneNumberVerified:
+        type: boolean
+      loginSession:
+        type: string
+      loginSessionExpiresIn:
+        type: integer
+        format: int32
+      otpCodeExpiresIn:
+        type: integer
+        format: int32
+      timeToResend:
+        type: integer
+        format: int32
+  LoginOtpRequest:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+      otpType:
+        type: string
+  LoginOtpRetryRequest:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+      otpType:
+        type: string
+  LoginOtpVerifyRequest:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+      otp:
+        type: string
+  LoyaltyDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/LoyaltyDto_Data'
+      success:
+        type: boolean
+  LoyaltyDto_Data:
+    type: object
+    properties:
+      grade:
+        $ref: '#/components/schemas/GradeDto'
+      point:
+        $ref: '#/components/schemas/PointDto'
+      referralCode:
+        type: string
+      totalVoucher:
+        type: string
+      userId:
+        type: string
+  MetaData:
+    type: object
+    properties:
+      segmentationType:
+        type: string
+      transactionType:
+        type: string
+  MyPertaminaServicesDto:
+    type: object
+    properties:
+      enable:
+        type: boolean
+      eventNameFirebase:
+        type: string
+      headerTitle:
+        type: string
+      id:
+        type: integer
+        format: int32
+      image:
+        type: string
+      method:
+        type: string
+      title:
+        type: string
+      type:
+        type: string
+      url:
+        type: string
+      values:
+        $ref: '#/components/schemas/CustomValue'
+  NearbyFuelRequest:
+    type: object
+    properties:
+      fuelType:
+        type: string
+      latitude:
+        type: number
+        format: double
+      longitude:
+        type: number
+        format: double
+    required:
+    - latitude
+    - longitude
+  NearbyMerchantDto:
+    type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/DataItem'
+      message:
+        type: string
+      status:
+        type: string
+      success:
+        type: boolean
+  NearbyOutletDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/DataOutlet'
+  NfrTransactionDetailDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/NfrTransactionDetailDto_Data'
+      success:
+        type: boolean
+  NfrTransactionDetailDto_Data:
+    type: object
+    properties:
+      amount:
+        type: integer
+        format: int64
+      cardNumber:
+        type: string
+      claimedPoint:
+        type: integer
+        format: int32
+      createdAt:
+        type: string
+      detailVoucher:
+        type: array
+        items:
+          $ref: '#/components/schemas/Data_DetailVoucher'
+      discount:
+        type: integer
+        format: int64
+      fee:
+        type: integer
+        format: int64
+      isBlacklistedPoint:
+        type: boolean
+      isBlacklistedPromo:
+        type: boolean
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/detail_NfrTransactionDetailDto_Data_Item'
+      label:
+        type: string
+      merchantId:
+        type: string
+      merchantName:
+        type: string
+      orderId:
+        type: string
+      originalPrice:
+        type: integer
+        format: int64
+      paymentAmount:
+        type: integer
+        format: int64
+      paymentStatus:
+        type: string
+      referenceNumber:
+        type: string
+      sourceOfFund:
+        type: string
+      terminalId:
+        type: string
+      transactionId:
+        type: string
+      updatedAt:
+        type: string
+      voucherAmount:
+        type: integer
+        format: int64
+  NfrTransactionHistoryDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/NfrTransactionHistoryDto_Data'
+      success:
+        type: boolean
+  NfrTransactionHistoryDto_Data:
+    type: object
+    properties:
+      agentNumber:
+        type: string
+      amount:
+        type: integer
+        format: int64
+      createdAt:
+        type: string
+      fee:
+        type: integer
+        format: int64
+      icon:
+        type: string
+      label:
+        type: string
+      merchantName:
+        type: string
+      paymentAmount:
+        type: integer
+        format: int64
+      paymentStatus:
+        type: string
+      productName:
+        type: string
+      qrContent:
+        type: string
+      qrExpireTime:
+        type: string
+      qrType:
+        type: string
+      quantity:
+        type: number
+        format: float
+      sourceOfFund:
+        type: string
+      transactionId:
+        type: string
+      unit:
+        type: string
+  OfferingBannerDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/OfferingBannerDto_Data'
+  OfferingBannerDto_Data:
+    type: object
+    properties:
+      offeringBanners:
+        type: array
+        items:
+          $ref: '#/components/schemas/Data_OfferingBanner'
+  OneKlikOTPRequest:
+    type: object
+    properties:
+      msisdn:
+        type: string
+      MsisdnId:
+        type: string
+      transactionId:
+        type: string
+  OneKlikOTPVerify:
+    type: object
+    properties:
+      otp:
+        type: string
+      transactionId:
+        type: string
+  OngoingDeleteRequestDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/OngoingDeleteRequestDto_Data'
+      success:
+        type: boolean
+  OngoingDeleteRequestDto_Data:
+    type: object
+    properties:
+      detail:
+        $ref: '#/components/schemas/Detail'
+      isCanDelete:
+        type: boolean
+  Otp:
+    type: object
+    properties:
+      isOTP:
+        type: boolean
+      msisdnList:
+        type: array
+        items:
+          $ref: '#/components/schemas/Otp_OneKlikMSISDN'
+  Otp_OneKlikMSISDN:
+    type: object
+    properties:
+      msisdn:
+        type: string
+      msisdnId:
+        type: string
+  PayDeliveryServiceWithLinkAjaDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/PayDeliveryServiceWithLinkAjaDto_Data'
+  PayDeliveryServiceWithLinkAjaDto_Data:
+    type: object
+    properties:
+      pgpToken:
+        type: string
+      refNum:
+        type: string
+  Payment:
+    type: object
+    properties:
+      paymentId:
+        type: string
+      qrContent:
+        type: string
+      qrExpireTime:
+        type: string
+      redirectUrl:
+        type: string
+      referenceNumber:
+        type: string
+      sof:
+        type: string
+  PaymentMethodBindingDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/PaymentMethodBindingDto_Data'
+      success:
+        type: boolean
+  PaymentMethodBindingDto_Data:
+    type: object
+    properties:
+      failedUrl:
+        type: string
+      id:
+        type: string
+      pendingUrl:
+        type: string
+      registrationPage:
+        type: string
+      registrationReference:
+        type: string
+      status:
+        type: string
+      successUrl:
+        type: string
+  PaymentMethodDetailDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/PaymentMethodDetailDto_Data'
+  PaymentMethodDetailDto_Data:
+    type: object
+    properties:
+      balance:
+        $ref: '#/components/schemas/paymentmethod_PaymentMethodDetailDto_Data_Balance'
+      card:
+        $ref: '#/components/schemas/paymentmethod_PaymentMethodDetailDto_Data_Card'
+      cardType:
+        type: string
+      createdAt:
+        type: string
+      customer:
+        $ref: '#/components/schemas/Data_Customer'
+      iconUrl:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      isActive:
+        type: boolean
+      isAllowVoucher:
+        type: boolean
+      isDefault:
+        type: boolean
+      isRelease:
+        type: boolean
+      productCode:
+        type: string
+      reason:
+        type: string
+      registrationId:
+        type: string
+      registrationReference:
+        type: string
+      sourceOfFund:
+        type: string
+      status:
+        type: string
+      statusResponse:
+        $ref: '#/components/schemas/Data_StatusResponse'
+      subMerchantId:
+        type: string
+      type:
+        type: string
+      updatedAt:
+        type: string
+      userId:
+        type: string
+  PaymentMethodDetailNewDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/PaymentMethodDto'
+  PaymentMethodDto:
+    type: object
+    properties:
+      balance:
+        $ref: '#/components/schemas/PaymentMethodDto_Balance'
+      card:
+        $ref: '#/components/schemas/PaymentMethodDto_Card'
+      content:
+        $ref: '#/components/schemas/PaymentMethodDto_Content'
+      iconUrl:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      isActive:
+        type: boolean
+      isAllowVoucher:
+        type: boolean
+      isDefault:
+        type: boolean
+      isNew:
+        type: boolean
+      isPaired:
+        type: boolean
+      isRegistered:
+        type: boolean
+      isRelease:
+        type: boolean
+      isSnap:
+        type: boolean
+      name:
+        type: string
+      reason:
+        type: string
+      sourceOfFund:
+        type: string
+      status:
+        type: string
+      type:
+        type: string
+  PaymentMethodDto_Balance:
+    type: object
+    properties:
+      amount:
+        type: string
+  PaymentMethodDto_Card:
+    type: object
+    properties:
+      bankName:
+        type: string
+      isTokenExpired:
+        type: boolean
+      maskedNumber:
+        type: string
+      panNumber:
+        type: string
+  PaymentMethodDto_Content:
+    type: object
+    properties:
+      appUrl:
+        $ref: '#/components/schemas/Content_StoreUrl'
+      callCenter:
+        type: string
+      topUpUrl:
+        type: string
+  PaymentSourcesItem:
+    type: object
+    properties:
+      mId:
+        type: string
+      provider:
+        type: string
+      tId:
+        type: string
+  PersonInfo:
+    type: object
+    properties:
+      dob:
+        type: string
+      domicileAddress:
+        $ref: '#/components/schemas/linkProfile_DomicileAddress'
+      email:
+        type: string
+      isEmailVerified:
+        type: boolean
+      isPhoneNumberVerified:
+        type: boolean
+      mobileNumber:
+        type: string
+      name:
+        type: string
+      nationalityId:
+        type: string
+      status:
+        type: string
+    required:
+    - isEmailVerified
+    - isPhoneNumberVerified
+  PersonalDataDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/PersonalDataDto_Data'
+      success:
+        type: boolean
+  PersonalDataDto_Data:
+    type: object
+    properties:
+      dateDownloaded:
+        type: string
+  PersonalDataRequest:
+    type: object
+    properties: {}
+  PersonalDataRequestCheckDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/PersonalDataRequestCheckDto_Data'
+      success:
+        type: boolean
+  PersonalDataRequestCheckDto_Data:
+    type: object
+    properties:
+      dateNextDownloaded:
+        type: string
+      isDownloaded:
+        type: boolean
+    required:
+    - isDownloaded
+  PhoneBooks:
+    type: object
+    properties:
+      name:
+        type: string
+      phoneNumber:
+        type: string
+  PointDto:
+    type: object
+    properties:
+      expiredAt:
+        type: string
+      point:
+        type: string
+  ProfileDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ProfileDto_Data'
+      success:
+        type: boolean
+  ProfileDto_Data:
+    type: object
+    properties:
+      dob:
+        type: string
+      domicileAddress:
+        $ref: '#/components/schemas/profile_Address'
+      email:
+        type: string
+      hasGivenConsent:
+        type: boolean
+      isEmailVerified:
+        type: boolean
+      isPhoneNumberVerified:
+        type: boolean
+      isSingleProfile:
+        type: boolean
+      mobileNumber:
+        type: string
+      name:
+        type: string
+      nationalityId:
+        type: string
+      status:
+        type: string
+      vehicleCount:
+        type: integer
+        format: int32
+      vehicleCountSubtep:
+        type: integer
+        format: int32
+  ProvinceDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/ProvinceDto_Data'
+  ProvinceDto_Data:
+    type: object
+    properties:
+      provinceId:
+        type: integer
+        format: int32
+      provinceName:
+        type: string
+  QrCode_QrIsInactive:
+    type: object
+    properties:
+      reason:
+        type: string
+      reasonCode:
+        type: integer
+        format: int32
+  ReasonListDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ReasonListDto_Data'
+      success:
+        type: boolean
+  ReasonListDto_Data:
+    type: object
+    properties:
+      reason:
+        type: array
+        items:
+          type: string
+  RefreshTokenDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/RefreshTokenDto_Data'
+      success:
+        type: boolean
+  RefreshTokenDto_Data:
+    type: object
+    properties:
+      authToken:
+        type: string
+      authTokenExpired:
+        type: integer
+        format: int64
+      deliverySessionKey:
+        type: string
+      refreshToken:
+        type: string
+      refreshTokenExpired:
+        type: integer
+        format: int64
+  RefreshTokenRequest:
+    type: object
+    properties:
+      fcmToken:
+        type: string
+      refreshToken:
+        type: string
+  RegistrationDataRequest:
+    type: object
+    properties:
+      fcmToken:
+        type: string
+      mobileNumber:
+        type: string
+      name:
+        type: string
+      pin:
+        type: string
+      privacyPolicy:
+        type: boolean
+      referralCode:
+        type: string
+  RegistrationOtpRequest:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+      otpType:
+        type: string
+  RegistrationOtpRetryRequest:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+      otpType:
+        type: string
+  RegistrationOtpVerifyRequest:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+      otp:
+        type: string
+  RegistrationPhoneNumberCheckRequest:
+    type: object
+    properties:
+      mobileNumber:
+        type: string
+  RegistrationReferralCheckRequest:
+    type: object
+    properties:
+      referralCode:
+        type: string
+  RegistrationRequest:
+    type: object
+    properties:
+      dob:
+        type: string
+      domicileAddress:
+        $ref: '#/components/schemas/AccountDomicileAddressRequest'
+      email:
+        type: string
+      name:
+        type: string
+      nationalityId:
+        type: string
+      nationalityIdImage:
+        type: string
+      password:
+        type: string
+      phoneNumber:
+        type: string
+      registrationNumberBucket:
+        type: string
+      registrationNumberFileName:
+        type: string
+  RejectedDataDto:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      reason:
+        type: string
+      userId:
+        type: integer
+        format: int64
+    required:
+    - id
+    - userId
+  RejectedDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/RejectedDataDto'
+      success:
+        type: boolean
+    required:
+    - success
+  RejectedVehicleDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/RejectedVehicleDto_Data'
+      success:
+        type: boolean
+  RejectedVehicleDto_Data:
+    type: object
+    properties:
+      reason:
+        type: string
+      vehicleId:
+        type: integer
+        format: int32
+  RemoveDriverRequest:
+    type: object
+    properties:
+      driverId:
+        type: integer
+        format: int32
+      driverName:
+        type: string
+      licensePlate:
+        type: string
+    required:
+    - driverId
+  RequestChangeEmail:
+    type: object
+    properties:
+      newEmail:
+        type: string
+  ResendOtpLoginDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ResendOtpLoginDto_Data'
+      success:
+        type: boolean
+  ResendOtpLoginDto_Data:
+    type: object
+    properties:
+      attempt:
+        type: integer
+        format: int32
+      expireTokenCountdown:
+        type: integer
+        format: int64
+      requestCountdown:
+        type: integer
+        format: int64
+      type:
+        type: string
+  ResendOtpLoginRequest:
+    type: object
+    properties:
+      loginSession:
+        type: string
+  ResendOtpRegistrationDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ResendOtpRegistrationDto_Data'
+      success:
+        type: boolean
+  ResendOtpRegistrationDto_Data:
+    type: object
+    properties:
+      attempt:
+        type: integer
+        format: int32
+      expireTokenCountdown:
+        type: integer
+        format: int64
+      requestCountdown:
+        type: integer
+        format: int64
+      type:
+        type: string
+  ResetPasswordRequest:
+    type: object
+    properties:
+      key:
+        type: string
+      password:
+        type: string
+  ResetPinVehicleOwnerRequest:
+    type: object
+    properties:
+      password:
+        type: string
+      pin:
+        type: string
+      vehicleId:
+        type: string
+  ResetQrRequest:
+    type: object
+    properties:
+      qrId:
+        type: integer
+        format: int64
+    required:
+    - qrId
+  RevertTransactionStatusRequest:
+    type: object
+    properties:
+      transactionId:
+        type: string
+  ReviewOptionDto:
+    type: object
+    properties:
+      reviewOptions:
+        type: array
+        items:
+          $ref: '#/components/schemas/GasStationRatingCategoriesDto_ReviewOption'
+  RunnerRatingRequest:
+    type: object
+    properties:
+      rating:
+        type: integer
+        format: int32
+      tags:
+        type: array
+        items:
+          type: string
+  RunnerRatingTagDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          type: string
+  SavePhoneBookRequest:
+    type: object
+    properties:
+      phoneBooks:
+        type: array
+        items:
+          $ref: '#/components/schemas/PhoneBooks'
+  ScanQRDefaultVehicleDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ScanQRDefaultVehicleDto_Data'
+      success:
+        type: boolean
+  ScanQRDefaultVehicleDto_Data:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int32
+      isOwner:
+        type: boolean
+      licensePlate:
+        type: string
+  SearchDeliveryServiceAddressByGeocodeDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/SearchDeliveryServiceAddressByGeocodeDto_Data'
+  SearchDeliveryServiceAddressByGeocodeDto_Data:
+    type: object
+    properties:
+      formattedAdress:
+        type: string
+      location:
+        $ref: '#/components/schemas/address_SearchDeliveryServiceAddressByGeocodeDto_Data_Location'
+      name:
+        type: string
+      placeId:
+        type: string
+  SearchDeliveryServiceAddressByNameDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/SearchDeliveryServiceAddressByNameDto_Data'
+  SearchDeliveryServiceAddressByNameDto_Data:
+    type: object
+    properties:
+      formattedAdress:
+        type: string
+      location:
+        $ref: '#/components/schemas/address_SearchDeliveryServiceAddressByNameDto_Data_Location'
+      name:
+        type: string
+      placeId:
+        type: string
+  SendEmailRequestDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/SendEmailRequestDto_Data'
+      success:
+        type: boolean
+  SendEmailRequestDto_Data:
+    type: object
+    properties:
+      attempt:
+        type: integer
+        format: int32
+      expireTokenCountdown:
+        type: integer
+        format: int64
+      requestCountdown:
+        type: integer
+        format: int64
+      type:
+        type: string
+  SendOtpLoginDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/SendOtpLoginDto_Data'
+      success:
+        type: boolean
+  SendOtpLoginDto_Data:
+    type: object
+    properties:
+      attempt:
+        type: integer
+        format: int32
+      expireTokenCountdown:
+        type: integer
+        format: int64
+      requestCountdown:
+        type: integer
+        format: int64
+      type:
+        type: string
+  SendOtpRegistrationDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/SendOtpRegistrationDto_Data'
+      success:
+        type: boolean
+  SendOtpRegistrationDto_Data:
+    type: object
+    properties:
+      attempt:
+        type: integer
+        format: int32
+      expireTokenCountdown:
+        type: integer
+        format: int64
+      requestCountdown:
+        type: integer
+        format: int64
+      type:
+        type: string
+  SetDefaultPaymentMethodRequest:
+    type: object
+    properties:
+      sourceOfFund:
+        type: string
+  SetPinVehicleOwnerRequest:
+    type: object
+    properties:
+      pin:
+        type: string
+  SliderBannerDetailDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/SliderBannerDetailDto_SliderBanner'
+  SliderBannerDetailDto_SliderBanner:
+    type: object
+    properties:
+      buttonLabel:
+        type: string
+      buttonUrl:
+        type: string
+      category:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      information:
+        type: string
+      periodEnd:
+        type: string
+      periodStart:
+        type: string
+      termsCondition:
+        type: string
+      title:
+        type: string
+  SliderBannerListDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/SliderBannerListDto_Data'
+  SliderBannerListDto_Data:
+    type: object
+    properties:
+      sliderBanners:
+        type: array
+        items:
+          $ref: '#/components/schemas/Data_SliderBanner'
+  SpecialPrice:
+    type: object
+    properties:
+      programId:
+        type: string
+  SpkluTransactionDetailDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/SpkluTransactionDetailDto_Data'
+      success:
+        type: boolean
+  SpkluTransactionDetailDto_Data:
+    type: object
+    properties:
+      amountOfOrderCharges:
+        type: number
+        format: double
+      chargeboxId:
+        type: string
+      chargedKwh:
+        type: number
+        format: double
+      claimedPoint:
+        type: integer
+        format: int32
+      createdAt:
+        type: string
+      finalAmount:
+        type: number
+        format: double
+      initialAmount:
+        type: number
+        format: double
+      paymentId:
+        type: string
+      paymentMethod:
+        type: string
+      paymentTotal:
+        type: number
+        format: double
+      pricePerKwh:
+        type: number
+        format: double
+      serviceFee:
+        type: number
+        format: double
+      status:
+        type: string
+      totalKwh:
+        type: number
+        format: double
+      totalRefundAmount:
+        type: number
+        format: double
+      transactionId:
+        type: string
+  SsoDto:
+    type: object
+    properties:
+      data:
+        type: object
+        additionalProperties: {}
+      success:
+        type: boolean
+  SsoRequest:
+    type: object
+    properties:
+      partnerCode:
+        type: string
+  SubDistrictDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/SubDistrictDto_Data'
+  SubDistrictDto_Data:
+    type: object
+    properties:
+      districtId:
+        type: integer
+        format: int32
+      districtName:
+        type: string
+      provinceId:
+        type: integer
+        format: int32
+      provinceName:
+        type: string
+      subDistrictId:
+        type: integer
+        format: int32
+      subDistrictName:
+        type: string
+  SubmitGasStationRatingDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/SubmitGasStationRatingDto_Data'
+      success:
+        type: boolean
+  SubmitGasStationRatingDto_Data:
+    type: object
+    properties:
+      id:
+        type: string
+      message:
+        type: string
+  SubmitGasStationRatingRequest:
+    type: object
+    properties:
+      categories:
+        type: array
+        items:
+          type: string
+      rating:
+        type: integer
+        format: int32
+      source:
+        type: string
+      spbuId:
+        type: string
+      transactionId:
+        type: string
+    required:
+    - rating
+  SubmitLinkVehicleRequest:
+    type: object
+    properties:
+      bbmType:
+        type: string
+      customerType:
+        type: string
+      default:
+        type: boolean
+      licensePlate:
+        type: string
+      nationalityId:
+        type: string
+      pin:
+        type: string
+      vehicleTypeId:
+        type: integer
+        format: int32
+    required:
+    - default
+  TokenizationDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/TokenizationDto_Data'
+      success:
+        type: boolean
+  TokenizationDto_Data:
+    type: object
+    properties:
+      token:
+        type: string
+  TrackDeliveryServiceProgressDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data'
+  TrackDeliveryServiceProgressDto_Data:
+    type: object
+    properties:
+      activities:
+        $ref: '#/components/schemas/order_TrackDeliveryServiceProgressDto_Data_Activities'
+      id:
+        type: string
+      lastActivity:
+        type: string
+      orderId:
+        type: string
+  TrackDeliveryServiceProgressDto_Data_Activities_Delivered:
+    type: object
+    properties:
+      status:
+        type: boolean
+      timestamp:
+        type: string
+  TrackDeliveryServiceProgressDto_Data_Activities_Done:
+    type: object
+    properties:
+      status:
+        type: boolean
+      timestamp:
+        type: string
+  TrackDeliveryServiceProgressDto_Data_Activities_OnDelivery:
+    type: object
+    properties:
+      status:
+        type: boolean
+      timestamp:
+        type: string
+  TrackDeliveryServiceProgressDto_Data_Activities_OrderPrepared:
+    type: object
+    properties:
+      status:
+        type: boolean
+      timestamp:
+        type: string
+  TrackDeliveryServiceProgressDto_Data_Activities_OrderReceived:
+    type: object
+    properties:
+      status:
+        type: boolean
+      timestamp:
+        type: string
+  TransactionChangeSofRequest:
+    type: object
+    properties:
+      customerPaymentMethodId:
+        type: string
+      sourceOfFund:
+        type: string
+      transactionId:
+        type: string
+  TransactionConfirmRequest:
+    type: object
+    properties:
+      transactionId:
+        type: string
+  TransactionPaymentDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/TransactionPaymentDto_Data'
+      success:
+        type: boolean
+  TransactionPaymentDto_Data:
+    type: object
+    properties:
+      agentNumber:
+        type: string
+      customer:
+        $ref: '#/components/schemas/transaction_TransactionPaymentDto_Data_Customer'
+      finalAmount:
+        type: integer
+        format: int64
+      initialAmount:
+        type: integer
+        format: int64
+      isHideLabel:
+        type: boolean
+      isUseVoucher:
+        type: boolean
+      item:
+        type: array
+        items:
+          $ref: '#/components/schemas/transaction_TransactionPaymentDto_Data_Item'
+      label:
+        type: string
+      merchantId:
+        type: string
+      metadata:
+        $ref: '#/components/schemas/MetaData'
+      otp:
+        $ref: '#/components/schemas/Otp'
+      payment:
+        $ref: '#/components/schemas/Payment'
+      paymentDate:
+        type: string
+      specialAmount:
+        type: integer
+        format: int64
+      specialPrice:
+        type: array
+        items:
+          $ref: '#/components/schemas/SpecialPrice'
+      status:
+        type: string
+      terminalId:
+        type: string
+      transactionDate:
+        type: string
+      transactionId:
+        type: string
+      type:
+        type: string
+      voucher:
+        type: array
+        items:
+          $ref: '#/components/schemas/Data_Voucher'
+      voucherAmount:
+        type: integer
+        format: int64
+      waitingTime:
+        type: integer
+        format: int32
+  TransactionPaymentRequest:
+    type: object
+    properties:
+      amount:
+        type: integer
+        format: int64
+      sourceOfFund:
+        type: string
+      transactionId:
+        type: string
+      voucherCodes:
+        type: array
+        items:
+          type: string
+    required:
+    - amount
+  TransactionStatusRequest:
+    type: object
+    properties:
+      transactionId:
+        type: string
+  TransactionValidateRequest:
+    type: object
+    properties:
+      transactionId:
+        type: string
+  TransportationTypeDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/TransportationTypeDto_Data'
+      success:
+        type: boolean
+  TransportationTypeDto_Data:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int32
+      name:
+        type: string
+  UpdateAddressRequest_DomicileAddress:
+    type: object
+    properties:
+      cityId:
+        type: string
+      districtId:
+        type: string
+      provinceId:
+        type: string
+      street:
+        type: string
+      villageId:
+        type: string
+  UpdateAddressRequest_Location:
+    type: object
+    properties:
+      coordinates:
+        type: array
+        items:
+          type: number
+          format: double
+      type:
+        type: string
+  UpdateFcmTokenRequest:
+    type: object
+    properties:
+      fcmToken:
+        type: string
+  UpdatePasswordRequest:
+    type: object
+    properties:
+      new:
+        type: string
+      old:
+        type: string
+  UpdateProfileRequest:
+    type: object
+    properties:
+      address:
+        $ref: '#/components/schemas/UpdateProfileRequest_Address'
+      dob:
+        type: string
+      gender:
+        type: string
+      hobbies:
+        type: array
+        items:
+          type: string
+      name:
+        type: string
+      nationalityId:
+        type: string
+      pob:
+        type: string
+      status:
+        type: string
+      vehicles:
+        type: array
+        items:
+          $ref: '#/components/schemas/UpdateProfileRequest_Vehicle'
+  UpdateProfileRequest_Address:
+    type: object
+    properties:
+      district:
+        type: string
+      province:
+        type: string
+      street:
+        type: string
+      subDistrict:
+        type: string
+      village:
+        type: string
+      zipCode:
+        type: string
+  UpdateProfileRequest_Vehicle:
+    type: object
+    properties:
+      function:
+        type: string
+      manufacturer:
+        type: string
+      model:
+        type: string
+      registrationNumber:
+        type: string
+      type:
+        type: string
+  UpdateUserProfileRequest:
+    type: object
+    properties:
+      address:
+        $ref: '#/components/schemas/profile_Address'
+      dob:
+        type: string
+      email:
+        type: string
+      gender:
+        type: string
+      hobbies:
+        type: array
+        items:
+          type: string
+      mobileNumber:
+        type: string
+      name:
+        type: string
+      nationalityId:
+        type: string
+      pob:
+        type: string
+  UploadMediaDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/UploadMediaDto_Data'
+      success:
+        type: boolean
+  UploadMediaDto_Data:
+    type: object
+    properties:
+      url:
+        type: string
+  UploadMediaRequest:
+    type: object
+    properties:
+      bucket:
+        type: string
+      fileName:
+        type: string
+      isPrivate:
+        type: boolean
+    required:
+    - isPrivate
+  UrbanVillageDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/UrbanVillageDto_Data'
+  UrbanVillageDto_Data:
+    type: object
+    properties:
+      districtId:
+        type: integer
+        format: int32
+      districtName:
+        type: string
+      postalCode:
+        type: string
+      provinceId:
+        type: integer
+        format: int32
+      provinceName:
+        type: string
+      subDistrictId:
+        type: integer
+        format: int32
+      subDistrictName:
+        type: string
+      villageId:
+        type: integer
+        format: int32
+      villageName:
+        type: string
+  UserEmailRequest:
+    type: object
+    properties:
+      email:
+        type: string
+  UserEmailVerify:
+    type: object
+    properties:
+      email:
+        type: string
+      otp:
+        type: string
+  UserVehiclesDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/UserVehiclesDto_Data'
+  UserVehiclesDto_Data:
+    type: object
+    properties:
+      vehicles:
+        type: array
+        items:
+          $ref: '#/components/schemas/vehicle_UserVehiclesDto_Data_Vehicle'
+  ValidateDynamicQrPinRequest:
+    type: object
+    properties:
+      nationalityId:
+        type: string
+      pin:
+        type: string
+  ValidateIdNumberDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/ValidateIdNumberDto_Data'
+      success:
+        type: boolean
+  ValidateIdNumberDto_Data:
+    type: object
+    properties:
+      isExist:
+        type: boolean
+  ValidateOtpLoginRequest:
+    type: object
+    properties:
+      loginSession:
+        type: string
+      otp:
+        type: string
+  VehicleBrandsDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          type: string
+  VehicleCategoryDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/VehicleCategoryDto_Data'
+      success:
+        type: boolean
+  VehicleCategoryDto_Data:
+    type: object
+    properties: {}
+  VehicleDetailDriverDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/VehicleDetailDriverDto_Data'
+      success:
+        type: boolean
+  VehicleDetailDriverDto_Data:
+    type: object
+    properties:
+      additionalUsers:
+        type: array
+        items:
+          $ref: '#/components/schemas/Data_AdditionalUser'
+      businessTypeId:
+        type: string
+      chassisNumber:
+        type: string
+      customerType:
+        type: string
+      cylinderVolume:
+        type: string
+      id:
+        type: integer
+        format: int32
+      isDefault:
+        type: boolean
+      isNationalityIdSet:
+        type: boolean
+      isOwner:
+        type: boolean
+      isPinSet:
+        type: boolean
+      licenseNumber:
+        type: string
+      licensePlateColor:
+        type: string
+      nationalityId:
+        type: string
+      notification:
+        type: string
+      qr-code:
+        $ref: '#/components/schemas/detail_VehicleDetailDriverDto_Data_QrCode'
+      status:
+        $ref: '#/components/schemas/VehicleStatus'
+      subsidyType:
+        type: string
+      transportationTypeName:
+        type: string
+      typeId:
+        type: string
+      vehicleImageUrl:
+        type: string
+      wheelsNumber:
+        type: string
+  VehicleDetailOwnerDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/VehicleDetailOwnerDto_Data'
+      success:
+        type: boolean
+  VehicleDetailOwnerDto_Data:
+    type: object
+    properties:
+      additionalUsers:
+        type: array
+        items:
+          $ref: '#/components/schemas/detail_VehicleDetailOwnerDto_Data_AdditionalUser'
+      businessTypeId:
+        type: string
+      chassisNumber:
+        type: string
+      customerType:
+        type: string
+      cylinderVolume:
+        type: string
+      disputeLicenseNumberTicketId:
+        type: integer
+        format: int32
+      id:
+        type: integer
+        format: int32
+      isDefault:
+        type: boolean
+      isNationalityIdSet:
+        type: boolean
+      isOwner:
+        type: boolean
+      isPinSet:
+        type: boolean
+      licenseNumber:
+        type: string
+      licensePlateColor:
+        type: string
+      nationalityId:
+        type: string
+      notification:
+        type: string
+      qr-code:
+        $ref: '#/components/schemas/detail_VehicleDetailOwnerDto_Data_QrCode'
+      status:
+        $ref: '#/components/schemas/VehicleStatus'
+      subsidyType:
+        type: string
+      transportationTypeName:
+        type: string
+      typeId:
+        type: string
+      vehicleImageUrl:
+        type: string
+      wheelsNumber:
+        type: string
+  VehicleDetailOwnerDto_Data_QrCode_QrIsInactive:
+    type: object
+    properties:
+      reason:
+        type: string
+      reasonCode:
+        type: integer
+        format: int32
+  VehicleDisputeRequest:
+    type: object
+    properties:
+      bbmType:
+        type: string
+      chassisNumber:
+        type: string
+      licensePlate:
+        type: string
+      registrationNumberBucket:
+        type: string
+      registrationNumberFilename:
+        type: string
+      ticketId:
+        type: integer
+        format: int32
+      vehicleBucket:
+        type: string
+      vehicleFilename:
+        type: string
+      vehicleOwnershipDocumentBucket:
+        type: string
+      vehicleOwnershipDocumentFilename:
+        type: string
+  VehicleListDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/VehicleListDto_Data'
+      pagination:
+        $ref: '#/components/schemas/VehicleListDto_Pagination'
+      success:
+        type: boolean
+  VehicleListDto_Data:
+    type: object
+    properties:
+      bbmType:
+        type: string
+      businessTypeId:
+        type: string
+      chassisNumber:
+        type: string
+      cylinderVolume:
+        type: string
+      id:
+        type: integer
+        format: int32
+      isDefault:
+        type: boolean
+      isDynamic:
+        type: boolean
+      isOwner:
+        type: boolean
+      licenseNumber:
+        type: string
+      licensePlateColor:
+        type: string
+      notification:
+        type: string
+      remainingQuota:
+        type: number
+        format: double
+      status:
+        type: string
+      transportationTypeName:
+        type: string
+      typeId:
+        type: string
+      wheelsNumber:
+        type: string
+  VehicleListDto_Pagination:
+    type: object
+    properties:
+      page:
+        type: integer
+        format: int32
+      pageSize:
+        type: integer
+        format: int32
+      totalPage:
+        type: integer
+        format: int32
+  VehicleQRDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/VehicleQRDto_Data'
+      success:
+        type: boolean
+  VehicleQRDto_Data:
+    type: object
+    properties:
+      claimerName:
+        type: string
+      createdAt:
+        type: string
+      expiredAt:
+        type: string
+      id:
+        type: integer
+        format: int32
+      licenseNumber:
+        type: string
+      nationalityId:
+        type: string
+      productName:
+        type: string
+      qrDatetime:
+        type: string
+      qrOnly:
+        type: boolean
+      qrOnlyCreatedAt:
+        type: string
+      qrUniqueId:
+        type: string
+      quota:
+        type: number
+        format: double
+      remainingQuota:
+        type: number
+        format: double
+      wheelsNumber:
+        type: string
+  VehicleResetQrDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/VehicleResetQrDto_Data'
+      success:
+        type: boolean
+  VehicleResetQrDto_Data:
+    type: object
+    properties:
+      qrDatetime:
+        type: string
+      qrUniqueId:
+        type: string
+  VehicleStatus:
+    type: string
+    enum:
+    - PERMANENT_BLOCKED
+    - BLOCKED
+    - SUBMIT
+    - APPROVE
+    - REJECT
+    - FAILED
+    - DRAFTED
+    - NOT_FOUND
+    - QR_BLOCKED
+    - DISPUTE_NEED_REVIEW
+    - DISPUTE_APPEAL_SUBMITTED
+    - QR_EXPIRED
+  VehicleTransactionDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/VehicleTransactionDto_Data'
+      pagination:
+        $ref: '#/components/schemas/VehicleTransactionDto_Pagination'
+      success:
+        type: boolean
+  VehicleTransactionDto_Data:
+    type: object
+    properties:
+      product:
+        type: string
+      totalAmount:
+        type: number
+        format: double
+      transactionDate:
+        type: string
+      transactionId:
+        type: string
+      volume:
+        type: number
+        format: double
+  VehicleTransactionDto_Pagination:
+    type: object
+    properties:
+      page:
+        type: integer
+        format: int32
+      pageSize:
+        type: integer
+        format: int32
+      totalPage:
+        type: integer
+        format: int32
+  VehicleValidationDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/VehicleValidationDto_Data'
+      success:
+        type: boolean
+  VehicleValidationDto_Data:
+    type: object
+    properties: {}
+  VehicleValidationRequest:
+    type: object
+    properties:
+      bbmType:
+        type: string
+      chassisNumber:
+        type: string
+      customerTypeId:
+        type: integer
+        format: int32
+      licensePlate:
+        type: string
+    required:
+    - customerTypeId
+  VehicleWheelsDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/VehicleWheelsDto_Data'
+      success:
+        type: boolean
+  VehicleWheelsDto_Data:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int32
+      wheels:
+        type: array
+        items:
+          type: integer
+          format: int32
+  VerifyChangeEmail:
+    type: object
+    properties:
+      newEmail:
+        type: string
+      otp:
+        type: string
+  VerifyOtpLoginDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/VerifyOtpLoginDto_Data'
+      success:
+        type: boolean
+  VerifyOtpLoginDto_Data:
+    type: object
+    properties:
+      authToken:
+        type: string
+      authTokenExpired:
+        type: integer
+        format: int64
+      deliverySessionKey:
+        type: string
+      name:
+        type: string
+      refreshToken:
+        type: string
+      refreshTokenExpired:
+        type: integer
+        format: int64
+  VerifyOtpRegistrationDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/VerifyOtpRegistrationDto_Data'
+      success:
+        type: boolean
+  VerifyOtpRegistrationDto_Data:
+    type: object
+    properties:
+      authToken:
+        type: string
+      authTokenExpired:
+        type: integer
+        format: int64
+      deliverySessionKey:
+        type: string
+      name:
+        type: string
+      refreshToken:
+        type: string
+      refreshTokenExpired:
+        type: integer
+        format: int64
+  VoucherDto:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: '#/components/schemas/VoucherDto_Data'
+      pagination:
+        $ref: '#/components/schemas/VoucherDto_Pagination'
+      success:
+        type: boolean
+  VoucherDto_Data:
+    type: object
+    properties:
+      bannerImage:
+        type: string
+      description:
+        type: string
+      detailVoucher:
+        $ref: '#/components/schemas/VoucherDto_DetailVoucher'
+      headerImage:
+        type: string
+      isFuel:
+        type: boolean
+      name:
+        type: string
+      terms:
+        type: string
+      tileImage:
+        type: string
+  VoucherDto_DetailVoucher:
+    type: object
+    properties:
+      amount:
+        type: string
+      code:
+        type: string
+      expiredAt:
+        type: string
+      status:
+        type: string
+  VoucherDto_Pagination:
+    type: object
+    properties:
+      page:
+        type: integer
+        format: int32
+      pageSize:
+        type: integer
+        format: int32
+      totalPage:
+        type: integer
+        format: int32
+  VoucherTransactionDetailDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/VoucherTransactionDetailDto_Data'
+  VoucherTransactionDetailDto_Data:
+    type: object
+    properties:
+      items:
+        type: array
+        items:
+          $ref: '#/components/schemas/detail_VoucherTransactionDetailDto_Data_Item'
+      paymentId:
+        type: string
+      recipient:
+        $ref: '#/components/schemas/Data_Recipient'
+      sourceOfFund:
+        type: string
+      status:
+        type: string
+      totalAmount:
+        type: integer
+        format: int64
+      totalVoucher:
+        type: integer
+        format: int32
+      transactionDate:
+        type: string
+      transactionId:
+        type: string
+  WarningVehicleDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/WarningVehicleDto_Data'
+      success:
+        type: boolean
+  WarningVehicleDto_Data:
+    type: object
+    properties:
+      message:
+        type: string
+      totalWarning:
+        type: integer
+        format: int32
+  WelcomeBanner:
+    type: object
+    properties:
+      activeEnd:
+        type: string
+      activeStart:
+        type: string
+      id:
+        type: string
+      imageUrl:
+        type: string
+      isDraft:
+        type: boolean
+      sliderBannerId:
+        type: string
+  WelcomeBannerDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/WelcomeBannerDto_Data'
+      orderId:
+        type: string
+  WelcomeBannerDto_Data:
+    type: object
+    properties:
+      welcomeBanners:
+        type: array
+        items:
+          $ref: '#/components/schemas/WelcomeBanner'
+  account_UpdateAddressRequest:
+    type: object
+    properties:
+      domicileAddress:
+        $ref: '#/components/schemas/UpdateAddressRequest_DomicileAddress'
+      phoneNumber:
+        type: string
+  address_GetDeliveryServiceAddressDetailDto_Data_Location:
+    type: object
+    properties:
+      coordinates:
+        type: array
+        items:
+          type: number
+          format: double
+      type:
+        type: string
+  address_SearchDeliveryServiceAddressByGeocodeDto_Data_Location:
+    type: object
+    properties:
+      coordinates:
+        type: array
+        items:
+          type: number
+          format: double
+      type:
+        type: string
+  address_SearchDeliveryServiceAddressByNameDto_Data_Location:
+    type: object
+    properties:
+      coordinates:
+        type: array
+        items:
+          type: number
+          format: double
+      type:
+        type: string
+  address_UpdateAddressRequest:
+    type: object
+    properties:
+      customName:
+        type: string
+      description:
+        type: string
+      district:
+        type: string
+      formattedAddress:
+        type: string
+      label:
+        type: string
+      location:
+        $ref: '#/components/schemas/UpdateAddressRequest_Location'
+      name:
+        type: string
+      province:
+        type: string
+      recipientMobileNumber:
+        type: string
+      recipientName:
+        type: string
+      street:
+        type: string
+      subDistrict:
+        type: string
+      village:
+        type: string
+      zipCode:
+        type: string
+  completeProfile_DomicileAddress:
+    type: object
+    properties:
+      cityId:
+        type: string
+      districtId:
+        type: string
+      provinceId:
+        type: string
+      street:
+        type: string
+      villageId:
+        type: string
+  customvalue_DynamicThemeLoginDto_Header_HeaderItem:
+    type: object
+    properties:
+      imageUrl:
+        type: string
+      offset:
+        type: number
+        format: float
+      scaleType:
+        type: string
+  detail_FuelTransactionDetailDto_Data_Item:
+    type: object
+    properties:
+      icon:
+        type: string
+      price:
+        type: integer
+        format: int64
+      productName:
+        type: string
+      quantity:
+        type: number
+        format: float
+      unit:
+        type: string
+  detail_GetProfileDto_Data_Address:
+    type: object
+    properties:
+      city:
+        type: string
+      province:
+        type: string
+      street:
+        type: string
+      district:
+        type: string
+      village:
+        type: string
+      zipCode:
+        type: string
+  detail_NfrTransactionDetailDto_Data_Item:
+    type: object
+    properties:
+      category:
+        type: string
+      code:
+        type: string
+      discount:
+        type: integer
+        format: int64
+      icon:
+        type: string
+      name:
+        type: string
+      price:
+        type: integer
+        format: int64
+      quantity:
+        type: number
+        format: float
+      unit:
+        type: string
+  detail_VehicleDetailDriverDto_Data_QrCode:
+    type: object
+    properties:
+      createdAt:
+        type: string
+      expiredAt:
+        type: string
+      id:
+        type: integer
+        format: int32
+      isDynamic:
+        type: boolean
+      isInactive:
+        $ref: '#/components/schemas/QrCode_QrIsInactive'
+      isRideHailingActive:
+        type: boolean
+      lastResetQR:
+        type: string
+      productName:
+        type: string
+      qrDatetime:
+        type: string
+      qrOnly:
+        type: boolean
+      qrOnlyCreatedAt:
+        type: string
+      qrUniqueId:
+        type: string
+      quota:
+        type: number
+        format: double
+      remainingQuota:
+        type: number
+        format: double
+      wheelsNumber:
+        type: string
+  detail_VehicleDetailOwnerDto_Data_AdditionalUser:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int32
+      isOwner:
+        type: boolean
+      isPasswordAlreadySet:
+        type: boolean
+      name:
+        type: string
+      nationalityId:
+        type: string
+  detail_VehicleDetailOwnerDto_Data_QrCode:
+    type: object
+    properties:
+      createdAt:
+        type: string
+      expiredAt:
+        type: string
+      id:
+        type: integer
+        format: int32
+      isDynamic:
+        type: boolean
+      isInactive:
+        $ref: '#/components/schemas/VehicleDetailOwnerDto_Data_QrCode_QrIsInactive'
+      isRideHailingActive:
+        type: boolean
+      lastResetQR:
+        type: string
+      productName:
+        type: string
+      qrDatetime:
+        type: string
+      qrOnly:
+        type: boolean
+      qrOnlyCreatedAt:
+        type: string
+      qrUniqueId:
+        type: string
+      quota:
+        type: number
+        format: double
+      remainingQuota:
+        type: number
+        format: double
+      wheelsNumber:
+        type: string
+  detail_VoucherTransactionDetailDto_Data_Item:
+    type: object
+    properties:
+      name:
+        type: string
+      price:
+        type: integer
+        format: int64
+      qty:
+        type: integer
+        format: int32
+      totalPrice:
+        type: integer
+        format: int64
+  home_GetLatestPendingTransactionStatusDto_Data_AppliedVoucher:
+    type: object
+    properties:
+      code:
+        type: string
+      title:
+        type: string
+      value:
+        type: integer
+        format: int64
+  home_GetLatestPendingTransactionStatusDto_Data_Item:
+    type: object
+    properties:
+      icon:
+        type: string
+      price:
+        type: integer
+        format: int64
+      productName:
+        type: string
+      quantity:
+        type: number
+        format: float
+      unit:
+        type: string
+  linkProfile_Data:
+    type: object
+    properties:
+      pertamina:
+        $ref: '#/components/schemas/PersonInfo'
+      subsidy:
+        $ref: '#/components/schemas/PersonInfo'
+  linkProfile_DomicileAddress:
+    type: object
+    properties:
+      cityId:
+        type: string
+      cityName:
+        type: string
+      districtId:
+        type: string
+      districtName:
+        type: string
+      provinceId:
+        type: string
+      provinceName:
+        type: string
+      street:
+        type: string
+      villageId:
+        type: string
+      villageName:
+        type: string
+  login_LoginDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/LoginDto_Data'
+      success:
+        type: boolean
+  login_LoginRequest:
+    type: object
+    properties:
+      nationalityId:
+        type: string
+      password:
+        type: string
+  merchant_Address:
+    type: object
+    properties:
+      district:
+        type: string
+      province:
+        type: string
+      street:
+        type: string
+      subDistrict:
+        type: string
+      village:
+        type: string
+      zipCode:
+        type: string
+  merchant_Location:
+    type: object
+    properties:
+      lat:
+        type: number
+        format: double
+      lon:
+        type: number
+        format: double
+  onboarding_login_LoginDto_Data:
+    type: object
+    properties:
+      authToken:
+        type: string
+      authTokenExpired:
+        type: integer
+        format: int64
+      deliverySessionKey:
+        type: string
+      name:
+        type: string
+      refreshToken:
+        type: string
+      refreshTokenExpired:
+        type: integer
+        format: int64
+  order_CreateDeliveryServiceOrderDto_Data_Item:
+    type: object
+    properties:
+      category:
+        type: string
+      generalProductId:
+        type: string
+      measurement:
+        type: string
+      merchantProductId:
+        type: string
+      name:
+        type: string
+      net:
+        type: number
+        format: double
+      price:
+        type: integer
+        format: int32
+      quantity:
+        type: integer
+        format: int32
+      variant:
+        type: string
+  order_DeliveryServiceOrderDetailDto_Data_ChildMerchant:
+    type: object
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      type:
+        type: string
+  order_DeliveryServiceOrderDetailDto_Data_DeliveryAddress:
+    type: object
+    properties:
+      description:
+        type: string
+      formattedAddress:
+        type: string
+      location:
+        $ref: '#/components/schemas/DeliveryServiceOrderDetailDto_Data_DeliveryAddress_Location'
+      name:
+        type: string
+      recipientMobileNumber:
+        type: string
+      recipientName:
+        type: string
+      street:
+        type: string
+  order_DeliveryServiceOrderDetailDto_Data_Item:
+    type: object
+    properties:
+      generalProductId:
+        type: string
+      measurement:
+        type: string
+      merchantProductId:
+        type: string
+      name:
+        type: string
+      net:
+        type: number
+        format: float
+      price:
+        type: integer
+        format: int32
+      quantity:
+        type: integer
+        format: int32
+  order_TrackDeliveryServiceProgressDto_Data_Activities:
+    type: object
+    properties:
+      delivered:
+        $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_Delivered'
+      done:
+        $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_Done'
+      onDelivery:
+        $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_OnDelivery'
+      orderPrepared:
+        $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_OrderPrepared'
+      orderReceived:
+        $ref: '#/components/schemas/TrackDeliveryServiceProgressDto_Data_Activities_OrderReceived'
+  paymentmethod_PaymentMethodDetailDto_Data_Balance:
+    type: object
+    properties:
+      cash:
+        type: integer
+        format: int32
+      instalment:
+        type: integer
+        format: int32
+      other:
+        type: integer
+        format: int32
+      paylater:
+        type: integer
+        format: int32
+      poin:
+        type: integer
+        format: int32
+  paymentmethod_PaymentMethodDetailDto_Data_Card:
+    type: object
+    properties:
+      bankCode:
+        type: string
+      bankName:
+        type: string
+      expiredAt:
+        type: string
+      expiredTokenDate:
+        type: string
+      isTokenExpired:
+        type: boolean
+      maskedNumber:
+        type: string
+      registeredDate:
+        type: string
+      token:
+        type: string
+  profile_Address:
+    type: object
+    properties:
+      city:
+        type: string
+      district:
+        type: string
+      province:
+        type: string
+      street:
+        type: string
+      village:
+        type: string
+  response_onboarding_login_LoginDto:
+    type: object
+    properties:
+      data:
+        $ref: '#/components/schemas/onboarding_login_LoginDto_Data'
+      success:
+        type: boolean
+  transaction_TransactionPaymentDto_Data_Customer:
+    type: object
+    properties:
+      email:
+        type: string
+      id:
+        type: string
+      mobileNumber:
+        type: string
+      name:
+        type: string
+  transaction_TransactionPaymentDto_Data_Item:
+    type: object
+    properties:
+      code:
+        type: string
+      icon:
+        type: string
+      isSubsidy:
+        type: boolean
+      name:
+        type: string
+      price:
+        type: integer
+        format: int64
+      qty:
+        type: number
+        format: double
+      subTotal:
+        type: integer
+        format: int64
+      unit:
+        type: string
+  vehicle_UserVehiclesDto_Data_Vehicle:
+    type: object
+    properties:
+      function:
+        type: string
+      image:
+        type: string
+      manufacturer:
+        type: string
+      model:
+        type: string
+      registrationNumber:
+        type: string
+      type:
+        type: string

@@ -1,0 +1,798 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — content
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: content
+  description: content endpoints recovered from the client
+paths:
+  /microsite/v1/content/body:
+    get:
+      tags:
+      - content
+      summary: GET /microsite/v1/content/body
+      operationId: get_microsite_v1_content_body
+      description: Reconstructed from `h.a` (`N5/h.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAllEventPromoDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      security: []
+      x-source: h#a
+      x-evidence: jadx:N5/h.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/consent/revoke:
+    post:
+      tags:
+      - content
+      summary: POST /tool-orchestrator/api/v1/consent/revoke
+      operationId: post_tool_orchestrator_api_v1_consent_revoke
+      description: Reconstructed from `p.b` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: p#b
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/custom-value/{code}:
+    get:
+      tags:
+      - content
+      summary: GET /tool-orchestrator/api/v1/custom-value/{code}
+      operationId: get_tool_orchestrator_api_v1_custom_value_code
+      description: Reconstructed from `p.d` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomValueDto'
+        4XX: *id001
+      x-source: p#d
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/media/upload:
+    post:
+      tags:
+      - content
+      summary: POST /tool-orchestrator/api/v1/media/upload
+      operationId: post_tool_orchestrator_api_v1_media_upload
+      description: Reconstructed from `p.f` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadMediaRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadMediaDto'
+        4XX: *id001
+      x-source: p#f
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/banner/banner-welcome:
+    get:
+      tags:
+      - content
+      summary: GET /tool-orchestrator/api/v1/banner/banner-welcome
+      operationId: get_tool_orchestrator_api_v1_banner_banner_welcome
+      description: Reconstructed from `p.g` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WelcomeBannerDto'
+        4XX: *id001
+      x-source: p#g
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/consent:
+    post:
+      tags:
+      - content
+      summary: POST /tool-orchestrator/api/v1/consent
+      operationId: post_tool_orchestrator_api_v1_consent
+      description: Reconstructed from `p.i` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: p#i
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/consent/check:
+    post:
+      tags:
+      - content
+      summary: POST /tool-orchestrator/api/v1/consent/check
+      operationId: post_tool_orchestrator_api_v1_consent_check
+      description: Reconstructed from `p.j` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsentCheckDto'
+        4XX: *id001
+      x-source: p#j
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/banner/banner-offering:
+    get:
+      tags:
+      - content
+      summary: GET /tool-orchestrator/api/v1/banner/banner-offering
+      operationId: get_tool_orchestrator_api_v1_banner_banner_offering
+      description: Reconstructed from `p.k` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: types
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferingBannerDto'
+        4XX: *id001
+      x-source: p#k
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/banner/banner-slider/{bannerId}:
+    get:
+      tags:
+      - content
+      summary: GET /tool-orchestrator/api/v1/banner/banner-slider/{bannerId}
+      operationId: get_tool_orchestrator_api_v1_banner_banner_slider_bannerId
+      description: Reconstructed from `p.l` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: bannerId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SliderBannerDetailDto'
+        4XX: *id001
+      x-source: p#l
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/dynamic-banner:
+    get:
+      tags:
+      - content
+      summary: GET /tool-orchestrator/api/v1/dynamic-banner
+      operationId: get_tool_orchestrator_api_v1_dynamic_banner
+      description: Reconstructed from `p.m` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DynamicBannerDto'
+        4XX: *id001
+      x-source: p#m
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v1/banner/banner-slider:
+    get:
+      tags:
+      - content
+      summary: GET /tool-orchestrator/api/v1/banner/banner-slider
+      operationId: get_tool_orchestrator_api_v1_banner_banner_slider
+      description: Reconstructed from `p.n` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: types
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SliderBannerListDto'
+        4XX: *id001
+      x-source: p#n
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+  /tool-orchestrator/api/v2/custom-value/{code}:
+    get:
+      tags:
+      - content
+      summary: GET /tool-orchestrator/api/v2/custom-value/{code}
+      operationId: get_tool_orchestrator_api_v2_custom_value_code
+      description: Reconstructed from `p.o` (`N5/p.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomValueDto'
+        4XX: *id001
+      security: []
+      x-source: p#o
+      x-evidence: jadx:N5/p.java
+      x-confidence: observed
+components:
+  schemas:
+    AppMicrosites:
+      type: object
+      properties:
+        point_history:
+          type: string
+    BannerDto:
+      type: object
+      properties:
+        description:
+          type: string
+        isActivate:
+          type: boolean
+        link:
+          type: string
+        title:
+          type: string
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    ConsentCheckDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConsentCheckDto_Data'
+        success:
+          type: boolean
+    ConsentCheckDto_Data:
+      type: object
+      properties:
+        code:
+          type: string
+        isMandatory:
+          type: boolean
+        value:
+          type: boolean
+    ConsentRequest:
+      type: object
+      properties:
+        codes:
+          type: array
+          items:
+            type: string
+    CustomValue:
+      type: object
+      properties:
+        partnerCode:
+          type: string
+    CustomValueDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CustomValueDto_Data'
+        success:
+          type: boolean
+    CustomValueDto_Data:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/DynamicValue'
+    Data_OfferingBanner:
+      type: object
+      properties:
+        captionLabel:
+          type: string
+        id:
+          type: string
+        imageUrl:
+          type: string
+        isNewTag:
+          type: boolean
+        linkLabel:
+          type: string
+        linkUrl:
+          type: string
+        title:
+          type: string
+    Data_SliderBanner:
+      type: object
+      properties:
+        buttonUrl:
+          type: string
+        id:
+          type: string
+        imageUrl:
+          type: string
+        title:
+          type: string
+    DecorationDto:
+      type: object
+      properties:
+        backgroundUrl:
+          type: string
+        iconUrl:
+          type: string
+    DynamicBanner:
+      type: object
+      properties:
+        description:
+          type: string
+        id:
+          type: string
+        imageUrl:
+          type: string
+        link:
+          type: string
+        linkText:
+          type: string
+        type:
+          type: string
+    DynamicBannerDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DynamicBannerDto_Data'
+        success:
+          type: boolean
+    DynamicBannerDto_Data:
+      type: object
+      properties:
+        body:
+          type: string
+        code:
+          type: string
+        id:
+          type: string
+        imageUrl:
+          type: string
+        index:
+          type: integer
+          format: int32
+        link:
+          type: string
+        linkText:
+          type: string
+        title:
+          type: string
+        type:
+          type: string
+    DynamicThemeHeaderHomePageDto:
+      type: object
+      properties:
+        enable:
+          type: boolean
+        header:
+          $ref: '#/components/schemas/DynamicThemeHeaderHomePageDto_Header'
+        logoUrl:
+          type: string
+    DynamicThemeHeaderHomePageDto_Header:
+      type: object
+      properties:
+        phone:
+          $ref: '#/components/schemas/Header_HeaderItem'
+        tablet:
+          $ref: '#/components/schemas/Header_HeaderItem'
+    DynamicThemeLoginDto:
+      type: object
+      properties:
+        enable:
+          type: boolean
+        header:
+          $ref: '#/components/schemas/DynamicThemeLoginDto_Header'
+        logoUrl:
+          type: string
+    DynamicThemeLoginDto_Header:
+      type: object
+      properties:
+        phone:
+          $ref: '#/components/schemas/customvalue_DynamicThemeLoginDto_Header_HeaderItem'
+        tablet:
+          $ref: '#/components/schemas/customvalue_DynamicThemeLoginDto_Header_HeaderItem'
+    DynamicThemeNavigationBarDto:
+      type: object
+      properties:
+        activityUrl:
+          type: string
+        enable:
+          type: boolean
+        helpUrl:
+          type: string
+        homeUrl:
+          type: string
+        inboxUrl:
+          type: string
+        scanUrl:
+          type: string
+        textColor:
+          type: string
+    DynamicThemeSplashScreenDto:
+      type: object
+      properties:
+        bgColor:
+          type: string
+        duration:
+          type: integer
+          format: int64
+        enable:
+          type: boolean
+        imageUrl:
+          type: string
+        useDefault:
+          type: boolean
+    DynamicValue:
+      type: object
+      properties:
+        app_microsites:
+          $ref: '#/components/schemas/AppMicrosites'
+        banner:
+          $ref: '#/components/schemas/BannerDto'
+        banners:
+          type: array
+          items:
+            $ref: '#/components/schemas/DynamicBanner'
+        bgColor:
+          type: string
+        decoration:
+          $ref: '#/components/schemas/DecorationDto'
+        help:
+          type: array
+          items:
+            $ref: '#/components/schemas/HelpPaymentMethodListDto'
+        how_to_use_cc:
+          type: array
+          items:
+            type: string
+        icons:
+          type: array
+          items:
+            $ref: '#/components/schemas/IconDto'
+        imageUrl:
+          type: string
+        isActivate:
+          type: boolean
+        isDefault:
+          type: boolean
+        isEnabled:
+          type: boolean
+        isRelease:
+          type: boolean
+        message:
+          type: string
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/MyPertaminaServicesDto'
+        sourceOfFund:
+          type: string
+        themeHeaderHomepage:
+          $ref: '#/components/schemas/DynamicThemeHeaderHomePageDto'
+        themeLogin:
+          $ref: '#/components/schemas/DynamicThemeLoginDto'
+        themeNavbar:
+          $ref: '#/components/schemas/DynamicThemeNavigationBarDto'
+        splashScreen:
+          $ref: '#/components/schemas/DynamicThemeSplashScreenDto'
+        tnc:
+          type: array
+          items:
+            type: string
+    GetAllEventPromoDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/GetAllEventPromoDto_Data'
+    GetAllEventPromoDto_Data:
+      type: object
+      properties:
+        bannerImageUrl:
+          type: string
+        content:
+          type: string
+        endDate:
+          type: string
+        id:
+          type: string
+        informationUrl:
+          type: string
+        startDate:
+          type: string
+        title:
+          type: string
+    Header_HeaderItem:
+      type: object
+      properties:
+        imageUrl:
+          type: string
+        offset:
+          type: number
+          format: float
+        scaleType:
+          type: string
+    HelpPaymentMethodListDto:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            type: string
+        name:
+          type: string
+    IconDto:
+      type: object
+      properties:
+        activityCode:
+          type: string
+        iconUrl:
+          type: string
+        title:
+          type: string
+        type:
+          type: string
+    MyPertaminaServicesDto:
+      type: object
+      properties:
+        enable:
+          type: boolean
+        eventNameFirebase:
+          type: string
+        headerTitle:
+          type: string
+        id:
+          type: integer
+          format: int32
+        image:
+          type: string
+        method:
+          type: string
+        title:
+          type: string
+        type:
+          type: string
+        url:
+          type: string
+        values:
+          $ref: '#/components/schemas/CustomValue'
+    OfferingBannerDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OfferingBannerDto_Data'
+    OfferingBannerDto_Data:
+      type: object
+      properties:
+        offeringBanners:
+          type: array
+          items:
+            $ref: '#/components/schemas/Data_OfferingBanner'
+    SliderBannerDetailDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SliderBannerDetailDto_SliderBanner'
+    SliderBannerDetailDto_SliderBanner:
+      type: object
+      properties:
+        buttonLabel:
+          type: string
+        buttonUrl:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        id:
+          type: string
+        imageUrl:
+          type: string
+        information:
+          type: string
+        periodEnd:
+          type: string
+        periodStart:
+          type: string
+        termsCondition:
+          type: string
+        title:
+          type: string
+    SliderBannerListDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SliderBannerListDto_Data'
+    SliderBannerListDto_Data:
+      type: object
+      properties:
+        sliderBanners:
+          type: array
+          items:
+            $ref: '#/components/schemas/Data_SliderBanner'
+    UploadMediaDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/UploadMediaDto_Data'
+        success:
+          type: boolean
+    UploadMediaDto_Data:
+      type: object
+      properties:
+        url:
+          type: string
+    UploadMediaRequest:
+      type: object
+      properties:
+        bucket:
+          type: string
+        fileName:
+          type: string
+        isPrivate:
+          type: boolean
+      required:
+      - isPrivate
+    WelcomeBanner:
+      type: object
+      properties:
+        activeEnd:
+          type: string
+        activeStart:
+          type: string
+        id:
+          type: string
+        imageUrl:
+          type: string
+        isDraft:
+          type: boolean
+        sliderBannerId:
+          type: string
+    WelcomeBannerDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/WelcomeBannerDto_Data'
+        orderId:
+          type: string
+    WelcomeBannerDto_Data:
+      type: object
+      properties:
+        welcomeBanners:
+          type: array
+          items:
+            $ref: '#/components/schemas/WelcomeBanner'
+    customvalue_DynamicThemeLoginDto_Header_HeaderItem:
+      type: object
+      properties:
+        imageUrl:
+          type: string
+        offset:
+          type: number
+          format: float
+        scaleType:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'

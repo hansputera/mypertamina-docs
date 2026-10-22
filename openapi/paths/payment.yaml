@@ -1,0 +1,1067 @@
+openapi: 3.1.0
+info:
+  title: MyPertamina Android API (reconstructed) — payment
+  version: 4.8.5-326
+  description: Static reconstruction of the HTTP surface used by the MyPertamina Android client (`com.dafturn.mypertamina`,
+    versionCode 326). Derived from the shipped artifact with REA/JADX; not an official specification and not verified by execution.
+    Endpoints include the app's own orchestrator services; third-party SDK traffic is documented separately in `third-party.yaml`.
+  x-artifact:
+    apk_sha256: 01f8d88a6941f68715994d394dbd5c392156305667291a8f2ff7c0feaa5e7885
+    package: com.dafturn.mypertamina
+    version_name: 4.8.5
+    version_code: 326
+    evidence_id: ev_c5190faa34403bd83e308a71675624b8a3f54e934d1d15bd67c1a07057b848c3
+servers:
+- url: https://api.mypertamina.id
+  description: Production (observed Retrofit base URL)
+security:
+- bearerAuth: []
+tags:
+- name: payment
+  description: payment endpoints recovered from the client
+paths:
+  /partner/api/v1/mobile/tokenization:
+    get:
+      tags:
+      - payment
+      summary: GET /partner/api/v1/mobile/tokenization
+      operationId: get_partner_api_v1_mobile_tokenization
+      description: Reconstructed from `o.a` (`N5/o.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenizationDto'
+        4XX: &id001
+          description: Generic error envelope. The client decodes `success`, `code`, `errorType` and `message`; per-endpoint
+            error codes are not recoverable statically.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+      x-source: o#a
+      x-evidence: jadx:N5/o.java
+      x-confidence: observed
+  /customer/v1/payment/cash/{orderId}:
+    post:
+      tags:
+      - payment
+      summary: POST /customer/v1/payment/cash/{orderId}
+      operationId: post_customer_v1_payment_cash_orderId
+      description: Reconstructed from `c.d` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: c#d
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/payment/linkaja/confirm/{orderId}:
+    post:
+      tags:
+      - payment
+      summary: POST /customer/v1/payment/linkaja/confirm/{orderId}
+      operationId: post_customer_v1_payment_linkaja_confirm_orderId
+      description: Reconstructed from `c.f` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayDeliveryServiceWithLinkAjaDto'
+        4XX: *id001
+      x-source: c#f
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/payment-method/id/{id}/default:
+    post:
+      tags:
+      - payment
+      summary: POST /customer/v1/payment-method/id/{id}/default
+      operationId: post_customer_v1_payment_method_id_id_default
+      description: Reconstructed from `c.h` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetDefaultPaymentMethodRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: c#h
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/payment-method/id/{debitCardId}:
+    get:
+      tags:
+      - payment
+      summary: GET /customer/v1/payment-method/id/{debitCardId}
+      operationId: get_customer_v1_payment_method_id_debitCardId
+      description: Reconstructed from `c.i` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: debitCardId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMethodDetailDto'
+        4XX: *id001
+      x-source: c#i
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /customer/v1/payment/linkaja/{orderId}:
+    post:
+      tags:
+      - payment
+      summary: POST /customer/v1/payment/linkaja/{orderId}
+      operationId: post_customer_v1_payment_linkaja_orderId
+      description: Reconstructed from `c.p` (`N5/c.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: c#p
+      x-evidence: jadx:N5/c.java
+      x-confidence: observed
+  /finserv-payment/v1/transaction/qris-scanner:
+    post:
+      tags:
+      - payment
+      summary: POST /finserv-payment/v1/transaction/qris-scanner
+      operationId: post_finserv_payment_v1_transaction_qris_scanner
+      description: Reconstructed from `e.a` (`N5/e.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetQRISScannerRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetQRISScannerDto'
+        4XX: *id001
+      security: []
+      x-source: e#a
+      x-evidence: jadx:N5/e.java
+      x-confidence: observed
+  /finserv-payment/v1/transaction/aktivasi-linkaja:
+    post:
+      tags:
+      - payment
+      summary: POST /finserv-payment/v1/transaction/aktivasi-linkaja
+      operationId: post_finserv_payment_v1_transaction_aktivasi_linkaja
+      description: Reconstructed from `e.b` (`N5/e.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkAjaActivationRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LinkAjaActivationDto'
+        4XX: *id001
+      security: []
+      x-source: e#b
+      x-evidence: jadx:N5/e.java
+      x-confidence: observed
+  /payment-orchestrator/api/v2/balance:
+    get:
+      tags:
+      - payment
+      summary: GET /payment-orchestrator/api/v2/balance
+      operationId: get_payment_orchestrator_api_v2_balance
+      description: Reconstructed from `j.a` (`N5/j.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: product
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailablePaymentMethodBalanceDto'
+        4XX: *id001
+      x-source: j#a
+      x-evidence: jadx:N5/j.java
+      x-confidence: observed
+  /payment-orchestrator/api/v2/binding/{sourceOfFund}:
+    delete:
+      tags:
+      - payment
+      summary: DELETE /payment-orchestrator/api/v2/binding/{sourceOfFund}
+      operationId: delete_payment_orchestrator_api_v2_binding_sourceOfFund
+      description: Reconstructed from `j.b` (`N5/j.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: sourceOfFund
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Authorization-Transaction
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: j#b
+      x-evidence: jadx:N5/j.java
+      x-confidence: observed
+    post:
+      tags:
+      - payment
+      summary: POST /payment-orchestrator/api/v2/binding/{sourceOfFund}
+      operationId: post_payment_orchestrator_api_v2_binding_sourceOfFund
+      description: Reconstructed from `j.i` (`N5/j.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: sourceOfFund
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMethodBindingDto'
+        4XX: *id001
+      x-source: j#i
+      x-evidence: jadx:N5/j.java
+      x-confidence: observed
+  /payment-orchestrator/api/v2/balance/main:
+    get:
+      tags:
+      - payment
+      summary: GET /payment-orchestrator/api/v2/balance/main
+      operationId: get_payment_orchestrator_api_v2_balance_main
+      description: Reconstructed from `j.c` (`N5/j.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMethodDetailNewDto'
+        4XX: *id001
+      x-source: j#c
+      x-evidence: jadx:N5/j.java
+      x-confidence: observed
+  /payment-orchestrator/api/v2/payment-method/default:
+    post:
+      tags:
+      - payment
+      summary: POST /payment-orchestrator/api/v2/payment-method/default
+      operationId: post_payment_orchestrator_api_v2_payment_method_default
+      description: Reconstructed from `j.d` (`N5/j.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: j#d
+      x-evidence: jadx:N5/j.java
+      x-confidence: observed
+  /payment-orchestrator/api/v2/payment-method:
+    get:
+      tags:
+      - payment
+      summary: GET /payment-orchestrator/api/v2/payment-method
+      operationId: get_payment_orchestrator_api_v2_payment_method
+      description: Reconstructed from `j.e` (`N5/j.java`). See report.md and flows/ for the surrounding behaviour.
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailablePaymentMethodDto'
+        4XX: *id001
+      x-source: j#e
+      x-evidence: jadx:N5/j.java
+      x-confidence: observed
+  /payment-orchestrator/api/v2/payment-method/{sourceOfFund}:
+    get:
+      tags:
+      - payment
+      summary: GET /payment-orchestrator/api/v2/payment-method/{sourceOfFund}
+      operationId: get_payment_orchestrator_api_v2_payment_method_sourceOfFund
+      description: Reconstructed from `j.f` (`N5/j.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: sourceOfFund
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMethodDetailNewDto'
+        4XX: *id001
+      x-source: j#f
+      x-evidence: jadx:N5/j.java
+      x-confidence: observed
+  /qr-payment-orchestrator/api/v1/transaction/status:
+    post:
+      tags:
+      - payment
+      summary: POST /qr-payment-orchestrator/api/v1/transaction/status
+      operationId: post_qr_payment_orchestrator_api_v1_transaction_status
+      description: Reconstructed from `k.a` (`N5/k.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionStatusRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionPaymentDto'
+        4XX: *id001
+      x-source: k#a
+      x-evidence: jadx:N5/k.java
+      x-confidence: observed
+  /qr-payment-orchestrator/api/v1/transaction/payment:
+    post:
+      tags:
+      - payment
+      summary: POST /qr-payment-orchestrator/api/v1/transaction/payment
+      operationId: post_qr_payment_orchestrator_api_v1_transaction_payment
+      description: Reconstructed from `k.b` (`N5/k.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionPaymentRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionPaymentDto'
+        4XX: *id001
+      x-source: k#b
+      x-evidence: jadx:N5/k.java
+      x-confidence: observed
+  /qr-payment-orchestrator/api/v1/transaction/confirm:
+    post:
+      tags:
+      - payment
+      summary: POST /qr-payment-orchestrator/api/v1/transaction/confirm
+      operationId: post_qr_payment_orchestrator_api_v1_transaction_confirm
+      description: Reconstructed from `k.c` (`N5/k.java`). See report.md and flows/ for the surrounding behaviour.
+      parameters:
+      - name: Authorization-Transaction
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionConfirmRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionPaymentDto'
+        4XX: *id001
+      x-source: k#c
+      x-evidence: jadx:N5/k.java
+      x-confidence: observed
+  /qr-payment-orchestrator/api/v2/transaction/validate:
+    post:
+      tags:
+      - payment
+      summary: POST /qr-payment-orchestrator/api/v2/transaction/validate
+      operationId: post_qr_payment_orchestrator_api_v2_transaction_validate
+      description: Reconstructed from `k.d` (`N5/k.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionValidateRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionPaymentDto'
+        4XX: *id001
+      x-source: k#d
+      x-evidence: jadx:N5/k.java
+      x-confidence: observed
+  /qr-payment-orchestrator/api/v1/transaction/back:
+    post:
+      tags:
+      - payment
+      summary: POST /qr-payment-orchestrator/api/v1/transaction/back
+      operationId: post_qr_payment_orchestrator_api_v1_transaction_back
+      description: Reconstructed from `k.e` (`N5/k.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevertTransactionStatusRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseDto'
+        4XX: *id001
+      x-source: k#e
+      x-evidence: jadx:N5/k.java
+      x-confidence: observed
+  /qr-payment-orchestrator/api/v2/transaction/change-sof:
+    post:
+      tags:
+      - payment
+      summary: POST /qr-payment-orchestrator/api/v2/transaction/change-sof
+      operationId: post_qr_payment_orchestrator_api_v2_transaction_change_sof
+      description: Reconstructed from `k.f` (`N5/k.java`). See report.md and flows/ for the surrounding behaviour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionChangeSofRequest'
+      responses:
+        '200':
+          description: Decoded response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionPaymentDto'
+        4XX: *id001
+      x-source: k#f
+      x-evidence: jadx:N5/k.java
+      x-confidence: observed
+components:
+  schemas:
+    AvailablePaymentMethodBalanceDto:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentMethodDto'
+    AvailablePaymentMethodDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/AvailablePaymentMethodDto_Data'
+    AvailablePaymentMethodDto_Data:
+      type: object
+      properties:
+        isLimitCreditBinding:
+          type: boolean
+        isLimitDebitBinding:
+          type: boolean
+        isReleaseCreditBinding:
+          type: boolean
+        isReleaseDebitBinding:
+          type: boolean
+        limitCreditBindingReason:
+          type: string
+        limitDebitBindingReason:
+          type: string
+        paymentMethod:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentMethodDto'
+    BaseDto:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        errorType:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+    Content_StoreUrl:
+      type: object
+      properties:
+        appStore:
+          type: string
+        playStore:
+          type: string
+    Data_Customer:
+      type: object
+      properties:
+        gamificationId:
+          type: string
+        id:
+          type: string
+        linkAjaPairedStatus:
+          type: boolean
+        mobileNumber:
+          type: string
+        name:
+          type: string
+        deviceId:
+          type: string
+    Data_StatusResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+    Data_Voucher:
+      type: object
+      properties:
+        Amount:
+          type: integer
+          format: int64
+        Code:
+          type: string
+        Name:
+          type: string
+        ProgramCode:
+          type: string
+    GetQRISScannerDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GetQRISScannerDto_Data'
+    GetQRISScannerDto_Data:
+      type: object
+      properties:
+        url:
+          type: string
+    GetQRISScannerRequest:
+      type: object
+      properties:
+        msisdn:
+          type: string
+    LinkAjaActivationDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/LinkAjaActivationDto_Data'
+    LinkAjaActivationDto_Data:
+      type: object
+      properties:
+        pgpToken:
+          type: string
+    LinkAjaActivationRequest:
+      type: object
+      properties:
+        msisdn:
+          type: string
+        tid:
+          type: string
+    MetaData:
+      type: object
+      properties:
+        segmentationType:
+          type: string
+        transactionType:
+          type: string
+    Otp:
+      type: object
+      properties:
+        isOTP:
+          type: boolean
+        msisdnList:
+          type: array
+          items:
+            $ref: '#/components/schemas/Otp_OneKlikMSISDN'
+    Otp_OneKlikMSISDN:
+      type: object
+      properties:
+        msisdn:
+          type: string
+        msisdnId:
+          type: string
+    PayDeliveryServiceWithLinkAjaDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PayDeliveryServiceWithLinkAjaDto_Data'
+    PayDeliveryServiceWithLinkAjaDto_Data:
+      type: object
+      properties:
+        pgpToken:
+          type: string
+        refNum:
+          type: string
+    Payment:
+      type: object
+      properties:
+        paymentId:
+          type: string
+        qrContent:
+          type: string
+        qrExpireTime:
+          type: string
+        redirectUrl:
+          type: string
+        referenceNumber:
+          type: string
+        sof:
+          type: string
+    PaymentMethodBindingDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PaymentMethodBindingDto_Data'
+        success:
+          type: boolean
+    PaymentMethodBindingDto_Data:
+      type: object
+      properties:
+        failedUrl:
+          type: string
+        id:
+          type: string
+        pendingUrl:
+          type: string
+        registrationPage:
+          type: string
+        registrationReference:
+          type: string
+        status:
+          type: string
+        successUrl:
+          type: string
+    PaymentMethodDetailDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PaymentMethodDetailDto_Data'
+    PaymentMethodDetailDto_Data:
+      type: object
+      properties:
+        balance:
+          $ref: '#/components/schemas/paymentmethod_PaymentMethodDetailDto_Data_Balance'
+        card:
+          $ref: '#/components/schemas/paymentmethod_PaymentMethodDetailDto_Data_Card'
+        cardType:
+          type: string
+        createdAt:
+          type: string
+        customer:
+          $ref: '#/components/schemas/Data_Customer'
+        iconUrl:
+          type: string
+        id:
+          type: string
+        imageUrl:
+          type: string
+        isActive:
+          type: boolean
+        isAllowVoucher:
+          type: boolean
+        isDefault:
+          type: boolean
+        isRelease:
+          type: boolean
+        productCode:
+          type: string
+        reason:
+          type: string
+        registrationId:
+          type: string
+        registrationReference:
+          type: string
+        sourceOfFund:
+          type: string
+        status:
+          type: string
+        statusResponse:
+          $ref: '#/components/schemas/Data_StatusResponse'
+        subMerchantId:
+          type: string
+        type:
+          type: string
+        updatedAt:
+          type: string
+        userId:
+          type: string
+    PaymentMethodDetailNewDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PaymentMethodDto'
+    PaymentMethodDto:
+      type: object
+      properties:
+        balance:
+          $ref: '#/components/schemas/PaymentMethodDto_Balance'
+        card:
+          $ref: '#/components/schemas/PaymentMethodDto_Card'
+        content:
+          $ref: '#/components/schemas/PaymentMethodDto_Content'
+        iconUrl:
+          type: string
+        id:
+          type: string
+        imageUrl:
+          type: string
+        isActive:
+          type: boolean
+        isAllowVoucher:
+          type: boolean
+        isDefault:
+          type: boolean
+        isNew:
+          type: boolean
+        isPaired:
+          type: boolean
+        isRegistered:
+          type: boolean
+        isRelease:
+          type: boolean
+        isSnap:
+          type: boolean
+        name:
+          type: string
+        reason:
+          type: string
+        sourceOfFund:
+          type: string
+        status:
+          type: string
+        type:
+          type: string
+    PaymentMethodDto_Balance:
+      type: object
+      properties:
+        amount:
+          type: string
+    PaymentMethodDto_Card:
+      type: object
+      properties:
+        bankName:
+          type: string
+        isTokenExpired:
+          type: boolean
+        maskedNumber:
+          type: string
+        panNumber:
+          type: string
+    PaymentMethodDto_Content:
+      type: object
+      properties:
+        appUrl:
+          $ref: '#/components/schemas/Content_StoreUrl'
+        callCenter:
+          type: string
+        topUpUrl:
+          type: string
+    RevertTransactionStatusRequest:
+      type: object
+      properties:
+        transactionId:
+          type: string
+    SetDefaultPaymentMethodRequest:
+      type: object
+      properties:
+        sourceOfFund:
+          type: string
+    SpecialPrice:
+      type: object
+      properties:
+        programId:
+          type: string
+    TokenizationDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/TokenizationDto_Data'
+        success:
+          type: boolean
+    TokenizationDto_Data:
+      type: object
+      properties:
+        token:
+          type: string
+    TransactionChangeSofRequest:
+      type: object
+      properties:
+        customerPaymentMethodId:
+          type: string
+        sourceOfFund:
+          type: string
+        transactionId:
+          type: string
+    TransactionConfirmRequest:
+      type: object
+      properties:
+        transactionId:
+          type: string
+    TransactionPaymentDto:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/TransactionPaymentDto_Data'
+        success:
+          type: boolean
+    TransactionPaymentDto_Data:
+      type: object
+      properties:
+        agentNumber:
+          type: string
+        customer:
+          $ref: '#/components/schemas/transaction_TransactionPaymentDto_Data_Customer'
+        finalAmount:
+          type: integer
+          format: int64
+        initialAmount:
+          type: integer
+          format: int64
+        isHideLabel:
+          type: boolean
+        isUseVoucher:
+          type: boolean
+        item:
+          type: array
+          items:
+            $ref: '#/components/schemas/transaction_TransactionPaymentDto_Data_Item'
+        label:
+          type: string
+        merchantId:
+          type: string
+        metadata:
+          $ref: '#/components/schemas/MetaData'
+        otp:
+          $ref: '#/components/schemas/Otp'
+        payment:
+          $ref: '#/components/schemas/Payment'
+        paymentDate:
+          type: string
+        specialAmount:
+          type: integer
+          format: int64
+        specialPrice:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecialPrice'
+        status:
+          type: string
+        terminalId:
+          type: string
+        transactionDate:
+          type: string
+        transactionId:
+          type: string
+        type:
+          type: string
+        voucher:
+          type: array
+          items:
+            $ref: '#/components/schemas/Data_Voucher'
+        voucherAmount:
+          type: integer
+          format: int64
+        waitingTime:
+          type: integer
+          format: int32
+    TransactionPaymentRequest:
+      type: object
+      properties:
+        amount:
+          type: integer
+          format: int64
+        sourceOfFund:
+          type: string
+        transactionId:
+          type: string
+        voucherCodes:
+          type: array
+          items:
+            type: string
+      required:
+      - amount
+    TransactionStatusRequest:
+      type: object
+      properties:
+        transactionId:
+          type: string
+    TransactionValidateRequest:
+      type: object
+      properties:
+        transactionId:
+          type: string
+    paymentmethod_PaymentMethodDetailDto_Data_Balance:
+      type: object
+      properties:
+        cash:
+          type: integer
+          format: int32
+        instalment:
+          type: integer
+          format: int32
+        other:
+          type: integer
+          format: int32
+        paylater:
+          type: integer
+          format: int32
+        poin:
+          type: integer
+          format: int32
+    paymentmethod_PaymentMethodDetailDto_Data_Card:
+      type: object
+      properties:
+        bankCode:
+          type: string
+        bankName:
+          type: string
+        expiredAt:
+          type: string
+        expiredTokenDate:
+          type: string
+        isTokenExpired:
+          type: boolean
+        maskedNumber:
+          type: string
+        registeredDate:
+          type: string
+        token:
+          type: string
+    transaction_TransactionPaymentDto_Data_Customer:
+      type: object
+      properties:
+        email:
+          type: string
+        id:
+          type: string
+        mobileNumber:
+          type: string
+        name:
+          type: string
+    transaction_TransactionPaymentDto_Data_Item:
+      type: object
+      properties:
+        code:
+          type: string
+        icon:
+          type: string
+        isSubsidy:
+          type: boolean
+        name:
+          type: string
+        price:
+          type: integer
+          format: int64
+        qty:
+          type: number
+          format: double
+        subTotal:
+          type: integer
+          format: int64
+        unit:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Access token stored by the app and attached by its OkHttp interceptor as `Authorization: Bearer <token>`.
+        The interceptor adds the header only when the request does not already carry one, refreshes an expired token first
+        (`POST /user-orchestrator/api/v1/auth/refresh-token`), and forces a logout on token-related `errorType` values. Every
+        request also carries `x-device-id` (Android `Settings.Secure.ANDROID_ID`) and a custom `user-agent`.'
